@@ -1,18 +1,18 @@
 {
-  "latest_settled_kickoff_utc": "2026-11-29T02:30:00.000Z",
+  "latest_settled_kickoff_utc": "2026-11-29T04:00:00.000Z",
   "definition": "First captured prospective Model A snapshot per game. MAE is mean absolute error against the final margin or total. Incomplete and unmatched games are excluded from MAE and counted separately. Later model snapshots never replace the first one.",
   "season": {
-    "frozen_snapshot_games": 756,
-    "qualified_snapshot_games": 754,
+    "frozen_snapshot_games": 758,
+    "qualified_snapshot_games": 756,
     "excluded_material_availability_games": 2,
-    "settled_games": 746,
+    "settled_games": 748,
     "unsettled_or_unmatched": 8,
-    "model_margin_mae_points": 12.36,
-    "model_margin_sample": 746,
+    "model_margin_mae_points": 12.37,
+    "model_margin_sample": 748,
     "market_snapshot_margin_mae_points": 11.82,
-    "market_snapshot_margin_sample": 746,
-    "model_total_mae_points": 13.28,
-    "model_total_sample": 746,
+    "market_snapshot_margin_sample": 748,
+    "model_total_mae_points": 13.29,
+    "model_total_sample": 748,
     "market_comparison_definition": "Market MAE uses the market-implied margin captured in the same first prospective snapshot as the Model A forecast. It is a same-snapshot benchmark, not a closing-line comparison."
   },
   "weeks": [
@@ -99,12 +99,12 @@
     {
       "week": 9,
       "games_with_frozen_snapshots": 56,
-      "settled_games": 56,
-      "unsettled_or_unmatched": 0,
-      "margin_mae_points": 12.78,
-      "margin_sample": 56,
-      "total_mae_points": 13.18,
-      "total_sample": 56
+      "settled_games": 55,
+      "unsettled_or_unmatched": 1,
+      "margin_mae_points": 12.65,
+      "margin_sample": 55,
+      "total_mae_points": 13.3,
+      "total_sample": 55
     },
     {
       "week": 10,
@@ -139,18 +139,28 @@
     {
       "week": 13,
       "games_with_frozen_snapshots": 69,
-      "settled_games": 66,
-      "unsettled_or_unmatched": 3,
-      "margin_mae_points": 13.35,
-      "margin_sample": 66,
-      "total_mae_points": 13.22,
-      "total_sample": 66
+      "settled_games": 69,
+      "unsettled_or_unmatched": 0,
+      "margin_mae_points": 13.46,
+      "margin_sample": 69,
+      "total_mae_points": 13.23,
+      "total_sample": 69
     },
     {
       "week": 14,
-      "games_with_frozen_snapshots": 2,
+      "games_with_frozen_snapshots": 3,
       "settled_games": 0,
-      "unsettled_or_unmatched": 2,
+      "unsettled_or_unmatched": 3,
+      "margin_mae_points": null,
+      "margin_sample": 0,
+      "total_mae_points": null,
+      "total_sample": 0
+    },
+    {
+      "week": 15,
+      "games_with_frozen_snapshots": 1,
+      "settled_games": 0,
+      "unsettled_or_unmatched": 1,
       "margin_mae_points": null,
       "margin_sample": 0,
       "total_mae_points": null,
