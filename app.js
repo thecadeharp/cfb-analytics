@@ -23,6 +23,7 @@ const DATA_URLS = {
   thiObservedRatings: "./data/thi_observed_ratings.json",
   thiPowerRatings: "./data/thi_power_ratings.json",
   cfbThiIndex: "./data/cfb_thi_index.json",
+  cfpProjection: "./data/cfp_projection.json",
   rosterNotes: "./data/roster_notes.json",
   postseasonAvailability: "./data/postseason_availability.json",
   teamIntelligence: "./data/team_intelligence.json",
@@ -50,6 +51,7 @@ let scheduleContextData = null;
 let thiObservedRatingsData = null;
 let thiPowerRatingsData = null;
 let cfbThiIndexData = null;
+let cfpProjectionData = null;
 let rosterNotesData = null;
 let postseasonAvailabilityData = null;
 let teamIntelligenceData = null;
@@ -2667,6 +2669,7 @@ async function init() {
       thiObservedRatingsData,
       thiPowerRatingsData,
       cfbThiIndexData,
+      cfpProjectionData,
       rosterNotesData,
       postseasonAvailabilityData,
       teamIntelligenceData,
@@ -2691,6 +2694,7 @@ async function init() {
       loadJson(DATA_URLS.thiObservedRatings).catch(() => null),
       loadJson(DATA_URLS.thiPowerRatings).catch(() => null),
       loadJson(DATA_URLS.cfbThiIndex).catch(() => null),
+      loadJson(DATA_URLS.cfpProjection).catch(() => null),
       loadJson(DATA_URLS.rosterNotes).catch(() => null),
       loadJson(DATA_URLS.postseasonAvailability).catch(() => ({ games: {} })),
       loadJson(DATA_URLS.teamIntelligence).catch(() => null),

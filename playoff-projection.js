@@ -87,7 +87,9 @@
   }
 
   function projectionData() {
-    return core.selectField(teamRows(), MAJOR_AUTO_CONFERENCES, GROUP_AUTO_CONFERENCES);
+    const rows = teamRows();
+    return core.applyEditorialProjection(rows, cfpProjectionData)
+      ?? core.selectField(rows, MAJOR_AUTO_CONFERENCES, GROUP_AUTO_CONFERENCES);
   }
 
   function recordText(row) {
@@ -189,9 +191,9 @@
   }
 
   function fieldRow(entry) {
-    const autoLabel = entry.autoBid
+    const autoLabel = entry.bidLabel || (entry.autoBid
       ? (entry.autoBid === 'group' ? 'AUTO · HIGHEST G6 CHAMPION' : `AUTO · ${entry.conference.toUpperCase()} CHAMPION`)
-      : (entry.team === 'Notre Dame' && entry.notreDameAuto ? 'AUTO · NOTRE DAME TOP 12' : 'AT-LARGE');
+      : (entry.team === 'Notre Dame' ? 'AT-LARGE · INDEPENDENT' : 'AT-LARGE'));
     return `<div class="thi-cfp-field-row">
       <span class="thi-cfp-field-seed">${entry.seed}</span>
       <span class="thi-cfp-field-team">${typeof teamLogoMarkup === 'function' ? teamLogoMarkup(entry.team, 'projection') : ''}<strong>${html(entry.team)}</strong></span>
@@ -214,11 +216,21 @@
     }
     const simulation = simulateBracket(data.field);
     const week = thiPowerRatingsData?.meta?.through_week ?? metricsData?.meta?.through_week ?? '—';
+    const editorial = data.source === 'editorial';
+    const updated = data.meta?.updated_at
+      ? new Date(data.meta.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+      : null;
+    const eyebrow = editorial
+      ? `Committee-style projection · updated ${updated ?? 'current'}`
+      : `Current results · THI Power through Week ${week}`;
+    const summary = editorial
+      ? 'Projected seeds reflect the latest CFP committee order, completed results and projected conference champions. THI Power is used separately to forecast the games.'
+      : 'Selection score: 50% THI projected record, 30% THI power, 15% strength of record and 5% strength of schedule. At-large teams must project to at least nine wins; conference champion slots follow the 2026 CFP format.';
 
     container.innerHTML = `
       <div class="thi-cfp-summary">
-        <div><div class="eyebrow">Current results · THI Power through Week ${html(week)}</div><h2>Projected 12-Team Field</h2></div>
-        <div class="thi-cfp-summary-copy">Selection score: 50% THI projected record, 30% THI power, 15% strength of record and 5% strength of schedule. At-large teams must project to at least nine wins; conference champion slots follow the 2026 CFP format.</div>
+        <div><div class="eyebrow">${html(eyebrow)}</div><h2>Projected 12-Team Field</h2></div>
+        <div class="thi-cfp-summary-copy">${html(summary)}</div>
       </div>
       <div class="thi-cfp-layout">
         <section class="thi-cfp-field"><h3>Projected field</h3>${data.field.map(fieldRow).join('')}
@@ -232,7 +244,7 @@
         ${roundColumn('Semifinals', simulation.semifinals)}
         ${roundColumn('Championship', simulation.title ? [simulation.title] : [])}
       </div>
-      <details class="thi-cfp-method"><summary>How this projection works</summary><p>This is a weekly THI research view, not the CFP committee ranking. The projected field balances accomplishment, schedule and team quality, then applies the official automatic-bid and seeding rules. Hypothetical bracket matchups use the same THI Power point scale displayed in the projected field, plus home-field advantage for first-round campus games. They are not official Model A plays and are excluded from tracking.</p></details>`;
+      <details class="thi-cfp-method"><summary>How this projection works</summary><p>This is THI's projection of how the CFP committee would seed the field today, not a second version of the Index 25. The field follows the current automatic-bid and seeding rules. Hypothetical bracket matchups then use THI Power, plus home-field advantage for first-round campus games. They are not official Model A plays and are excluded from tracking.</p></details>`;
   }
 
   function mountNavigation() {
@@ -324,8 +336,12 @@
     const venueEdgeA = neutral ? 0 : teamAHome ? Number(homeField || 0) : -Number(homeField || 0);
     const marginA = ratingA - ratingB + venueEdgeA;
     const teamAWin = normalCdf(marginA / 16) * 100;
-    const scoreA = Math.round((Number(total) + marginA) / 2);
-    const scoreB = Math.round((Number(total) - marginA) / 2);
+    let scoreA = Math.round((Number(total) + marginA) / 2);
+    let scoreB = Math.round((Number(total) - marginA) / 2);
+    if (scoreA === scoreB && marginA !== 0) {
+      if (marginA > 0) scoreA += 1;
+      else scoreB += 1;
+    }
     const homeName = teamAHome ? entryA.team : entryB.team;
     const awayName = teamAHome ? entryB.team : entryA.team;
     const homeMargin = teamAHome ? marginA : -marginA;
@@ -368,5 +384,53 @@
     return { field, firstOut: bubble[0] ?? null, secondOut: bubble[1] ?? null };
   }
 
-  return { selectField, projectRatingMatchup };
+  function applyEditorialProjection(rows, projection) {
+    const projectedField = Array.isArray(projection?.field)
+      ? projection.field.slice()
+      : [];
+    if (projectedField.length !== 12) return null;
+
+    const ranked = Array.isArray(rows) ? rows.slice() : [];
+    const byTeam = new Map(ranked.map(row => [row.team, row]));
+    const seen = new Set();
+    const field = [];
+
+    for (const projected of projectedField.sort((a, b) => Number(a.seed) - Number(b.seed))) {
+      const base = byTeam.get(projected.team);
+      const seed = Number(projected.seed);
+      if (!base || !Number.isInteger(seed) || seed < 1 || seed > 12 || seen.has(projected.team)) {
+        return null;
+      }
+      seen.add(projected.team);
+      field.push({
+        ...base,
+        seed,
+        bidType: projected.bid_type || 'at_large',
+        bidLabel: projected.bid_label || null,
+        autoBid: projected.bid_type === 'projected_group_champion'
+          ? 'group'
+          : projected.bid_type === 'projected_conference_champion'
+            ? 'major'
+            : null,
+      });
+    }
+
+    const bubbleNames = Array.isArray(projection?.bubble)
+      ? projection.bubble.slice().sort((a, b) => Number(a.order) - Number(b.order)).map(row => row.team)
+      : [];
+    const fallbackBubble = ranked.filter(row => !seen.has(row.team));
+    const bubbleRows = bubbleNames
+      .map(team => byTeam.get(team))
+      .filter(Boolean);
+
+    return {
+      field,
+      firstOut: bubbleRows[0] ?? fallbackBubble[0] ?? null,
+      secondOut: bubbleRows[1] ?? fallbackBubble[1] ?? null,
+      source: 'editorial',
+      meta: projection.meta ?? {},
+    };
+  }
+
+  return { selectField, applyEditorialProjection, projectRatingMatchup };
 });
