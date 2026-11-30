@@ -748,6 +748,8 @@ def load_cached_schedule():
     with open(SCHEDULE_PATH, "r", encoding="utf-8") as file:
         schedule = json.load(file)
 
+    schedule = apply_postseason_registry(schedule)
+
     games = schedule.get("games", [])
     team_schedules = schedule.get("team_schedules", {})
 
@@ -759,6 +761,50 @@ def load_cached_schedule():
     print(f"📦 Using cached schedule from {SCHEDULE_PATH}")
     print(f"✅ Cached FBS-vs-FBS games: {len(games)}")
     print(f"✅ Cached FBS-vs-FCS games: {len(collect_fcs_games(schedule))}")
+    return schedule
+
+
+def apply_postseason_registry(schedule, registry=None):
+    """Reapply verified postseason metadata to cached schedule copies.
+
+    Conference title assignments are often confirmed after the weekly CFBD
+    schedule fetch. No-CFBD projection refreshes must still see those games as
+    championships rather than leaving them stranded under a numeric week.
+    """
+    if not isinstance(schedule, dict):
+        return schedule
+
+    overrides = registry if registry is not None else load_postseason_registry()
+    if not overrides:
+        return schedule
+
+    updated_ids = set()
+
+    def update_game(game):
+        if not isinstance(game, dict):
+            return
+        game_id = first_value(game, "id", "game_id")
+        override = overrides.get(str(game_id))
+        if not override:
+            return
+        season_type = first_value(game, "season_type", default="regular")
+        game.update(classify_schedule_phase(game, season_type, override))
+        updated_ids.add(str(game_id))
+
+    for game in schedule.get("games", []):
+        update_game(game)
+    for rows in (schedule.get("team_schedules", {}) or {}).values():
+        for game in rows if isinstance(rows, list) else []:
+            update_game(game)
+
+    meta = schedule.setdefault("meta", {})
+    meta["postseason_games"] = sum(
+        1
+        for game in schedule.get("games", [])
+        if str(game.get("schedule_phase") or "regular_season") != "regular_season"
+    )
+    meta["postseason_registry"] = str(POSTSEASON_REGISTRY_PATH)
+    meta["postseason_registry_matches"] = len(updated_ids)
     return schedule
 
 

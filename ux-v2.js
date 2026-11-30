@@ -1507,7 +1507,7 @@
   projectionGamesForCurrentView = function projectionGamesForCurrentViewWeatherV1() {
     return projections
       .filter(game => {
-        if (currentWeek !== null && Number(game.week) !== Number(currentWeek)) return false;
+        if (currentWeek !== null && !gameMatchesProjectionPeriod(game, currentWeek)) return false;
 
         if (currentSearch) {
           const query = currentSearch.toLowerCase();
@@ -1574,6 +1574,9 @@
       : "—";
     const winnerCorrect = predictedWinnerCorrect(result);
     const gameId = String(game.game_id ?? "");
+    const postseasonPeriod = typeof gameProjectionPeriod(game) === "string";
+    const broadcast = gameBroadcastText(game) || "TV TBD";
+    const venue = gameVenueText(game) || "Venue TBD";
 
     return `
       <tr class="game-row completed-row" onclick="openMatchup('${escapeJsString(gameId)}')">
@@ -1587,6 +1590,11 @@
             ${uTeamLogo(homeName)}<span class="team-name">${escapeHtml(homeName)}</span>
             <span class="final-score">${Number.isFinite(homePoints) ? homePoints : "—"}</span>
           </div>
+          ${postseasonPeriod ? `<div class="team-meta postseason-game-label">${escapeHtml(gameStageLabel(game))}</div>` : ""}
+          <div class="team-meta" style="margin-top:${postseasonPeriod ? "3" : "5"}px;">
+            ${escapeHtml(gameDateText(game.start_date))} · ${escapeHtml(broadcast)}
+          </div>
+          <div class="team-meta" style="margin-top:3px;">${escapeHtml(venue)}</div>
           <span class="final-label">FINAL</span>
         </td>
         <td><div class="line-secondary">Postgame viewing score follows the verified ledger.</div></td>
@@ -1659,6 +1667,9 @@
       : null;
 
     const gameId = String(game.game_id ?? "");
+    const postseasonPeriod = typeof gameProjectionPeriod(game) === "string";
+    const broadcast = gameBroadcastText(game) || "TV TBD";
+    const venue = gameVenueText(game) || "Venue TBD";
 
     return `
       <tr class="game-row" onclick="openMatchup('${escapeJsString(gameId)}')">
@@ -1680,9 +1691,11 @@
             <span class="team-meta">${homeRank ? `THI #${homeRank}` : ""}</span>
           </div>
 
-          <div class="team-meta" style="margin-top:5px;">
-            ${escapeHtml(gameDateText(game.start_date))}
+          ${postseasonPeriod ? `<div class="team-meta postseason-game-label">${escapeHtml(gameStageLabel(game))}</div>` : ""}
+          <div class="team-meta" style="margin-top:${postseasonPeriod ? "3" : "5"}px;">
+            ${escapeHtml(gameDateText(game.start_date))} · ${escapeHtml(broadcast)}
           </div>
+          <div class="team-meta" style="margin-top:3px;">${escapeHtml(venue)}</div>
           ${varianceContextMarkup(game)}
           ${availabilityHold ? `<div class="thi-availability-hold" title="${escapeHtml(availabilityHolds.map(note => `${note.team}: ${note.text}`).join(" · "))}">Critical availability · signal held</div>` : ""}
         </td>
@@ -1778,7 +1791,9 @@
       return;
     }
 
-    const weatherGames = projections.filter(game => currentWeek === null || Number(game.week) === Number(currentWeek));
+    const weatherGames = projections.filter(
+      game => currentWeek === null || gameMatchesProjectionPeriod(game, currentWeek)
+    );
     container.innerHTML = `
       ${gameDayWeatherBoardMarkup(weatherGames)}
       <table class="projection-table">

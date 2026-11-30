@@ -19,12 +19,54 @@ class PostseasonNavigationTests(unittest.TestCase):
             self.assertIn(label, source)
         self.assertIn("gameMatchesProjectionPeriod(game, currentWeek)", source)
 
-    def test_postseason_registry_starts_valid_and_empty(self):
+    def test_postseason_registry_contains_complete_championship_slate(self):
         registry = json.loads(
             (ROOT / "data" / "postseason_game_registry.json").read_text(encoding="utf-8")
         )
         self.assertEqual(registry["meta"]["season"], 2026)
-        self.assertEqual(registry["games"], {})
+        games = registry["games"]
+        self.assertEqual(len(games), 9)
+        self.assertEqual(
+            {game["display_label"] for game in games.values()},
+            {
+                "ACC Championship",
+                "American Championship",
+                "Big 12 Championship",
+                "Big Ten Championship",
+                "Conference USA Championship",
+                "MAC Championship",
+                "Pac-12 Championship",
+                "SEC Championship",
+                "Sun Belt Championship",
+            },
+        )
+        self.assertTrue(
+            all(
+                game["schedule_phase"] == "conference_championship"
+                for game in games.values()
+            )
+        )
+
+    def test_projection_rows_show_specific_championship_name(self):
+        source = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn('period === "conference_championship" && game?.display_label', source)
+        self.assertIn('class="team-meta postseason-game-label"', source)
+
+    def test_ux_override_supports_named_postseason_periods(self):
+        source = (ROOT / "ux-v2.js").read_text(encoding="utf-8")
+        self.assertGreaterEqual(
+            source.count("gameMatchesProjectionPeriod(game, currentWeek)"),
+            2,
+        )
+        self.assertNotIn("Number(game.week) !== Number(currentWeek)", source)
+        self.assertNotIn(
+            "currentWeek === null || Number(game.week) === Number(currentWeek)",
+            source,
+        )
+        self.assertIn('class="team-meta postseason-game-label"', source)
+        self.assertIn('gameBroadcastText(game) || "TV TBD"', source)
+        self.assertIn('gameVenueText(game) || "Venue TBD"', source)
+        self.assertNotIn("isPostseasonProjectionPeriod", source)
 
     def test_bowl_availability_ui_is_strictly_phase_gated(self):
         source = (ROOT / "app.js").read_text(encoding="utf-8")

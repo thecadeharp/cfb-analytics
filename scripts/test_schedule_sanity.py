@@ -3,6 +3,7 @@ from unittest.mock import MagicMock, patch
 
 with patch.dict("sys.modules", {"requests": MagicMock()}):
     from scripts.build_projections import (
+        apply_postseason_registry,
         classify_schedule_phase,
         is_official_tracking_game,
         kickoff_local_date,
@@ -56,6 +57,46 @@ class ScheduleSanityTests(unittest.TestCase):
         self.assertEqual(result["postseason_round"], "semifinal")
         self.assertEqual(result["bowl_name"], "Peach Bowl")
         self.assertEqual(result["display_label"], "CFP Semifinals")
+
+    def test_cached_schedule_receives_new_championship_assignments(self):
+        schedule = {
+            "meta": {},
+            "games": [
+                {
+                    "id": 401869542,
+                    "season_type": "regular",
+                    "schedule_phase": "regular_season",
+                }
+            ],
+            "team_schedules": {
+                "Boise State": [
+                    {
+                        "id": 401869542,
+                        "season_type": "regular",
+                        "schedule_phase": "regular_season",
+                    }
+                ]
+            },
+        }
+        updated = apply_postseason_registry(
+            schedule,
+            {
+                "401869542": {
+                    "schedule_phase": "conference_championship",
+                    "display_label": "Pac-12 Championship",
+                }
+            },
+        )
+        self.assertEqual(
+            updated["games"][0]["schedule_phase"],
+            "conference_championship",
+        )
+        self.assertEqual(
+            updated["team_schedules"]["Boise State"][0]["display_label"],
+            "Pac-12 Championship",
+        )
+        self.assertEqual(updated["meta"]["postseason_registry_matches"], 1)
+        self.assertEqual(updated["meta"]["postseason_games"], 1)
 
     def test_traditional_bowls_are_research_only(self):
         self.assertFalse(is_official_tracking_game({"schedule_phase": "bowl"}))

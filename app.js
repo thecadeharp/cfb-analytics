@@ -2807,6 +2807,9 @@ function gameStageLabel(game) {
   const period = gameProjectionPeriod(game);
   if (typeof period === "string") {
     if (period === "bowl_games" && game?.bowl_name) return String(game.bowl_name);
+    if (period === "conference_championship" && game?.display_label) {
+      return String(game.display_label);
+    }
     return projectionPeriodLabel(period);
   }
   return projectionPeriodLabel(period);
@@ -3137,6 +3140,7 @@ function renderProjectionRow(game) {
   const gameId = String(game.game_id ?? "");
   const broadcast = gameBroadcastText(game) || "TV TBD";
   const venue = gameVenueText(game) || "Venue TBD";
+  const postseasonPeriod = typeof gameProjectionPeriod(game) === "string";
 
   return `
     <tr
@@ -3165,7 +3169,8 @@ function renderProjectionRow(game) {
           <span class="team-meta">${homeRank && homeRank <= 25 ? `THI PWR #${homeRank}` : ""}</span>
         </div>
 
-        <div class="team-meta" style="margin-top:5px;">
+        ${postseasonPeriod ? `<div class="team-meta postseason-game-label">${escapeHtml(gameStageLabel(game))}</div>` : ""}
+        <div class="team-meta" style="margin-top:${postseasonPeriod ? "3" : "5"}px;">
           ${escapeHtml(gameDateText(game.start_date))} · ${escapeHtml(broadcast)}
         </div>
         <div class="team-meta" style="margin-top:3px;">
