@@ -550,8 +550,17 @@ def main() -> int:
         for row in exclusion_payload.get("exclusions") or []
         if row.get("exclude_from_qualified_tracking") and row.get("game_id") is not None
     }
+    excluded_snapshot_ids = {
+        str(row.get("snapshot_id"))
+        for row in exclusion_payload.get("exclusions") or []
+        if row.get("exclude_from_qualified_tracking") and row.get("snapshot_id")
+    }
     snapshots = latest.get("snapshots", []) if isinstance(latest, dict) else []
-    snapshots = [row for row in snapshots if game_key(row) not in excluded_game_ids]
+    snapshots = [
+        row for row in snapshots
+        if game_key(row) not in excluded_game_ids
+        and str(row.get("snapshot_id") or "") not in excluded_snapshot_ids
+    ]
     rows = settled.get("rows", []) if isinstance(settled, dict) else []
     postgames = postgame.get("games", {}) if isinstance(postgame, dict) else {}
     state = load_json(STATE_PATH, initial_state())

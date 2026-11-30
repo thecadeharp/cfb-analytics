@@ -1,6 +1,6 @@
 {
   "version": "thi-tracking-exclusions-v1.0",
-  "policy": "Material late availability changes may remove a game from qualified performance records when the change occurred after THI's tracked projection was frozen. The original forecast, final score and diagnostic errors remain in the audit ledger.",
+  "policy": "A snapshot may be removed from qualified performance records when a material late availability change occurs after freeze or when an active pregame availability hold was present before an erroneous capture. The original forecast, final score and diagnostic errors remain in the append-only audit ledger.",
   "exclusions": [
     {
       "game_id": "401858513",
@@ -27,6 +27,19 @@
       "exclude_from_qualified_tracking": true,
       "retain_diagnostic_errors": true,
       "recorded_at_utc": "2026-11-15T00:45:00Z"
+    },
+    {
+      "snapshot_id": "9f1b59dade6728de4acde232",
+      "game_id": "401869534",
+      "week": 14,
+      "away_team": "Indiana",
+      "home_team": "UCLA",
+      "code": "pre_freeze_availability_hold",
+      "scope": "spread_and_total_qualified_records",
+      "reason": "UCLA quarterback availability was unresolved and a verified public-signal hold was active before this snapshot was captured. The row is retained for diagnostic transparency but was not an eligible THI recommendation.",
+      "exclude_from_qualified_tracking": true,
+      "retain_diagnostic_errors": true,
+      "recorded_at_utc": "2026-11-30T03:05:00Z"
     }
   ]
 }

@@ -40,6 +40,7 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTIONS_PATH = ROOT / "data" / "projections.json"
 CONDITIONS_PATH = ROOT / "data" / "game_conditions.json"
+AVAILABILITY_PATH = ROOT / "data" / "roster_notes.json"
 LEDGER_PATH = ROOT / "data" / "snapshots" / "projection_market_snapshots.jsonl"
 LATEST_PATH = ROOT / "data" / "snapshots" / "latest_snapshot.json"
 
@@ -173,6 +174,41 @@ def tracking_eligible(game):
     return True
 
 
+def availability_hold_notes(game, availability_payload, captured_at):
+    """Return still-current notes that explicitly withhold this matchup.
+
+    Availability is a publication/tracking gate only. It never changes the
+    frozen Model A projection. A note must be verified no later than capture
+    time and remain valid at capture time so stale or future notes cannot
+    suppress a prospective record.
+    """
+    captured = parse_utc(captured_at)
+    if captured is None:
+        return []
+
+    teams = (availability_payload or {}).get("teams") or {}
+    held = []
+    for side in ("home", "away"):
+        team = str(((game.get(side) or {}).get("team") or "")).strip()
+        for note in teams.get(team) or []:
+            if note.get("withhold_public_signal") is not True:
+                continue
+            verified = parse_utc(note.get("verified_at_utc"))
+            valid_until = parse_utc(note.get("valid_until_utc"))
+            if verified is not None and verified > captured:
+                continue
+            if valid_until is not None and valid_until < captured:
+                continue
+            held.append({
+                "team": team,
+                "player": note.get("player"),
+                "position": note.get("position"),
+                "status": note.get("status"),
+                "source_type": note.get("source_type"),
+            })
+    return held
+
+
 def kickoff_has_passed(game, captured_at):
     raw = game.get("start_date")
     if not raw:
@@ -251,13 +287,19 @@ def main():
     existing_ids = load_existing_ids()
     conditions_payload = load_json(CONDITIONS_PATH) if CONDITIONS_PATH.exists() else {}
     conditions_by_game = conditions_payload.get("games") or {}
+    availability_payload = load_json(AVAILABILITY_PATH) if AVAILABILITY_PATH.exists() else {}
 
     rows = []
     excluded_untracked = 0
+    excluded_availability_hold = 0
 
     for game in games:
         if not tracking_eligible(game):
             excluded_untracked += 1
+            continue
+
+        if availability_hold_notes(game, availability_payload, captured_at):
+            excluded_availability_hold += 1
             continue
 
         if game.get("status") == "completed":
@@ -406,11 +448,13 @@ def main():
         "model_version": MODEL_VERSION,
         "snapshots_added": len(rows),
         "excluded_untracked_games": excluded_untracked,
+        "excluded_availability_hold_games": excluded_availability_hold,
         "ledger_path": str(LEDGER_PATH.relative_to(ROOT)),
         "note": (
             "Prospective timestamped Model A model/market snapshot. "
             "Closing lines are evaluation targets only. "
-            "tracking_eligible=false and FCS fallback games are excluded."
+            "tracking_eligible=false, FCS fallback games and active "
+            "availability holds are excluded."
         ),
         "snapshots": rows,
     }
@@ -427,6 +471,7 @@ def main():
     print("Captured:", captured_at)
     print("Snapshots added:", len(rows))
     print("Untracked/FCS games excluded:", excluded_untracked)
+    print("Availability-held games excluded:", excluded_availability_hold)
     print("Ledger:", LEDGER_PATH.relative_to(ROOT))
     print("Latest:", LATEST_PATH.relative_to(ROOT))
 

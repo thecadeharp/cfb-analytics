@@ -770,13 +770,21 @@ def main():
         for item in exclusion_payload.get("exclusions") or []
         if item.get("exclude_from_qualified_tracking") and item.get("game_id") is not None
     }
+    exclusions_by_snapshot = {
+        str(item.get("snapshot_id")): item
+        for item in exclusion_payload.get("exclusions") or []
+        if item.get("exclude_from_qualified_tracking") and item.get("snapshot_id")
+    }
 
     rows = []
     match_method_counts = defaultdict(int)
 
     for snapshot in snapshots:
         key = game_key(snapshot)
-        exclusion = exclusions_by_game.get(str(key))
+        exclusion = (
+            exclusions_by_snapshot.get(str(snapshot.get("snapshot_id") or ""))
+            or exclusions_by_game.get(str(key))
+        )
         result, match_method = match_result(snapshot, result_indexes, results)
         closing = match_closing(snapshot, closing_index)
         comparison = snapshot.get("comparison_at_snapshot") or {}
