@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "weather-engine-v1",
-    "generated": "2026-11-29T17:53:33.759958+00:00",
+    "generated": "2026-11-30T00:19:40.735760+00:00",
     "forecast_source": "Open-Meteo",
     "venue_source": "ESPN event venue metadata",
     "broadcast_source": "ESPN event broadcast metadata",
@@ -40,23 +40,23 @@
   "games": {
     "401869535": {
       "game_id": "401869535",
-      "kickoff_utc": "2026-12-05T00:00:00+00:00",
+      "kickoff_utc": "2026-12-04T23:00:00+00:00",
       "venue": "Williams Stadium (VA)",
       "network": null,
       "indoor": false,
       "indoor_source": null,
       "forecast": {
-        "forecast_time_utc": "2026-12-05T00:00Z",
-        "temperature_f": 49.9,
-        "precip_probability_pct": 50.0,
-        "precipitation_in": 0.055,
-        "rain_in": 0.055,
+        "forecast_time_utc": "2026-12-04T23:00Z",
+        "temperature_f": 54.0,
+        "precip_probability_pct": 49.0,
+        "precipitation_in": 0.0,
+        "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 2.8,
-        "wind_gust_mph": 2.9,
-        "weather_code": 61,
-        "summary": "Rain",
-        "precipitation_label": "Light rain",
+        "wind_mph": 3.2,
+        "wind_gust_mph": 2.7,
+        "weather_code": 3,
+        "summary": "Cloudy",
+        "precipitation_label": "Dry",
         "location": {
           "latitude": 37.41375,
           "longitude": -79.14225,
@@ -66,9 +66,9 @@
           "query": "Lynchburg, VA, USA"
         }
       },
-      "conditions_line": "50\u00b0F \u00b7 3 mph wind \u00b7 Light rain",
-      "impact": "Moderate",
-      "note": "Rain may slightly suppress scoring efficiency.",
+      "conditions_line": "54\u00b0F \u00b7 3 mph wind \u00b7 Dry",
+      "impact": "Minimal",
+      "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
         "home_spread": -23.5,
         "total": 56.0
@@ -76,37 +76,110 @@
       "adjustments": {
         "breakdown": {
           "wind": 0.0,
-          "precipitation": -0.5,
-          "temperature": -0.5
+          "precipitation": 0.0,
+          "temperature": 0.0
         },
-        "raw_total_points": -1.0,
-        "total_points": -1.0,
+        "raw_total_points": 0.0,
+        "total_points": 0.0,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -23.5,
-        "total": 55.0
+        "total": 56.0
       },
       "spread_logic": {
         "status": "ACTIVE",
         "home_spread_points": 0.0,
         "favored_style_team": null,
-        "pass_lean_gap": -0.0,
+        "pass_lean_gap": 0.0,
         "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
         "home_tendency": {
           "team": "Liberty",
-          "plays": 559,
-          "epa_pass": 0.311,
-          "epa_rush": 0.325,
-          "pass_lean_score": -0.014,
+          "plays": 623,
+          "epa_pass": 0.37,
+          "epa_rush": 0.35,
+          "pass_lean_score": 0.02,
           "eligible": true
         },
         "away_tendency": {
           "team": "Jacksonville State",
-          "plays": 552,
-          "epa_pass": 0.129,
-          "epa_rush": 0.131,
-          "pass_lean_score": -0.002,
+          "plays": 618,
+          "epa_pass": 0.138,
+          "epa_rush": 0.138,
+          "pass_lean_score": 0.0,
+          "eligible": true
+        }
+      }
+    },
+    "401869546": {
+      "game_id": "401869546",
+      "kickoff_utc": "2026-12-05T00:00:00+00:00",
+      "venue": "Allen E. Paulson Stadium",
+      "network": null,
+      "indoor": false,
+      "indoor_source": null,
+      "forecast": {
+        "forecast_time_utc": "2026-12-05T00:00Z",
+        "temperature_f": 67.8,
+        "precip_probability_pct": 40.0,
+        "precipitation_in": 0.008,
+        "rain_in": 0.0,
+        "snowfall_in": 0.0,
+        "wind_mph": 8.3,
+        "wind_gust_mph": 17.9,
+        "weather_code": 51,
+        "summary": "Drizzle",
+        "precipitation_label": "Light rain",
+        "location": {
+          "latitude": 32.44879,
+          "longitude": -81.78317,
+          "resolved_name": "Statesboro",
+          "resolved_admin1": "Georgia",
+          "resolved_country": "United States",
+          "query": "Statesboro, GA, USA"
+        }
+      },
+      "conditions_line": "68\u00b0F \u00b7 8 mph wind \u00b7 gusts 18 \u00b7 Light rain",
+      "impact": "Moderate",
+      "note": "Rain may slightly suppress scoring efficiency.",
+      "baseline": {
+        "home_spread": -6.5,
+        "total": 54.5
+      },
+      "adjustments": {
+        "breakdown": {
+          "wind": 0.0,
+          "precipitation": -0.5,
+          "temperature": 0.0
+        },
+        "raw_total_points": -0.5,
+        "total_points": -0.5,
+        "home_spread_points": 0.0
+      },
+      "adjusted": {
+        "home_spread": -6.5,
+        "total": 54.0
+      },
+      "spread_logic": {
+        "status": "ACTIVE",
+        "home_spread_points": 0.0,
+        "favored_style_team": null,
+        "pass_lean_gap": 0.1,
+        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
+        "home_tendency": {
+          "team": "Georgia Southern",
+          "plays": 649,
+          "epa_pass": 0.33,
+          "epa_rush": 0.081,
+          "pass_lean_score": 0.249,
+          "eligible": true
+        },
+        "away_tendency": {
+          "team": "Louisiana Tech",
+          "plays": 605,
+          "epa_pass": 0.255,
+          "epa_rush": 0.081,
+          "pass_lean_score": 0.174,
           "eligible": true
         }
       }
@@ -120,15 +193,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-05T01:00Z",
-        "temperature_f": 41.0,
-        "precip_probability_pct": 22.0,
+        "temperature_f": 42.2,
+        "precip_probability_pct": 29.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
         "wind_mph": 6.2,
-        "wind_gust_mph": 6.3,
-        "weather_code": 0,
-        "summary": "Clear",
+        "wind_gust_mph": 14.3,
+        "weather_code": 3,
+        "summary": "Cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 43.6135,
@@ -139,12 +212,12 @@
           "query": "Boise, ID, USA"
         }
       },
-      "conditions_line": "41\u00b0F \u00b7 6 mph wind \u00b7 Dry",
+      "conditions_line": "42\u00b0F \u00b7 6 mph wind \u00b7 gusts 14 \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
-        "home_spread": -18.5,
-        "total": 53.0
+        "home_spread": -21.0,
+        "total": 53.5
       },
       "adjustments": {
         "breakdown": {
@@ -157,8 +230,8 @@
         "home_spread_points": 0.0
       },
       "adjusted": {
-        "home_spread": -18.5,
-        "total": 52.5
+        "home_spread": -21.0,
+        "total": 53.0
       },
       "spread_logic": {
         "status": "ACTIVE",
@@ -168,20 +241,88 @@
         "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
         "home_tendency": {
           "team": "Boise State",
-          "plays": 647,
-          "epa_pass": 0.512,
-          "epa_rush": 0.217,
-          "pass_lean_score": 0.295,
+          "plays": 708,
+          "epa_pass": 0.553,
+          "epa_rush": 0.239,
+          "pass_lean_score": 0.314,
           "eligible": true
         },
         "away_tendency": {
           "team": "San Diego State",
-          "plays": 590,
+          "plays": 636,
           "epa_pass": -0.012,
-          "epa_rush": 0.109,
-          "pass_lean_score": -0.121,
+          "epa_rush": 0.106,
+          "pass_lean_score": -0.118,
           "eligible": true
         }
+      }
+    },
+    "401869533": {
+      "game_id": "401869533",
+      "kickoff_utc": "2026-12-05T01:00:00+00:00",
+      "venue": "AT&T Stadium",
+      "network": null,
+      "indoor": true,
+      "indoor_source": "venue_registry",
+      "forecast": null,
+      "conditions_line": "Indoor \u00b7 Climate controlled \u00b7 Weather Neutral",
+      "impact": "Minimal",
+      "note": "Indoor venue; weather adjustment is automatically zero.",
+      "baseline": {
+        "home_spread": -8.5,
+        "total": 56.0
+      },
+      "adjustments": {
+        "breakdown": {
+          "wind": 0.0,
+          "precipitation": 0.0,
+          "temperature": 0.0
+        },
+        "raw_total_points": 0.0,
+        "total_points": 0.0,
+        "home_spread_points": 0.0
+      },
+      "adjusted": {
+        "home_spread": -8.5,
+        "total": 56.0
+      },
+      "spread_logic": {
+        "status": "LOCKED",
+        "reason": "forecast or tendency inputs unavailable"
+      }
+    },
+    "401869536": {
+      "game_id": "401869536",
+      "kickoff_utc": "2026-12-05T17:00:00+00:00",
+      "venue": "Ford Field",
+      "network": null,
+      "indoor": true,
+      "indoor_source": "venue_registry",
+      "forecast": null,
+      "conditions_line": "Indoor \u00b7 Climate controlled \u00b7 Weather Neutral",
+      "impact": "Minimal",
+      "note": "Indoor venue; weather adjustment is automatically zero.",
+      "baseline": {
+        "home_spread": 15.0,
+        "total": 52.5
+      },
+      "adjustments": {
+        "breakdown": {
+          "wind": 0.0,
+          "precipitation": 0.0,
+          "temperature": 0.0
+        },
+        "raw_total_points": 0.0,
+        "total_points": 0.0,
+        "home_spread_points": 0.0
+      },
+      "adjusted": {
+        "home_spread": 15.0,
+        "total": 52.5
+      },
+      "spread_logic": {
+        "status": "LOCKED",
+        "reason": "forecast or tendency inputs unavailable"
       }
     },
     "401858318": {
@@ -193,15 +334,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-05T17:00Z",
-        "temperature_f": 70.3,
+        "temperature_f": 67.6,
         "precip_probability_pct": 3.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 8.2,
-        "wind_gust_mph": 10.5,
-        "weather_code": 2,
-        "summary": "Partly cloudy",
+        "wind_mph": 9.0,
+        "wind_gust_mph": 13.6,
+        "weather_code": 3,
+        "summary": "Cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 35.22709,
@@ -212,11 +353,11 @@
           "query": "Charlotte, NC, USA"
         }
       },
-      "conditions_line": "70\u00b0F \u00b7 8 mph wind \u00b7 Dry",
+      "conditions_line": "68\u00b0F \u00b7 9 mph wind \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
-        "home_spread": 9.0,
+        "home_spread": 7.0,
         "total": 57.5
       },
       "adjustments": {
@@ -230,7 +371,7 @@
         "home_spread_points": 0.0
       },
       "adjusted": {
-        "home_spread": 9.0,
+        "home_spread": 7.0,
         "total": 57.5
       },
       "spread_logic": {
@@ -241,20 +382,122 @@
         "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
         "home_tendency": {
           "team": "Miami",
-          "plays": 617,
-          "epa_pass": 0.517,
-          "epa_rush": 0.092,
-          "pass_lean_score": 0.425,
+          "plays": 684,
+          "epa_pass": 0.54,
+          "epa_rush": 0.082,
+          "pass_lean_score": 0.458,
           "eligible": true
         },
         "away_tendency": {
           "team": "Wake Forest",
-          "plays": 557,
-          "epa_pass": 0.491,
-          "epa_rush": 0.332,
-          "pass_lean_score": 0.159,
+          "plays": 615,
+          "epa_pass": 0.473,
+          "epa_rush": 0.316,
+          "pass_lean_score": 0.157,
           "eligible": true
         }
+      }
+    },
+    "401869545": {
+      "game_id": "401869545",
+      "kickoff_utc": "2026-12-05T21:00:00+00:00",
+      "venue": "Mercedes-Benz Stadium",
+      "network": null,
+      "indoor": true,
+      "indoor_source": "venue_registry",
+      "forecast": null,
+      "conditions_line": "Indoor \u00b7 Climate controlled \u00b7 Weather Neutral",
+      "impact": "Minimal",
+      "note": "Indoor venue; weather adjustment is automatically zero.",
+      "baseline": {
+        "home_spread": -13.5,
+        "total": 56.0
+      },
+      "adjustments": {
+        "breakdown": {
+          "wind": 0.0,
+          "precipitation": 0.0,
+          "temperature": 0.0
+        },
+        "raw_total_points": 0.0,
+        "total_points": 0.0,
+        "home_spread_points": 0.0
+      },
+      "adjusted": {
+        "home_spread": -13.5,
+        "total": 56.0
+      },
+      "spread_logic": {
+        "status": "LOCKED",
+        "reason": "forecast or tendency inputs unavailable"
+      }
+    },
+    "401869534": {
+      "game_id": "401869534",
+      "kickoff_utc": "2026-12-06T01:00:00+00:00",
+      "venue": "Lucas Oil Stadium",
+      "network": null,
+      "indoor": true,
+      "indoor_source": "venue_registry",
+      "forecast": null,
+      "conditions_line": "Indoor \u00b7 Climate controlled \u00b7 Weather Neutral",
+      "impact": "Minimal",
+      "note": "Indoor venue; weather adjustment is automatically zero.",
+      "baseline": {
+        "home_spread": 1.0,
+        "total": 55.0
+      },
+      "adjustments": {
+        "breakdown": {
+          "wind": 0.0,
+          "precipitation": 0.0,
+          "temperature": 0.0
+        },
+        "raw_total_points": 0.0,
+        "total_points": 0.0,
+        "home_spread_points": 0.0
+      },
+      "adjusted": {
+        "home_spread": 1.0,
+        "total": 55.0
+      },
+      "spread_logic": {
+        "status": "LOCKED",
+        "reason": "forecast or tendency inputs unavailable"
+      }
+    },
+    "401869532": {
+      "game_id": "401869532",
+      "kickoff_utc": "2026-12-06T01:00:00+00:00",
+      "venue": "Alamodome",
+      "network": null,
+      "indoor": true,
+      "indoor_source": "venue_registry",
+      "forecast": null,
+      "conditions_line": "Indoor \u00b7 Climate controlled \u00b7 Weather Neutral",
+      "impact": "Minimal",
+      "note": "Indoor venue; weather adjustment is automatically zero.",
+      "baseline": {
+        "home_spread": -1.0,
+        "total": 53.5
+      },
+      "adjustments": {
+        "breakdown": {
+          "wind": 0.0,
+          "precipitation": 0.0,
+          "temperature": 0.0
+        },
+        "raw_total_points": 0.0,
+        "total_points": 0.0,
+        "home_spread_points": 0.0
+      },
+      "adjusted": {
+        "home_spread": -1.0,
+        "total": 53.5
+      },
+      "spread_logic": {
+        "status": "LOCKED",
+        "reason": "forecast or tendency inputs unavailable"
       }
     }
   }
