@@ -7,12 +7,12 @@
     "notes_policy": "Official ACC, Big Ten, Big 12, SEC and Pac-12 reports are ingested when published. A failed source retains its last still-valid official snapshot. Empty status remains unknown, not healthy.",
     "model_usage": "display_and_signal_hold_not_used_by_model_a",
     "adjustment_policy": "No automated source is assigned a point value. Current official or ESPN Out, Doubtful, Questionable, or Game Time Decision statuses hold the public signal only for a primary or materially used quarterback. Current roster workload is context, not a point adjustment.",
-    "team_count_with_current_notes": 0,
-    "current_note_count": 0,
+    "team_count_with_current_notes": 1,
+    "current_note_count": 1,
     "official_report_count": 0,
     "official_current_note_count": 0,
     "espn_current_note_count": 0,
-    "retained_manual_note_count": 0,
+    "retained_manual_note_count": 1,
     "source_health": {
       "ACC": {
         "status": "ok",
@@ -73,5 +73,23 @@
       "url": "https://pac-12.com/news/2026/9/11/2026-football-reports.aspx"
     }
   },
-  "teams": {}
+  "teams": {
+    "UCLA": [
+      {
+        "player": "Ty Dieffenbach",
+        "position": "QB",
+        "status": "Championship-week availability unresolved",
+        "text": "Dieffenbach played through the hip injury after being listed questionable for the USC game; the official Big Ten championship report has not yet been posted.",
+        "source_type": "manual_verified_context",
+        "source_label": "Kickoff Status",
+        "source_url": "https://kickoffstatus.com/games/2026-12-05-indiana-at-ucla/",
+        "verified_at_utc": "2026-11-29T20:45:00Z",
+        "valid_until_utc": "2026-12-06T04:30:00Z",
+        "market_context_relevant": true,
+        "withhold_public_signal": true,
+        "availability_adjustment_points": null,
+        "model_usage": "display_and_signal_hold_only"
+      }
+    ]
+  }
 }

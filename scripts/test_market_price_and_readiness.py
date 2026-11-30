@@ -25,6 +25,65 @@ from scripts.capture_closing_lines import load_existing_game_keys
 
 
 class PriceContractTest(unittest.TestCase):
+    def test_cfb_neutral_site_market_can_reverse_provider_orientation(self):
+        schedule_game = {
+            "game_id": "title-game",
+            "home_team": "UCLA",
+            "away_team": "Indiana",
+            "neutral_site": True,
+            "start_date": "2026-12-06T01:00:00Z",
+        }
+        provider_market = {
+            "id": "provider-title-game",
+            "home_team": "Indiana",
+            "away_team": "UCLA",
+            "commence_time": "2026-12-06T01:00:00Z",
+            "spread_home": -13.5,
+            "total": 39.5,
+            "reference_spread": {
+                "home_spread": -13.5,
+                "away_spread": 13.5,
+                "home_price": -115,
+                "away_price": -105,
+                "no_vig_probability": {"home": 0.82, "away": 0.18},
+            },
+            "reference_moneyline": {
+                "home_price": -575,
+                "away_price": 425,
+                "no_vig_probability": {"home": 0.82, "away": 0.18},
+            },
+            "book_lines": [{
+                "spread": {
+                    "home_spread": -13.5,
+                    "away_spread": 13.5,
+                    "home_price": -115,
+                    "away_price": -105,
+                },
+                "moneyline": {"home_price": -575, "away_price": 425},
+            }],
+        }
+        lookup = {("Indiana", "UCLA"): [provider_market]}
+
+        market = market_for_schedule_game(lookup, schedule_game)
+
+        self.assertEqual(market["home_team"], "UCLA")
+        self.assertEqual(market["away_team"], "Indiana")
+        self.assertEqual(market["spread_home"], 13.5)
+        self.assertEqual(market["total"], 39.5)
+        self.assertEqual(market["reference_spread"]["home_price"], -105)
+        self.assertEqual(market["reference_spread"]["away_price"], -115)
+        self.assertEqual(market["reference_moneyline"]["home_price"], 425)
+        self.assertEqual(market["reference_moneyline"]["away_price"], -575)
+        self.assertEqual(
+            market["reference_spread"]["no_vig_probability"],
+            {"home": 0.18, "away": 0.82},
+        )
+        self.assertEqual(
+            market["book_lines"][0]["spread"]["home_spread"],
+            13.5,
+        )
+        self.assertTrue(market["schedule_orientation_reversed"])
+
     def test_same_team_rematches_do_not_share_market_or_frozen_result(self):
         earlier = {
             "game_id": "earlier",

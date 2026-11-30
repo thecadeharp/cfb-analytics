@@ -22,6 +22,7 @@ Production rules:
 - Full schedules include FCS opponents for season-win distributions
 """
 
+import copy
 import json
 import math
 import os
@@ -2271,23 +2272,117 @@ def build_odds_lookup(odds):
     return lookup
 
 
-def market_for_schedule_game(odds_lookup, game, max_hours=36):
-    candidates = odds_lookup.get(
-        (game.get("home_team"), game.get("away_team")),
-        [],
+def reverse_market_orientation(market):
+    """Orient a neutral-site market to the schedule's nominal home team.
+
+    Sportsbooks and schedule providers can assign opposite home/away labels at
+    neutral venues. The matchup is still identical, but every side-specific
+    spread, price and probability must be reversed before comparison.
+    """
+    oriented = copy.deepcopy(market)
+    oriented["home_team"], oriented["away_team"] = (
+        oriented.get("away_team"),
+        oriented.get("home_team"),
     )
+    for home_key, away_key in (
+        ("provider_home_team", "provider_away_team"),
+        ("home_level", "away_level"),
+    ):
+        oriented[home_key], oriented[away_key] = (
+            oriented.get(away_key),
+            oriented.get(home_key),
+        )
+
+    spread = optional_number(oriented.get("spread_home"))
+    if spread is not None:
+        oriented["spread_home"] = -spread
+
+    for row in oriented.get("spread_outliers_removed", []) or []:
+        value = optional_number(row.get("value"))
+        if value is not None:
+            row["value"] = -value
+
+    def swap_probabilities(payload):
+        if not isinstance(payload, dict):
+            return
+        for key in ("implied_probability", "no_vig_probability"):
+            probabilities = payload.get(key)
+            if isinstance(probabilities, dict):
+                probabilities["home"], probabilities["away"] = (
+                    probabilities.get("away"),
+                    probabilities.get("home"),
+                )
+
+    reference_spread = oriented.get("reference_spread")
+    if isinstance(reference_spread, dict):
+        reference_spread["home_spread"], reference_spread["away_spread"] = (
+            reference_spread.get("away_spread"),
+            reference_spread.get("home_spread"),
+        )
+        reference_spread["home_price"], reference_spread["away_price"] = (
+            reference_spread.get("away_price"),
+            reference_spread.get("home_price"),
+        )
+        swap_probabilities(reference_spread)
+
+    reference_moneyline = oriented.get("reference_moneyline")
+    if isinstance(reference_moneyline, dict):
+        reference_moneyline["home_price"], reference_moneyline["away_price"] = (
+            reference_moneyline.get("away_price"),
+            reference_moneyline.get("home_price"),
+        )
+        swap_probabilities(reference_moneyline)
+
+    for book in oriented.get("book_lines", []) or []:
+        book_spread = book.get("spread")
+        if isinstance(book_spread, dict):
+            book_spread["home_spread"], book_spread["away_spread"] = (
+                book_spread.get("away_spread"),
+                book_spread.get("home_spread"),
+            )
+            book_spread["home_price"], book_spread["away_price"] = (
+                book_spread.get("away_price"),
+                book_spread.get("home_price"),
+            )
+        book_moneyline = book.get("moneyline")
+        if isinstance(book_moneyline, dict):
+            book_moneyline["home_price"], book_moneyline["away_price"] = (
+                book_moneyline.get("away_price"),
+                book_moneyline.get("home_price"),
+            )
+            swap_probabilities(book_moneyline)
+
+    oriented["schedule_orientation_reversed"] = True
+    return oriented
+
+
+def market_for_schedule_game(odds_lookup, game, max_hours=36):
+    home = game.get("home_team")
+    away = game.get("away_team")
+    candidates = [
+        (market, False)
+        for market in odds_lookup.get((home, away), [])
+    ]
+    if bool(game.get("neutral_site")):
+        candidates.extend(
+            (market, True)
+            for market in odds_lookup.get((away, home), [])
+        )
     kickoff = parse_utc(game.get("start_date"))
     if kickoff is None:
         return None
     dated = []
-    for market in candidates:
+    for market, reversed_orientation in candidates:
         commence = parse_utc(market.get("commence_time"))
         if commence is None:
             continue
         distance = abs((commence - kickoff).total_seconds())
         if distance <= max_hours * 3600:
-            dated.append((distance, market))
-    return min(dated, key=lambda item: item[0])[1] if dated else None
+            dated.append((distance, market, reversed_orientation))
+    if not dated:
+        return None
+    _, market, reversed_orientation = min(dated, key=lambda item: item[0])
+    return reverse_market_orientation(market) if reversed_orientation else market
 
 
 def market_payload(market):
