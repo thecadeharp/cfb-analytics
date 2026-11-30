@@ -1,16 +1,17 @@
 {
-  "captured_at_utc": "2026-11-30T02:46:42.719176+00:00",
+  "captured_at_utc": "2026-11-30T03:09:16.968192+00:00",
   "model_version": "production-model-a-2026-week1-freeze-v1",
-  "snapshots_added": 10,
+  "snapshots_added": 9,
   "excluded_untracked_games": 127,
+  "excluded_availability_hold_games": 13,
   "ledger_path": "data/snapshots/projection_market_snapshots.jsonl",
-  "note": "Prospective timestamped Model A model/market snapshot. Closing lines are evaluation targets only. tracking_eligible=false and FCS fallback games are excluded.",
+  "note": "Prospective timestamped Model A model/market snapshot. Closing lines are evaluation targets only. tracking_eligible=false, FCS fallback games and active availability holds are excluded.",
   "snapshots": [
     {
-      "snapshot_id": "182d01c13e9a14a84dfaa4d5",
-      "captured_at_utc": "2026-11-30T02:46:42.719176+00:00",
+      "snapshot_id": "10076eb4837497be0fff11e9",
+      "captured_at_utc": "2026-11-30T03:09:16.968192+00:00",
       "model_version": "production-model-a-2026-week1-freeze-v1",
-      "projection_source_generated": "2026-11-30T02:46:39.120712",
+      "projection_source_generated": "2026-11-30T03:09:12.680402",
       "model_type": "fbs_full_model",
       "tracking_eligible": true,
       "game_id": 401869535,
@@ -56,7 +57,7 @@
           "home_price": -115,
           "away_spread": 13.5,
           "away_price": -105,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.53488372,
             "away": 0.51219512
@@ -75,7 +76,7 @@
           "under_total": 52.0,
           "over_price": -110,
           "under_price": -110,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "over": 0.52380952,
             "under": 0.52380952
@@ -92,7 +93,7 @@
           "bookmaker_key": "betonlineag",
           "home_price": -550,
           "away_price": 415,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.84615385,
             "away": 0.19417476
@@ -113,7 +114,7 @@
           "price": -115,
           "bookmaker": "theScore Bet",
           "bookmaker_key": "espnbet",
-          "last_update": "2026-11-30T02:45:32Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "execution_total": {
@@ -122,7 +123,7 @@
           "price": -115,
           "bookmaker": "BetMGM",
           "bookmaker_key": "betmgm",
-          "last_update": "2026-11-30T02:46:08Z",
+          "last_update": "2026-11-30T03:08:51Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "price_policy": "single_book_two_sided_quote_only",
@@ -149,10 +150,10 @@
       }
     },
     {
-      "snapshot_id": "2f523fab8c21fd78e0fcb4bb",
-      "captured_at_utc": "2026-11-30T02:46:42.719176+00:00",
+      "snapshot_id": "f2aac028405cfac12e503839",
+      "captured_at_utc": "2026-11-30T03:09:16.968192+00:00",
       "model_version": "production-model-a-2026-week1-freeze-v1",
-      "projection_source_generated": "2026-11-30T02:46:39.120712",
+      "projection_source_generated": "2026-11-30T03:09:12.680402",
       "model_type": "fbs_full_model",
       "tracking_eligible": true,
       "game_id": 401869546,
@@ -198,7 +199,7 @@
           "home_price": -103,
           "away_spread": 3.5,
           "away_price": -117,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.50738916,
             "away": 0.53917051
@@ -217,7 +218,7 @@
           "under_total": 51.5,
           "over_price": -110,
           "under_price": -110,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "over": 0.52380952,
             "under": 0.52380952
@@ -234,7 +235,7 @@
           "bookmaker_key": "betonlineag",
           "home_price": -160,
           "away_price": 140,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.61538462,
             "away": 0.41666667
@@ -255,7 +256,7 @@
           "price": -114,
           "bookmaker": "BetRivers",
           "bookmaker_key": "betrivers",
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:11Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "execution_total": {
@@ -264,7 +265,7 @@
           "price": -110,
           "bookmaker": "DraftKings",
           "bookmaker_key": "draftkings",
-          "last_update": "2026-11-30T02:45:30Z",
+          "last_update": "2026-11-30T03:08:14Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "price_policy": "single_book_two_sided_quote_only",
@@ -291,10 +292,10 @@
       }
     },
     {
-      "snapshot_id": "2249739e63c431b129dadbe8",
-      "captured_at_utc": "2026-11-30T02:46:42.719176+00:00",
+      "snapshot_id": "6309369fce277395ee778a66",
+      "captured_at_utc": "2026-11-30T03:09:16.968192+00:00",
       "model_version": "production-model-a-2026-week1-freeze-v1",
-      "projection_source_generated": "2026-11-30T02:46:39.120712",
+      "projection_source_generated": "2026-11-30T03:09:12.680402",
       "model_type": "fbs_full_model",
       "tracking_eligible": true,
       "game_id": 401869542,
@@ -340,7 +341,7 @@
           "home_price": -115,
           "away_spread": 16.0,
           "away_price": -105,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.53488372,
             "away": 0.51219512
@@ -359,7 +360,7 @@
           "under_total": 58.0,
           "over_price": -110,
           "under_price": -110,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "over": 0.52380952,
             "under": 0.52380952
@@ -376,7 +377,7 @@
           "bookmaker_key": "betonlineag",
           "home_price": -750,
           "away_price": 534,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.88235294,
             "away": 0.15772871
@@ -397,7 +398,7 @@
           "price": -120,
           "bookmaker": "Novig",
           "bookmaker_key": "novig",
-          "last_update": "2026-11-30T02:46:08Z",
+          "last_update": "2026-11-30T03:08:53Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "execution_total": {
@@ -406,7 +407,7 @@
           "price": -117,
           "bookmaker": "BetRivers",
           "bookmaker_key": "betrivers",
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:11Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "price_policy": "single_book_two_sided_quote_only",
@@ -433,10 +434,10 @@
       }
     },
     {
-      "snapshot_id": "fbd036f162f0fe729ec11850",
-      "captured_at_utc": "2026-11-30T02:46:42.719176+00:00",
+      "snapshot_id": "bc5cd5bfb0d31e2959d395ca",
+      "captured_at_utc": "2026-11-30T03:09:16.968192+00:00",
       "model_version": "production-model-a-2026-week1-freeze-v1",
-      "projection_source_generated": "2026-11-30T02:46:39.120712",
+      "projection_source_generated": "2026-11-30T03:09:12.680402",
       "model_type": "fbs_full_model",
       "tracking_eligible": true,
       "game_id": 401869533,
@@ -482,7 +483,7 @@
           "home_price": -117,
           "away_spread": 2.5,
           "away_price": -103,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.53917051,
             "away": 0.50738916
@@ -501,7 +502,7 @@
           "under_total": 62.0,
           "over_price": -110,
           "under_price": -110,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "over": 0.52380952,
             "under": 0.52380952
@@ -518,7 +519,7 @@
           "bookmaker_key": "betonlineag",
           "home_price": -145,
           "away_price": 125,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.59183673,
             "away": 0.44444444
@@ -536,10 +537,10 @@
           "team": "Utah",
           "team_spread": -2.5,
           "home_spread": -2.5,
-          "price": -115,
-          "bookmaker": "DraftKings",
-          "bookmaker_key": "draftkings",
-          "last_update": "2026-11-30T02:45:30Z",
+          "price": -113,
+          "bookmaker": "Novig",
+          "bookmaker_key": "novig",
+          "last_update": "2026-11-30T03:08:53Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "execution_total": {
@@ -548,7 +549,7 @@
           "price": -110,
           "bookmaker": "BetOnline.ag",
           "bookmaker_key": "betonlineag",
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "price_policy": "single_book_two_sided_quote_only",
@@ -575,10 +576,10 @@
       }
     },
     {
-      "snapshot_id": "1218c7a025d5e239e052f48a",
-      "captured_at_utc": "2026-11-30T02:46:42.719176+00:00",
+      "snapshot_id": "4e2e281140bf8bba8328b2a5",
+      "captured_at_utc": "2026-11-30T03:09:16.968192+00:00",
       "model_version": "production-model-a-2026-week1-freeze-v1",
-      "projection_source_generated": "2026-11-30T02:46:39.120712",
+      "projection_source_generated": "2026-11-30T03:09:12.680402",
       "model_type": "fbs_full_model",
       "tracking_eligible": true,
       "game_id": 401869536,
@@ -624,7 +625,7 @@
           "home_price": -105,
           "away_spread": -7.5,
           "away_price": -115,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.51219512,
             "away": 0.53488372
@@ -643,7 +644,7 @@
           "under_total": 49.5,
           "over_price": -110,
           "under_price": -110,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "over": 0.52380952,
             "under": 0.52380952
@@ -660,7 +661,7 @@
           "bookmaker_key": "betonlineag",
           "home_price": 245,
           "away_price": -300,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.28985507,
             "away": 0.75
@@ -681,7 +682,7 @@
           "price": 102,
           "bookmaker": "ProphetX",
           "bookmaker_key": "prophetx",
-          "last_update": "2026-11-30T02:46:06Z",
+          "last_update": "2026-11-30T03:08:50Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "execution_total": {
@@ -690,7 +691,7 @@
           "price": -108,
           "bookmaker": "BetMGM",
           "bookmaker_key": "betmgm",
-          "last_update": "2026-11-30T02:46:08Z",
+          "last_update": "2026-11-30T03:08:51Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "price_policy": "single_book_two_sided_quote_only",
@@ -717,10 +718,10 @@
       }
     },
     {
-      "snapshot_id": "993edc499bfba6bfebb39b65",
-      "captured_at_utc": "2026-11-30T02:46:42.719176+00:00",
+      "snapshot_id": "bea4821294a6aabde6572741",
+      "captured_at_utc": "2026-11-30T03:09:16.968192+00:00",
       "model_version": "production-model-a-2026-week1-freeze-v1",
-      "projection_source_generated": "2026-11-30T02:46:39.120712",
+      "projection_source_generated": "2026-11-30T03:09:12.680402",
       "model_type": "fbs_full_model",
       "tracking_eligible": true,
       "game_id": 401858318,
@@ -766,7 +767,7 @@
           "home_price": -115,
           "away_spread": 3.0,
           "away_price": -105,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.53488372,
             "away": 0.51219512
@@ -785,7 +786,7 @@
           "under_total": 58.5,
           "over_price": -110,
           "under_price": -110,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "over": 0.52380952,
             "under": 0.52380952
@@ -802,7 +803,7 @@
           "bookmaker_key": "betonlineag",
           "home_price": -157,
           "away_price": 137,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.61089494,
             "away": 0.42194093
@@ -823,16 +824,16 @@
           "price": -118,
           "bookmaker": "BetRivers",
           "bookmaker_key": "betrivers",
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:11Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "execution_total": {
           "direction": "UNDER",
           "total": 58.5,
-          "price": -104,
+          "price": -106,
           "bookmaker": "Novig",
           "bookmaker_key": "novig",
-          "last_update": "2026-11-30T02:46:08Z",
+          "last_update": "2026-11-30T03:08:53Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "price_policy": "single_book_two_sided_quote_only",
@@ -859,10 +860,10 @@
       }
     },
     {
-      "snapshot_id": "4df1ea869a1f7d4bc7fe0e44",
-      "captured_at_utc": "2026-11-30T02:46:42.719176+00:00",
+      "snapshot_id": "241d6fb0d4ce6e992fbc27b4",
+      "captured_at_utc": "2026-11-30T03:09:16.968192+00:00",
       "model_version": "production-model-a-2026-week1-freeze-v1",
-      "projection_source_generated": "2026-11-30T02:46:39.120712",
+      "projection_source_generated": "2026-11-30T03:09:12.680402",
       "model_type": "fbs_full_model",
       "tracking_eligible": true,
       "game_id": 401869545,
@@ -908,7 +909,7 @@
           "home_price": -108,
           "away_spread": 9.5,
           "away_price": -112,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.51923077,
             "away": 0.52830189
@@ -927,7 +928,7 @@
           "under_total": 44.5,
           "over_price": -110,
           "under_price": -110,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "over": 0.52380952,
             "under": 0.52380952
@@ -944,7 +945,7 @@
           "bookmaker_key": "betonlineag",
           "home_price": -330,
           "away_price": 267,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.76744186,
             "away": 0.27247956
@@ -965,7 +966,7 @@
           "price": -104,
           "bookmaker": "Novig",
           "bookmaker_key": "novig",
-          "last_update": "2026-11-30T02:46:08Z",
+          "last_update": "2026-11-30T03:08:53Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "execution_total": {
@@ -974,7 +975,7 @@
           "price": 100,
           "bookmaker": "Novig",
           "bookmaker_key": "novig",
-          "last_update": "2026-11-30T02:46:08Z",
+          "last_update": "2026-11-30T03:08:53Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "price_policy": "single_book_two_sided_quote_only",
@@ -1001,152 +1002,10 @@
       }
     },
     {
-      "snapshot_id": "9f1b59dade6728de4acde232",
-      "captured_at_utc": "2026-11-30T02:46:42.719176+00:00",
+      "snapshot_id": "f81a26e51358b4a41dd3fb6a",
+      "captured_at_utc": "2026-11-30T03:09:16.968192+00:00",
       "model_version": "production-model-a-2026-week1-freeze-v1",
-      "projection_source_generated": "2026-11-30T02:46:39.120712",
-      "model_type": "fbs_full_model",
-      "tracking_eligible": true,
-      "game_id": 401869534,
-      "week": 14,
-      "start_date": "2026-12-06T01:00:00.000Z",
-      "season_type": "regular",
-      "schedule_phase": "conference_championship",
-      "postseason_round": null,
-      "bowl_name": null,
-      "display_label": "Big Ten Championship",
-      "home_team": "UCLA",
-      "away_team": "Indiana",
-      "home_conference": "Big Ten",
-      "away_conference": "Big Ten",
-      "matchup_segment": "p4_vs_p4",
-      "matchup_segment_version": "thi-matchup-segments-v1-2026-11-25",
-      "neutral_site": true,
-      "model": {
-        "home_spread": 1.0,
-        "total": 55.0,
-        "home_win_probability": 47.5
-      },
-      "public_projection": {
-        "home_spread": 1.0,
-        "total": 55.0,
-        "weather_applied": true
-      },
-      "weather_at_snapshot": {
-        "conditions_line": "Indoor \u00b7 Climate controlled \u00b7 Weather Neutral",
-        "impact": "Minimal",
-        "total_adjustment": 0.0,
-        "spread_adjustment": 0.0,
-        "spread_status": "LOCKED"
-      },
-      "market_at_snapshot": {
-        "home_spread": 14.0,
-        "total": 38.5,
-        "bookmaker": "Consensus (9 books)",
-        "reference_spread": {
-          "bookmaker": "BetOnline.ag",
-          "bookmaker_key": "betonlineag",
-          "home_spread": 14.0,
-          "home_price": -113,
-          "away_spread": -14.0,
-          "away_price": -107,
-          "last_update": "2026-11-30T02:45:31Z",
-          "implied_probability": {
-            "home": 0.53051643,
-            "away": 0.51690821
-          },
-          "no_vig_probability": {
-            "home": 0.50649604,
-            "away": 0.49350396
-          },
-          "overround": 0.04742464,
-          "price_format": "american"
-        },
-        "reference_total": {
-          "bookmaker": "BetOnline.ag",
-          "bookmaker_key": "betonlineag",
-          "total": 38.5,
-          "under_total": 38.5,
-          "over_price": -110,
-          "under_price": -110,
-          "last_update": "2026-11-30T02:45:31Z",
-          "implied_probability": {
-            "over": 0.52380952,
-            "under": 0.52380952
-          },
-          "no_vig_probability": {
-            "over": 0.5,
-            "under": 0.5
-          },
-          "overround": 0.04761905,
-          "price_format": "american"
-        },
-        "reference_moneyline": {
-          "bookmaker": "BetOnline.ag",
-          "bookmaker_key": "betonlineag",
-          "home_price": 415,
-          "away_price": -550,
-          "last_update": "2026-11-30T02:45:31Z",
-          "implied_probability": {
-            "home": 0.19417476,
-            "away": 0.84615385
-          },
-          "no_vig_probability": {
-            "home": 0.18664752,
-            "away": 0.81335248
-          },
-          "overround": 0.0403286,
-          "price_format": "american"
-        },
-        "moneyline_book_count": 10,
-        "moneyline_policy_version": "relative-market-fit-v1-2026-11-25",
-        "execution_spread": {
-          "team": "UCLA",
-          "team_spread": 14.0,
-          "home_spread": 14.0,
-          "price": -110,
-          "bookmaker": "Fanatics",
-          "bookmaker_key": "fanatics",
-          "last_update": "2026-11-30T02:43:49Z",
-          "selection_policy": "best_fresh_two_sided_quote"
-        },
-        "execution_total": {
-          "direction": "OVER",
-          "total": 38.5,
-          "price": -108,
-          "bookmaker": "DraftKings",
-          "bookmaker_key": "draftkings",
-          "last_update": "2026-11-30T02:45:30Z",
-          "selection_policy": "best_fresh_two_sided_quote"
-        },
-        "price_policy": "single_book_two_sided_quote_only",
-        "execution_policy": "Best fresh two-sided quote for the THI side/direction, maximum -125 price, with consensus retained as benchmark."
-      },
-      "comparison_at_snapshot": {
-        "disagreement": 13.0,
-        "preferred_side": "UCLA",
-        "market_disagreement_status": "OUTLIER",
-        "status_system": "v2_the_signal"
-      },
-      "clv": {
-        "closing_home_spread": null,
-        "clv_points_preferred_side": null,
-        "beat_close": null,
-        "settled": false
-      },
-      "result": {
-        "home_points": null,
-        "away_points": null,
-        "actual_home_margin": null,
-        "ats_result_at_snapshot": null,
-        "settled": false
-      }
-    },
-    {
-      "snapshot_id": "16ffa9a4a824d19a9a604fbf",
-      "captured_at_utc": "2026-11-30T02:46:42.719176+00:00",
-      "model_version": "production-model-a-2026-week1-freeze-v1",
-      "projection_source_generated": "2026-11-30T02:46:39.120712",
+      "projection_source_generated": "2026-11-30T03:09:12.680402",
       "model_type": "fbs_full_model",
       "tracking_eligible": true,
       "game_id": 401869532,
@@ -1192,7 +1051,7 @@
           "home_price": -110,
           "away_spread": 7.5,
           "away_price": -110,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.52380952,
             "away": 0.52380952
@@ -1211,7 +1070,7 @@
           "under_total": 53.5,
           "over_price": -110,
           "under_price": -110,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "over": 0.52380952,
             "under": 0.52380952
@@ -1228,7 +1087,7 @@
           "bookmaker_key": "betonlineag",
           "home_price": -300,
           "away_price": 245,
-          "last_update": "2026-11-30T02:45:31Z",
+          "last_update": "2026-11-30T03:08:10Z",
           "implied_probability": {
             "home": 0.75,
             "away": 0.28985507
@@ -1249,16 +1108,16 @@
           "price": -108,
           "bookmaker": "BetMGM",
           "bookmaker_key": "betmgm",
-          "last_update": "2026-11-30T02:46:08Z",
+          "last_update": "2026-11-30T03:08:51Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "execution_total": {
           "direction": "OVER",
           "total": 52.5,
-          "price": -105,
-          "bookmaker": "FanDuel",
-          "bookmaker_key": "fanduel",
-          "last_update": "2026-11-30T02:46:08Z",
+          "price": -110,
+          "bookmaker": "Caesars",
+          "bookmaker_key": "williamhill_us",
+          "last_update": "2026-11-30T03:07:35Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "price_policy": "single_book_two_sided_quote_only",
@@ -1285,10 +1144,10 @@
       }
     },
     {
-      "snapshot_id": "83130eb1c1c7a5c2a7dd4f7f",
-      "captured_at_utc": "2026-11-30T02:46:42.719176+00:00",
+      "snapshot_id": "bdf87108063b152202392b83",
+      "captured_at_utc": "2026-11-30T03:09:16.968192+00:00",
       "model_version": "production-model-a-2026-week1-freeze-v1",
-      "projection_source_generated": "2026-11-30T02:46:39.120712",
+      "projection_source_generated": "2026-11-30T03:09:12.680402",
       "model_type": "fbs_full_model",
       "tracking_eligible": true,
       "game_id": 401862844,
@@ -1328,7 +1187,7 @@
           "home_price": -108,
           "away_spread": 1.0,
           "away_price": -110,
-          "last_update": "2026-11-30T02:46:08Z",
+          "last_update": "2026-11-30T03:08:51Z",
           "implied_probability": {
             "home": 0.51923077,
             "away": 0.52380952
@@ -1347,7 +1206,7 @@
           "under_total": 40.5,
           "over_price": -108,
           "under_price": -110,
-          "last_update": "2026-11-30T02:46:08Z",
+          "last_update": "2026-11-30T03:08:51Z",
           "implied_probability": {
             "over": 0.51923077,
             "under": 0.52380952
@@ -1364,7 +1223,7 @@
           "bookmaker_key": "betmgm",
           "home_price": -110,
           "away_price": -108,
-          "last_update": "2026-11-30T02:46:08Z",
+          "last_update": "2026-11-30T03:08:51Z",
           "implied_probability": {
             "home": 0.52380952,
             "away": 0.51923077
@@ -1385,7 +1244,7 @@
           "price": -115,
           "bookmaker": "DraftKings",
           "bookmaker_key": "draftkings",
-          "last_update": "2026-11-30T02:45:30Z",
+          "last_update": "2026-11-30T03:08:14Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "execution_total": {
@@ -1394,7 +1253,7 @@
           "price": -105,
           "bookmaker": "FanDuel",
           "bookmaker_key": "fanduel",
-          "last_update": "2026-11-30T02:46:08Z",
+          "last_update": "2026-11-30T03:08:50Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "price_policy": "single_book_two_sided_quote_only",
