@@ -5,6 +5,7 @@ const ui = fs.readFileSync("player-intelligence.js", "utf8");
 const cbb = fs.readFileSync("cbb-site.js", "utf8");
 const html = fs.readFileSync("index.html", "utf8");
 const payload = JSON.parse(fs.readFileSync("data/player_projections.json", "utf8"));
+const cfbBoard = JSON.parse(fs.readFileSync("data/projections.json", "utf8"));
 
 assert(ui.includes('data-player-section="ratings"'), "CFB ratings subtab is missing");
 assert(ui.includes('data-player-section="projections"'), "CFB projections subtab is missing");
@@ -24,7 +25,17 @@ assert(!cbb.includes('data-cbb-player-section-target="projections"'), "CBB playe
 assert.strictEqual(payload.meta.status, "research_only");
 assert.strictEqual(payload.meta.model_usage, "display_only_not_used_by_model_a");
 assert.strictEqual(payload.meta.market_data_usage, "none_ingested_retained_or_displayed");
-assert(payload.projections.length >= 500, "Projection board coverage is unexpectedly low");
+const activeTeams = new Set(
+  cfbBoard.games
+    .filter(game => !["completed", "final"].includes(game.status))
+    .flatMap(game => [game.home?.team, game.away?.team])
+    .filter(Boolean)
+);
+const projectedTeams = new Set(payload.projections.map(row => row.team).filter(Boolean));
+assert(activeTeams.size > 0, "Active CFB slate is unexpectedly empty");
+assert([...activeTeams].every(team => projectedTeams.has(team)), "Player forecasts do not cover every active CFB team");
+assert(payload.projections.length >= activeTeams.size * 5, "Projection board has too few established-role forecasts for the active slate");
+assert.strictEqual(new Set(payload.projections.map(row => row.athlete_id)).size, payload.projections.length, "Projection athlete IDs must be unique");
 assert(payload.projections.every(row => ["QB", "RB", "WR", "TE"].includes(row.position_group)));
 assert(payload.projections.every(row => row.matchup && row.projection && row.confidence));
 

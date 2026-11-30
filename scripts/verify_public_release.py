@@ -90,6 +90,16 @@ def verify(payloads: dict[str, dict], raw_assets: dict[str, bytes] | None = None
     cbb_games = cbb_board.get("games") or []
     cfb_games = cfb_board.get("games") or []
     projected_players = cfb_player_projections.get("projections") or []
+    active_cfb_teams = {
+        (game.get(side) or {}).get("team")
+        for game in cfb_games
+        if game.get("status") not in {"completed", "final"}
+        for side in ("home", "away")
+        if (game.get(side) or {}).get("team")
+    }
+    projected_cfb_teams = {
+        row.get("team") for row in projected_players if row.get("team")
+    }
 
     checks.extend([
         (manifest.get("meta", {}).get("version") == "thi-static-cache-manifest-v1.0", "Cache manifest is current schema"),
@@ -107,7 +117,13 @@ def verify(payloads: dict[str, dict], raw_assets: dict[str, bytes] | None = None
         (cfb_player_projections.get("meta", {}).get("status") == "research_only", "CFB player projections remain research-only"),
         (cfb_player_projections.get("meta", {}).get("model_usage") == "display_only_not_used_by_model_a", "CFB player projections remain isolated from Model A"),
         (cfb_player_projections.get("meta", {}).get("market_data_usage") == "none_ingested_retained_or_displayed", "CFB player forecasts exclude player market data"),
-        (len(projected_players) >= 500 and unique_non_null(projected_players, "athlete_id"), "CFB player projection board has unique national coverage"),
+        (
+            bool(active_cfb_teams)
+            and active_cfb_teams <= projected_cfb_teams
+            and len(projected_players) >= len(active_cfb_teams) * 5
+            and unique_non_null(projected_players, "athlete_id"),
+            "CFB player projection board has unique active-slate coverage",
+        ),
         (cfb_player_projections.get("meta", {}).get("projection_count") == len(projected_players), "CFB player projection count matches metadata"),
         (health.get("meta", {}).get("status") in {"healthy", "attention_required"}, "CBB health contract is readable"),
         (operations.get("meta", {}).get("version") == "thi-operations-readiness-v1.0", "Operations report is current schema"),
