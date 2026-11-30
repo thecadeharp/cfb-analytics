@@ -1465,6 +1465,22 @@
       .filter(note => note?.withhold_public_signal === true);
   }
 
+  function editorialAvailabilityScenario(game, notes = criticalAvailabilityNotes(game)) {
+    const gameId = String(game?.game_id ?? "");
+    const note = notes.find(row => {
+      const scenario = row?.editorial_scenario;
+      return scenario && String(scenario.game_id ?? "") === gameId;
+    });
+    const scenario = note?.editorial_scenario;
+    if (!scenario) return null;
+    const homeSpread = Number(scenario.home_spread);
+    const total = Number(scenario.total);
+    const awayScore = Number(scenario.away_score);
+    const homeScore = Number(scenario.home_score);
+    if (![homeSpread, total, awayScore, homeScore].every(Number.isFinite)) return null;
+    return { ...scenario, homeSpread, total, awayScore, homeScore };
+  }
+
   function weatherAffected(conditions) {
     const forecast = conditions?.forecast || {};
     const impact = String(conditions?.impact || "").toLowerCase();
@@ -1662,6 +1678,9 @@
       : "No market line";
     const availabilityHolds = criticalAvailabilityNotes(game);
     const availabilityHold = availabilityHolds.length > 0;
+    const editorialScenario = editorialAvailabilityScenario(game, availabilityHolds);
+    const displayedSpread = editorialScenario?.homeSpread ?? modelSpread;
+    const displayedTotal = editorialScenario?.total ?? modelTotal;
     const recommendedSide = !availabilityHold && preferred && status !== "ALIGNED" && hasValue(marketSpread)
       ? marketSideForTeam(preferred, homeName, awayName, marketSpread)
       : null;
@@ -1704,11 +1723,11 @@
 
         <td>
           <div class="line-primary">
-            ${escapeHtml(recommendedSide || favoredLine(homeName, awayName, modelSpread))}
+            ${escapeHtml(recommendedSide || favoredLine(homeName, awayName, displayedSpread))}
             ${spreadWeatherApplied ? `<span class="weather-adjusted-dot" title="Weather-adjusted spread"></span>` : ""}
           </div>
           <div class="line-secondary">
-            ${availabilityHold ? "Raw Model A · player availability excluded" : recommendedSide ? "THI preferred side at current market" : "THI projected spread"}
+            ${editorialScenario ? `Hypothetical availability scenario · ${editorialScenario.awayScore}–${editorialScenario.homeScore} · not tracked` : availabilityHold ? "Raw Model A · player availability excluded" : recommendedSide ? "THI preferred side at current market" : "THI projected spread"}
           </div>
         </td>
 
@@ -1720,9 +1739,11 @@
         </td>
 
         <td>
-          <div class="line-primary">${formatNumber(modelTotal, 1)}</div>
+          <div class="line-primary">${formatNumber(displayedTotal, 1)}</div>
           <div class="line-secondary">
-            ${hasValue(marketTotal)
+            ${editorialScenario
+              ? "Hypothetical total · Model A unchanged"
+              : hasValue(marketTotal)
               ? `Market ${formatNumber(marketTotal, 1)}`
               : "Adjusted projected total"}
           </div>
