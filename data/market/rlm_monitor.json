@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "thi-rlm-monitor-v1.5",
-    "generated_at_utc": "2026-11-29T22:40:36.544836Z",
+    "generated_at_utc": "2026-11-30T08:08:53.754418Z",
     "status": "line_monitoring",
     "rlm_status": "public_splits_pending",
     "sharp_line_status": "monitoring",
@@ -17,10 +17,10 @@
       "review_notes": 20
     },
     "alert_count": 0,
-    "sharp_move_count": 5,
+    "sharp_move_count": 6,
     "steam_reversal_alert_count": 0,
     "steam_context_hold_count": 0,
-    "sharp_tracked_event_count": 39,
+    "sharp_tracked_event_count": 26,
     "qualified_event_count": 0,
     "sharp_book_policy": {
       "primary": "Pinnacle",
@@ -158,6 +158,28 @@
       "line_delta": 1.0,
       "movement_toward": "away",
       "movement_toward_team": "South Dakota St Jackrabbits",
+      "key_number_crossed": null,
+      "severity": "move",
+      "definition": "Observed Pinnacle spread movement from THI's first captured number. Public betting splits are unavailable, so this is not an RLM or sharp-money claim."
+    },
+    {
+      "sport": "cfb",
+      "event_id": "95fd102b4a525d900e4ef4991a705bba",
+      "start_date": "2026-12-06T01:00:00Z",
+      "away_team": "UCLA Bruins",
+      "home_team": "Indiana Hoosiers",
+      "sharp_book": "pinnacle",
+      "source": "the_odds_api_free",
+      "first_seen_at_utc": "2026-11-29T22:40:35.990148Z",
+      "last_seen_at_utc": "2026-11-30T08:08:53.306728Z",
+      "book_last_update_utc": "2026-11-30T08:08:39Z",
+      "opening_home_spread": -14.0,
+      "current_home_spread": -13.5,
+      "last_change_at_utc": "2026-11-30T08:08:53.306728Z",
+      "observations": 2,
+      "line_delta": 0.5,
+      "movement_toward": "away",
+      "movement_toward_team": "UCLA Bruins",
       "key_number_crossed": null,
       "severity": "move",
       "definition": "Observed Pinnacle spread movement from THI's first captured number. Public betting splits are unavailable, so this is not an RLM or sharp-money claim."
