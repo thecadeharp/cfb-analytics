@@ -68,6 +68,12 @@ class PostseasonNavigationTests(unittest.TestCase):
         self.assertIn('gameVenueText(game) || "Venue TBD"', source)
         self.assertNotIn("isPostseasonProjectionPeriod", source)
 
+    def test_postseason_assets_have_matching_cache_version(self):
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        version = "2026-postseason-navigation-v02"
+        self.assertIn(f'app.js?v={version}', source)
+        self.assertIn(f'ux-v2.js?v={version}', source)
+
     def test_bowl_availability_ui_is_strictly_phase_gated(self):
         source = (ROOT / "app.js").read_text(encoding="utf-8")
         self.assertIn('game?.schedule_phase !== "bowl"', source)
