@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "thi-prediction-archive-v1.1",
-    "generated_at_utc": "2026-11-30T02:56:09.045129Z",
+    "generated_at_utc": "2026-11-30T07:57:20.102863Z",
     "definition": "One immutable CFB decision per game: the first executable pregame side when available, otherwise the earliest forecast, plus every frozen CBB grading decision. Later market moves never replace the tracked side.",
     "rows": 2621,
     "cfb_games": 764,
@@ -73374,7 +73374,11 @@
       "total_result": null,
       "clv_points": null,
       "model_abs_error": null,
-      "tracking_locked": true
+      "tracking_locked": true,
+      "tracking_eligible": false,
+      "tracking_exclusion_code": "pre_freeze_availability_hold",
+      "tracking_exclusion_reason": "UCLA quarterback availability was unresolved and a verified public-signal hold was active before this snapshot was captured. The row is retained for diagnostic transparency but was not an eligible THI recommendation.",
+      "diagnostic_only": true
     },
     {
       "sport": "cfb",
