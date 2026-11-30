@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "weather-engine-v1",
-    "generated": "2026-11-30T00:19:40.735760+00:00",
+    "generated": "2026-11-30T08:15:22.947936+00:00",
     "forecast_source": "Open-Meteo",
     "venue_source": "ESPN event venue metadata",
     "broadcast_source": "ESPN event broadcast metadata",
@@ -47,13 +47,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-04T23:00Z",
-        "temperature_f": 54.0,
-        "precip_probability_pct": 49.0,
+        "temperature_f": 53.2,
+        "precip_probability_pct": 37.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 3.2,
-        "wind_gust_mph": 2.7,
+        "wind_mph": 0.3,
+        "wind_gust_mph": 0.7,
         "weather_code": 3,
         "summary": "Cloudy",
         "precipitation_label": "Dry",
@@ -66,7 +66,7 @@
           "query": "Lynchburg, VA, USA"
         }
       },
-      "conditions_line": "54\u00b0F \u00b7 3 mph wind \u00b7 Dry",
+      "conditions_line": "53\u00b0F \u00b7 0 mph wind \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
@@ -120,13 +120,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-05T00:00Z",
-        "temperature_f": 67.8,
-        "precip_probability_pct": 40.0,
-        "precipitation_in": 0.008,
+        "temperature_f": 69.5,
+        "precip_probability_pct": 37.0,
+        "precipitation_in": 0.004,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 8.3,
-        "wind_gust_mph": 17.9,
+        "wind_mph": 8.0,
+        "wind_gust_mph": 18.1,
         "weather_code": 51,
         "summary": "Drizzle",
         "precipitation_label": "Light rain",
@@ -139,7 +139,7 @@
           "query": "Statesboro, GA, USA"
         }
       },
-      "conditions_line": "68\u00b0F \u00b7 8 mph wind \u00b7 gusts 18 \u00b7 Light rain",
+      "conditions_line": "70\u00b0F \u00b7 8 mph wind \u00b7 gusts 18 \u00b7 Light rain",
       "impact": "Moderate",
       "note": "Rain may slightly suppress scoring efficiency.",
       "baseline": {
@@ -193,16 +193,16 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-05T01:00Z",
-        "temperature_f": 42.2,
-        "precip_probability_pct": 29.0,
-        "precipitation_in": 0.0,
-        "rain_in": 0.0,
+        "temperature_f": 43.8,
+        "precip_probability_pct": 27.0,
+        "precipitation_in": 0.031,
+        "rain_in": 0.031,
         "snowfall_in": 0.0,
-        "wind_mph": 6.2,
-        "wind_gust_mph": 14.3,
-        "weather_code": 3,
-        "summary": "Cloudy",
-        "precipitation_label": "Dry",
+        "wind_mph": 6.7,
+        "wind_gust_mph": 11.6,
+        "weather_code": 53,
+        "summary": "Drizzle",
+        "precipitation_label": "Light rain",
         "location": {
           "latitude": 43.6135,
           "longitude": -116.20345,
@@ -212,9 +212,9 @@
           "query": "Boise, ID, USA"
         }
       },
-      "conditions_line": "42\u00b0F \u00b7 6 mph wind \u00b7 gusts 14 \u00b7 Dry",
-      "impact": "Minimal",
-      "note": "No material weather-driven scoring effect is projected.",
+      "conditions_line": "44\u00b0F \u00b7 7 mph wind \u00b7 Light rain",
+      "impact": "Moderate",
+      "note": "Rain may slightly suppress scoring efficiency.",
       "baseline": {
         "home_spread": -21.0,
         "total": 53.5
@@ -222,16 +222,16 @@
       "adjustments": {
         "breakdown": {
           "wind": 0.0,
-          "precipitation": 0.0,
+          "precipitation": -0.5,
           "temperature": -0.5
         },
-        "raw_total_points": -0.5,
-        "total_points": -0.5,
+        "raw_total_points": -1.0,
+        "total_points": -1.0,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -21.0,
-        "total": 53.0
+        "total": 52.5
       },
       "spread_logic": {
         "status": "ACTIVE",
@@ -334,15 +334,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-05T17:00Z",
-        "temperature_f": 67.6,
-        "precip_probability_pct": 3.0,
+        "temperature_f": 69.0,
+        "precip_probability_pct": 2.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 9.0,
-        "wind_gust_mph": 13.6,
-        "weather_code": 3,
-        "summary": "Cloudy",
+        "wind_mph": 4.9,
+        "wind_gust_mph": 8.7,
+        "weather_code": 1,
+        "summary": "Partly cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 35.22709,
@@ -353,7 +353,7 @@
           "query": "Charlotte, NC, USA"
         }
       },
-      "conditions_line": "68\u00b0F \u00b7 9 mph wind \u00b7 Dry",
+      "conditions_line": "69\u00b0F \u00b7 5 mph wind \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
