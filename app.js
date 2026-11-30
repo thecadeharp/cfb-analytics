@@ -4823,11 +4823,11 @@ function renderMatchup(game) {
 
     ${editorialScenario ? `<div class="model-edge-banner" style="margin-bottom:12px;">
       <div>
-        <div class="model-edge-title">One-off hypothetical availability scenario</div>
+        <div class="model-edge-title">Availability-adjusted projection · withheld</div>
         <div class="model-edge-side">${escapeHtml(awayName)} ${editorialScenario.awayScore} · ${escapeHtml(homeName)} ${editorialScenario.homeScore}</div>
-        <div class="model-edge-context">${escapeHtml(favoredLine(homeName, awayName, editorialScenario.homeSpread))} · Total ${formatNumber(editorialScenario.total, 1)} · Editorial what-if only. Model A remains ${escapeHtml(favoredLine(homeName, awayName, modelSpread))} and this matchup is not tracked.</div>
+        <div class="model-edge-context">${escapeHtml(favoredLine(homeName, awayName, editorialScenario.homeSpread))} · Total ${formatNumber(editorialScenario.total, 1)} · Model A remains frozen separately at ${escapeHtml(favoredLine(homeName, awayName, modelSpread))}; this matchup is not tracked.</div>
       </div>
-      <span class="status status-hold">HYPOTHETICAL · WITHHELD</span>
+      <span class="status status-hold">WITHHELD</span>
     </div>` : ""}
 
     <div class="model-edge-banner">
@@ -4859,9 +4859,9 @@ function renderMatchup(game) {
 
     <div class="analysis-grid">
       <div class="analysis-card">
-        <div class="analysis-label">${editorialScenario ? "Hypothetical Scenario Line" : "THI Fair Line"}</div>
+        <div class="analysis-label">${editorialScenario ? "THI Withheld Line" : "THI Fair Line"}</div>
         <div class="analysis-value">${escapeHtml(fairLine)}</div>
-        <div class="analysis-small">${editorialScenario ? "One-off editorial scenario · Model A unchanged" : "Model-implied spread"}</div>
+        <div class="analysis-small">${editorialScenario ? "Availability-adjusted estimate · not tracked" : "Model-implied spread"}</div>
       </div>
 
       <div class="analysis-card">
@@ -4873,7 +4873,7 @@ function renderMatchup(game) {
       </div>
 
       <div class="analysis-card">
-        <div class="analysis-label">${editorialScenario ? "Hypothetical Scenario Total" : "THI Total"}</div>
+        <div class="analysis-label">${editorialScenario ? "THI Withheld Total" : "THI Total"}</div>
         <div class="analysis-value">${formatNumber(displayedTotal, 1)}</div>
         <div class="analysis-small">
           ${editorialScenario
@@ -8059,12 +8059,12 @@ function availabilityReportMarkup(awayName, homeName, game) {
       </div>
       <div class="thi-availability-scenario">
         <div><span>Published Model A · availability excluded</span><strong>${Number.isFinite(modelHomeSpread) ? `${escapeHtml(homeName)} ${escapeHtml(shortSpread(modelHomeSpread))}` : "—"}</strong></div>
-        <div><span>${editorialScenario ? "One-off hypothetical scenario" : bowlGame ? "Verified bowl-roster scenario" : "Availability-adjusted scenario"}</span><strong>${editorialScenario ? `${escapeHtml(favoredLine(homeName, awayName, editorialScenario.homeSpread))} · ${editorialScenario.awayScore}–${editorialScenario.homeScore} · Total ${formatNumber(editorialScenario.total, 1)}` : hasScenario ? `${escapeHtml(homeName)} ${escapeHtml(shortSpread(scenarioHomeSpread))}` : "No sourced point adjustment active"}</strong></div>
+        <div><span>${editorialScenario ? "Withheld availability projection" : bowlGame ? "Verified bowl-roster scenario" : "Availability-adjusted scenario"}</span><strong>${editorialScenario ? `${escapeHtml(favoredLine(homeName, awayName, editorialScenario.homeSpread))} · ${editorialScenario.awayScore}–${editorialScenario.homeScore} · Total ${formatNumber(editorialScenario.total, 1)}` : hasScenario ? `${escapeHtml(homeName)} ${escapeHtml(shortSpread(scenarioHomeSpread))}` : "No sourced point adjustment active"}</strong></div>
         <div><span>Verified team-value inputs</span><strong>${escapeHtml(awayName)} ${bowlGame ? formatNumber(awayBowlExposure, 1) : formatSigned(awayAdjustment, 1)} · ${escapeHtml(homeName)} ${bowlGame ? formatNumber(homeBowlExposure, 1) : formatSigned(homeAdjustment, 1)} pts</strong></div>
         <div><span>Report-exposure sensitivity · not applied</span><strong>${Number.isFinite(reportExposureScenarioHomeSpread) ? `${escapeHtml(favoredLine(homeName, awayName, reportExposureScenarioHomeSpread))} · ` : ""}${escapeHtml(awayName)} ${formatNumber(awayImpact?.reportExposurePoints, 1)} / ${escapeHtml(homeName)} ${formatNumber(homeImpact?.reportExposurePoints, 1)} pts</strong></div>
       </div>
       <div class="thi-availability-foot">
-        ${editorialScenario ? escapeHtml(editorialScenario.disclosure || "Editorial what-if only; not tracked.") : bowlGame ? "Bowl declarations require a timestamped source. Confirmed absences use conservative player-versus-replacement sensitivity; questionable players and staff changes remain unpriced." : "Reports expire after seven days. Negative team-value points represent a downgrade."} The scenario is shown separately and is never inserted into the published Model A projection.
+        ${editorialScenario ? escapeHtml(editorialScenario.disclosure || "Withheld availability estimate; not tracked.") : bowlGame ? "Bowl declarations require a timestamped source. Confirmed absences use conservative player-versus-replacement sensitivity; questionable players and staff changes remain unpriced." : "Reports expire after seven days. Negative team-value points represent a downgrade."} The scenario is shown separately and is never inserted into the published Model A projection.
       </div>
       <details class="thi-availability-method">
         <summary>How THI Availability Impact is calculated</summary>

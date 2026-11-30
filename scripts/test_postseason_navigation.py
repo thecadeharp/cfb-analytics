@@ -70,7 +70,7 @@ class PostseasonNavigationTests(unittest.TestCase):
 
     def test_postseason_assets_have_matching_cache_version(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
-        version = "2026-indiana-ucla-hypothetical-v01"
+        version = "2026-indiana-ucla-withheld-v01"
         self.assertIn(f'app.js?v={version}', source)
         self.assertIn(f'ux-v2.js?v={version}', source)
 

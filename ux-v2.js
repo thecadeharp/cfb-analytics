@@ -1727,7 +1727,7 @@
             ${spreadWeatherApplied ? `<span class="weather-adjusted-dot" title="Weather-adjusted spread"></span>` : ""}
           </div>
           <div class="line-secondary">
-            ${editorialScenario ? `Hypothetical availability scenario · ${editorialScenario.awayScore}–${editorialScenario.homeScore} · not tracked` : availabilityHold ? "Raw Model A · player availability excluded" : recommendedSide ? "THI preferred side at current market" : "THI projected spread"}
+            ${editorialScenario ? `Withheld availability projection · ${editorialScenario.awayScore}–${editorialScenario.homeScore} · not tracked` : availabilityHold ? "Raw Model A · player availability excluded" : recommendedSide ? "THI preferred side at current market" : "THI projected spread"}
           </div>
         </td>
 
@@ -1742,7 +1742,7 @@
           <div class="line-primary">${formatNumber(displayedTotal, 1)}</div>
           <div class="line-secondary">
             ${editorialScenario
-              ? "Hypothetical total · Model A unchanged"
+              ? "Withheld total · Model A unchanged"
               : hasValue(marketTotal)
               ? `Market ${formatNumber(marketTotal, 1)}`
               : "Adjusted projected total"}
