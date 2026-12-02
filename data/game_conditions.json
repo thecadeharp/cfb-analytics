@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "weather-engine-v1",
-    "generated": "2026-12-01T16:01:45.941070+00:00",
+    "generated": "2026-12-02T15:06:48.342414+00:00",
     "forecast_source": "Open-Meteo",
     "venue_source": "ESPN event venue metadata",
     "broadcast_source": "ESPN event broadcast metadata",
@@ -45,10 +45,30 @@
       "network": null,
       "indoor": false,
       "indoor_source": null,
-      "forecast": null,
-      "conditions_line": "Forecast unavailable",
-      "impact": "Minimal",
-      "note": "Weather source unavailable: URLError; Model A baseline remains unchanged.",
+      "forecast": {
+        "forecast_time_utc": "2026-12-04T23:00Z",
+        "temperature_f": 52.9,
+        "precip_probability_pct": 64.0,
+        "precipitation_in": 0.0,
+        "rain_in": 0.0,
+        "snowfall_in": 0.0,
+        "wind_mph": 3.6,
+        "wind_gust_mph": 4.3,
+        "weather_code": 3,
+        "summary": "Cloudy",
+        "precipitation_label": "Light rain",
+        "location": {
+          "latitude": 37.41375,
+          "longitude": -79.14225,
+          "resolved_name": "Lynchburg",
+          "resolved_admin1": "Virginia",
+          "resolved_country": "United States",
+          "query": "Lynchburg, VA, USA"
+        }
+      },
+      "conditions_line": "53\u00b0F \u00b7 4 mph wind \u00b7 Light rain",
+      "impact": "Moderate",
+      "note": "Rain may slightly suppress scoring efficiency.",
       "baseline": {
         "home_spread": -23.5,
         "total": 56.0
@@ -56,20 +76,39 @@
       "adjustments": {
         "breakdown": {
           "wind": 0.0,
-          "precipitation": 0.0,
+          "precipitation": -0.5,
           "temperature": 0.0
         },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
+        "raw_total_points": -0.5,
+        "total_points": -0.5,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -23.5,
-        "total": 56.0
+        "total": 55.5
       },
       "spread_logic": {
-        "status": "LOCKED",
-        "reason": "forecast or tendency inputs unavailable"
+        "status": "ACTIVE",
+        "home_spread_points": 0.0,
+        "favored_style_team": null,
+        "pass_lean_gap": 0.0,
+        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
+        "home_tendency": {
+          "team": "Liberty",
+          "plays": 623,
+          "epa_pass": 0.37,
+          "epa_rush": 0.35,
+          "pass_lean_score": 0.02,
+          "eligible": true
+        },
+        "away_tendency": {
+          "team": "Jacksonville State",
+          "plays": 618,
+          "epa_pass": 0.138,
+          "epa_rush": 0.138,
+          "pass_lean_score": 0.0,
+          "eligible": true
+        }
       }
     },
     "401869546": {
@@ -79,10 +118,30 @@
       "network": null,
       "indoor": false,
       "indoor_source": null,
-      "forecast": null,
-      "conditions_line": "Forecast unavailable",
-      "impact": "Minimal",
-      "note": "Weather source unavailable: URLError; Model A baseline remains unchanged.",
+      "forecast": {
+        "forecast_time_utc": "2026-12-05T00:00Z",
+        "temperature_f": 70.2,
+        "precip_probability_pct": 54.0,
+        "precipitation_in": 0.067,
+        "rain_in": 0.0,
+        "snowfall_in": 0.0,
+        "wind_mph": 7.0,
+        "wind_gust_mph": 15.9,
+        "weather_code": 80,
+        "summary": "Rain",
+        "precipitation_label": "Light rain",
+        "location": {
+          "latitude": 32.44879,
+          "longitude": -81.78317,
+          "resolved_name": "Statesboro",
+          "resolved_admin1": "Georgia",
+          "resolved_country": "United States",
+          "query": "Statesboro, GA, USA"
+        }
+      },
+      "conditions_line": "70\u00b0F \u00b7 7 mph wind \u00b7 gusts 16 \u00b7 Light rain",
+      "impact": "Moderate",
+      "note": "Rain may slightly suppress scoring efficiency.",
       "baseline": {
         "home_spread": -6.5,
         "total": 54.5
@@ -90,20 +149,39 @@
       "adjustments": {
         "breakdown": {
           "wind": 0.0,
-          "precipitation": 0.0,
+          "precipitation": -0.5,
           "temperature": 0.0
         },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
+        "raw_total_points": -0.5,
+        "total_points": -0.5,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -6.5,
-        "total": 54.5
+        "total": 54.0
       },
       "spread_logic": {
-        "status": "LOCKED",
-        "reason": "forecast or tendency inputs unavailable"
+        "status": "ACTIVE",
+        "home_spread_points": 0.0,
+        "favored_style_team": null,
+        "pass_lean_gap": 0.1,
+        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
+        "home_tendency": {
+          "team": "Georgia Southern",
+          "plays": 649,
+          "epa_pass": 0.33,
+          "epa_rush": 0.081,
+          "pass_lean_score": 0.249,
+          "eligible": true
+        },
+        "away_tendency": {
+          "team": "Louisiana Tech",
+          "plays": 605,
+          "epa_pass": 0.255,
+          "epa_rush": 0.081,
+          "pass_lean_score": 0.174,
+          "eligible": true
+        }
       }
     },
     "401869542": {
@@ -113,31 +191,70 @@
       "network": null,
       "indoor": false,
       "indoor_source": null,
-      "forecast": null,
-      "conditions_line": "Forecast unavailable",
-      "impact": "Minimal",
-      "note": "Weather source unavailable: URLError; Model A baseline remains unchanged.",
+      "forecast": {
+        "forecast_time_utc": "2026-12-05T01:00Z",
+        "temperature_f": 39.7,
+        "precip_probability_pct": 18.0,
+        "precipitation_in": 0.0,
+        "rain_in": 0.0,
+        "snowfall_in": 0.0,
+        "wind_mph": 14.9,
+        "wind_gust_mph": 27.7,
+        "weather_code": 3,
+        "summary": "Cloudy",
+        "precipitation_label": "Dry",
+        "location": {
+          "latitude": 43.6135,
+          "longitude": -116.20345,
+          "resolved_name": "Boise",
+          "resolved_admin1": "Idaho",
+          "resolved_country": "United States",
+          "query": "Boise, ID, USA"
+        }
+      },
+      "conditions_line": "40\u00b0F \u00b7 15 mph wind \u00b7 gusts 28 \u00b7 Dry",
+      "impact": "Moderate",
+      "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
         "home_spread": -21.0,
         "total": 53.5
       },
       "adjustments": {
         "breakdown": {
-          "wind": 0.0,
+          "wind": -0.5,
           "precipitation": 0.0,
-          "temperature": 0.0
+          "temperature": -0.5
         },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
+        "raw_total_points": -1.0,
+        "total_points": -1.0,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -21.0,
-        "total": 53.5
+        "total": 52.5
       },
       "spread_logic": {
-        "status": "LOCKED",
-        "reason": "forecast or tendency inputs unavailable"
+        "status": "ACTIVE",
+        "home_spread_points": 0.0,
+        "favored_style_team": null,
+        "pass_lean_gap": 0.4,
+        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
+        "home_tendency": {
+          "team": "Boise State",
+          "plays": 708,
+          "epa_pass": 0.553,
+          "epa_rush": 0.239,
+          "pass_lean_score": 0.314,
+          "eligible": true
+        },
+        "away_tendency": {
+          "team": "San Diego State",
+          "plays": 636,
+          "epa_pass": -0.012,
+          "epa_rush": 0.106,
+          "pass_lean_score": -0.118,
+          "eligible": true
+        }
       }
     },
     "401869533": {
@@ -215,10 +332,30 @@
       "network": null,
       "indoor": false,
       "indoor_source": null,
-      "forecast": null,
-      "conditions_line": "Forecast unavailable",
+      "forecast": {
+        "forecast_time_utc": "2026-12-05T17:00Z",
+        "temperature_f": 71.0,
+        "precip_probability_pct": 16.0,
+        "precipitation_in": 0.0,
+        "rain_in": 0.0,
+        "snowfall_in": 0.0,
+        "wind_mph": 8.6,
+        "wind_gust_mph": 15.7,
+        "weather_code": 3,
+        "summary": "Cloudy",
+        "precipitation_label": "Dry",
+        "location": {
+          "latitude": 35.22709,
+          "longitude": -80.84313,
+          "resolved_name": "Charlotte",
+          "resolved_admin1": "North Carolina",
+          "resolved_country": "United States",
+          "query": "Charlotte, NC, USA"
+        }
+      },
+      "conditions_line": "71\u00b0F \u00b7 9 mph wind \u00b7 gusts 16 \u00b7 Dry",
       "impact": "Minimal",
-      "note": "Weather source unavailable: URLError; Model A baseline remains unchanged.",
+      "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
         "home_spread": 7.0,
         "total": 57.5
@@ -238,8 +375,27 @@
         "total": 57.5
       },
       "spread_logic": {
-        "status": "LOCKED",
-        "reason": "forecast or tendency inputs unavailable"
+        "status": "ACTIVE",
+        "home_spread_points": 0.0,
+        "favored_style_team": null,
+        "pass_lean_gap": 0.3,
+        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
+        "home_tendency": {
+          "team": "Miami",
+          "plays": 684,
+          "epa_pass": 0.54,
+          "epa_rush": 0.082,
+          "pass_lean_score": 0.458,
+          "eligible": true
+        },
+        "away_tendency": {
+          "team": "Wake Forest",
+          "plays": 615,
+          "epa_pass": 0.473,
+          "epa_rush": 0.316,
+          "pass_lean_score": 0.157,
+          "eligible": true
+        }
       }
     },
     "401869545": {
