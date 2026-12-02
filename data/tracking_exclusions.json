@@ -1,6 +1,6 @@
 {
   "version": "thi-tracking-exclusions-v1.0",
-  "policy": "A snapshot may be removed from qualified performance records when a material late availability change occurs after freeze or when an active pregame availability hold was present before an erroneous capture. The original forecast, final score and diagnostic errors remain in the append-only audit ledger.",
+  "policy": "A snapshot may be removed from qualified performance records when a material late availability change occurs after freeze, when an active pregame availability hold was present before an erroneous capture, or when a provider fixture is later verified as a stale duplicate that conflicts with the NCAA-authoritative season schedule. The original forecast and diagnostic record remain in the append-only audit ledger.",
   "exclusions": [
     {
       "game_id": "401858513",
@@ -40,6 +40,54 @@
       "exclude_from_qualified_tracking": true,
       "retain_diagnostic_errors": true,
       "recorded_at_utc": "2026-11-30T03:05:00Z"
+    },
+    {
+      "game_id": "401862806",
+      "week": 7,
+      "away_team": "Kent State",
+      "home_team": "South Florida",
+      "code": "stale_duplicate_fixture",
+      "scope": "all_qualified_records",
+      "reason": "The frozen provider fixture conflicts with the NCAA-authoritative 2026 schedule and has no corresponding NCAA game. It is retained only as a diagnostic snapshot.",
+      "exclude_from_qualified_tracking": true,
+      "retain_diagnostic_errors": true,
+      "recorded_at_utc": "2026-12-02T02:30:00Z"
+    },
+    {
+      "game_id": "401860924",
+      "week": 9,
+      "away_team": "Oregon State",
+      "home_team": "Fresno State",
+      "code": "stale_duplicate_fixture",
+      "scope": "all_qualified_records",
+      "reason": "The frozen provider fixture conflicts with the NCAA-authoritative 2026 schedule and duplicates the verified Oregon State-Fresno State matchup played in Week 13. It is retained only as a diagnostic snapshot.",
+      "exclude_from_qualified_tracking": true,
+      "retain_diagnostic_errors": true,
+      "recorded_at_utc": "2026-12-02T02:30:00Z"
+    },
+    {
+      "game_id": "401860911",
+      "week": 10,
+      "away_team": "Boise State",
+      "home_team": "Colorado State",
+      "code": "stale_duplicate_fixture",
+      "scope": "all_qualified_records",
+      "reason": "The frozen provider fixture conflicts with the NCAA-authoritative 2026 schedule and duplicates the verified Boise State-Colorado State matchup played in Week 13. It is retained only as a diagnostic snapshot.",
+      "exclude_from_qualified_tracking": true,
+      "retain_diagnostic_errors": true,
+      "recorded_at_utc": "2026-12-02T02:30:00Z"
+    },
+    {
+      "game_id": "401864543",
+      "week": 12,
+      "away_team": "Northern Illinois",
+      "home_team": "North Dakota State",
+      "code": "stale_duplicate_fixture",
+      "scope": "all_qualified_records",
+      "reason": "The frozen provider fixture conflicts with the NCAA-authoritative 2026 schedule and has no corresponding NCAA game. It is retained only as a diagnostic snapshot.",
+      "exclude_from_qualified_tracking": true,
+      "retain_diagnostic_errors": true,
+      "recorded_at_utc": "2026-12-02T02:30:00Z"
     }
   ]
 }

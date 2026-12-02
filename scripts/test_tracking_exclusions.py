@@ -13,7 +13,13 @@ class TrackingExclusionContractTest(unittest.TestCase):
     def test_material_late_scratches_are_declared_diagnostic_only(self):
         payload = json.loads((ROOT / "data/tracking_exclusions.json").read_text())
         exclusions = {str(row.get("game_id")): row for row in payload.get("exclusions") or []}
-        self.assertEqual({"401858513", "401856882", "401869534"}, set(exclusions))
+        self.assertEqual(
+            {
+                "401858513", "401856882", "401869534",
+                "401862806", "401860924", "401860911", "401864543",
+            },
+            set(exclusions),
+        )
         for row in exclusions.values():
             self.assertTrue(row.get("exclude_from_qualified_tracking"))
             self.assertTrue(row.get("retain_diagnostic_errors"))
@@ -24,6 +30,13 @@ class TrackingExclusionContractTest(unittest.TestCase):
             "9f1b59dade6728de4acde232",
             exclusions["401869534"].get("snapshot_id"),
         )
+        for game_id in {"401862806", "401860924", "401860911", "401864543"}:
+            self.assertEqual(
+                "stale_duplicate_fixture", exclusions[game_id].get("code")
+            )
+            self.assertEqual(
+                "all_qualified_records", exclusions[game_id].get("scope")
+            )
 
     def test_excluded_rows_do_not_change_qualified_records(self):
         rows = [
