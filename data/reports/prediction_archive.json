@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "thi-prediction-archive-v1.1",
-    "generated_at_utc": "2026-11-30T09:49:14.554395Z",
+    "generated_at_utc": "2026-12-02T02:46:09.294991Z",
     "definition": "One immutable CFB decision per game: the first executable pregame side when available, otherwise the earliest forecast, plus every frozen CBB grading decision. Later market moves never replace the tracked side.",
     "rows": 2628,
     "cfb_games": 764,
@@ -10254,7 +10254,11 @@
       "total_result": null,
       "clv_points": 0.0,
       "model_abs_error": null,
-      "tracking_locked": true
+      "tracking_locked": true,
+      "tracking_eligible": false,
+      "tracking_exclusion_code": "stale_duplicate_fixture",
+      "tracking_exclusion_reason": "The frozen provider fixture conflicts with the NCAA-authoritative 2026 schedule and has no corresponding NCAA game. It is retained only as a diagnostic snapshot.",
+      "diagnostic_only": true
     },
     {
       "sport": "cfb",
@@ -13726,7 +13730,11 @@
       "total_result": null,
       "clv_points": null,
       "model_abs_error": null,
-      "tracking_locked": true
+      "tracking_locked": true,
+      "tracking_eligible": false,
+      "tracking_exclusion_code": "stale_duplicate_fixture",
+      "tracking_exclusion_reason": "The frozen provider fixture conflicts with the NCAA-authoritative 2026 schedule and duplicates the verified Oregon State-Fresno State matchup played in Week 13. It is retained only as a diagnostic snapshot.",
+      "diagnostic_only": true
     },
     {
       "game_id": 377909,
@@ -25882,7 +25890,11 @@
       "total_result": null,
       "clv_points": 2.0,
       "model_abs_error": null,
-      "tracking_locked": true
+      "tracking_locked": true,
+      "tracking_eligible": false,
+      "tracking_exclusion_code": "stale_duplicate_fixture",
+      "tracking_exclusion_reason": "The frozen provider fixture conflicts with the NCAA-authoritative 2026 schedule and duplicates the verified Boise State-Colorado State matchup played in Week 13. It is retained only as a diagnostic snapshot.",
+      "diagnostic_only": true
     },
     {
       "sport": "cfb",
@@ -53942,7 +53954,11 @@
       "total_result": null,
       "clv_points": null,
       "model_abs_error": null,
-      "tracking_locked": true
+      "tracking_locked": true,
+      "tracking_eligible": false,
+      "tracking_exclusion_code": "stale_duplicate_fixture",
+      "tracking_exclusion_reason": "The frozen provider fixture conflicts with the NCAA-authoritative 2026 schedule and has no corresponding NCAA game. It is retained only as a diagnostic snapshot.",
+      "diagnostic_only": true
     },
     {
       "sport": "cfb",
