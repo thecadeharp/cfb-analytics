@@ -28,6 +28,17 @@ def main():
 
     weeks = defaultdict(list)
     excluded = [row for row in first.values() if row.get("tracking_eligible", True) is False]
+    excluded_availability = [
+        row for row in excluded
+        if row.get("tracking_exclusion_code") in {
+            "late_material_player_scratch",
+            "pre_freeze_availability_hold",
+        }
+    ]
+    excluded_schedule_conflicts = [
+        row for row in excluded
+        if row.get("tracking_exclusion_code") == "stale_duplicate_fixture"
+    ]
     qualified = [row for row in first.values() if row.get("tracking_eligible", True) is not False]
     for row in qualified:
         if row.get("week") is not None:
@@ -89,7 +100,9 @@ def main():
         "season": {
             "frozen_snapshot_games": len(first),
             "qualified_snapshot_games": len(qualified),
-            "excluded_material_availability_games": len(excluded),
+            "excluded_qualified_games": len(excluded),
+            "excluded_material_availability_games": len(excluded_availability),
+            "excluded_schedule_conflict_games": len(excluded_schedule_conflicts),
             "settled_games": len(settled_all),
             "unsettled_or_unmatched": len(qualified) - len(settled_all),
             "model_margin_mae_points": (
