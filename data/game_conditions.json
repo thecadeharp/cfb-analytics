@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "weather-engine-v1",
-    "generated": "2026-12-04T22:01:08.824207+00:00",
+    "generated": "2026-12-05T13:22:59.298010+00:00",
     "forecast_source": "Open-Meteo",
     "venue_source": "ESPN event venue metadata",
     "broadcast_source": "ESPN event broadcast metadata",
@@ -38,142 +38,6 @@
     }
   },
   "games": {
-    "401869535": {
-      "game_id": "401869535",
-      "kickoff_utc": "2026-12-04T23:00:00+00:00",
-      "venue": "Williams Stadium (VA)",
-      "network": null,
-      "indoor": false,
-      "indoor_source": null,
-      "forecast": null,
-      "conditions_line": "Forecast unavailable",
-      "impact": "Minimal",
-      "note": "Weather source unavailable: HTTPError; Model A baseline remains unchanged.",
-      "baseline": {
-        "home_spread": -23.5,
-        "total": 56.0
-      },
-      "adjustments": {
-        "breakdown": {
-          "wind": 0.0,
-          "precipitation": 0.0,
-          "temperature": 0.0
-        },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
-        "home_spread_points": 0.0
-      },
-      "adjusted": {
-        "home_spread": -23.5,
-        "total": 56.0
-      },
-      "spread_logic": {
-        "status": "LOCKED",
-        "reason": "forecast or tendency inputs unavailable"
-      }
-    },
-    "401869546": {
-      "game_id": "401869546",
-      "kickoff_utc": "2026-12-05T00:00:00+00:00",
-      "venue": "Allen E. Paulson Stadium",
-      "network": null,
-      "indoor": false,
-      "indoor_source": null,
-      "forecast": null,
-      "conditions_line": "Forecast unavailable",
-      "impact": "Minimal",
-      "note": "Weather source unavailable: HTTPError; Model A baseline remains unchanged.",
-      "baseline": {
-        "home_spread": -6.5,
-        "total": 54.5
-      },
-      "adjustments": {
-        "breakdown": {
-          "wind": 0.0,
-          "precipitation": 0.0,
-          "temperature": 0.0
-        },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
-        "home_spread_points": 0.0
-      },
-      "adjusted": {
-        "home_spread": -6.5,
-        "total": 54.5
-      },
-      "spread_logic": {
-        "status": "LOCKED",
-        "reason": "forecast or tendency inputs unavailable"
-      }
-    },
-    "401869542": {
-      "game_id": "401869542",
-      "kickoff_utc": "2026-12-05T01:00:00+00:00",
-      "venue": "Albertsons Stadium",
-      "network": null,
-      "indoor": false,
-      "indoor_source": null,
-      "forecast": null,
-      "conditions_line": "Forecast unavailable",
-      "impact": "Minimal",
-      "note": "Weather source unavailable: HTTPError; Model A baseline remains unchanged.",
-      "baseline": {
-        "home_spread": -21.0,
-        "total": 53.5
-      },
-      "adjustments": {
-        "breakdown": {
-          "wind": 0.0,
-          "precipitation": 0.0,
-          "temperature": 0.0
-        },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
-        "home_spread_points": 0.0
-      },
-      "adjusted": {
-        "home_spread": -21.0,
-        "total": 53.5
-      },
-      "spread_logic": {
-        "status": "LOCKED",
-        "reason": "forecast or tendency inputs unavailable"
-      }
-    },
-    "401869533": {
-      "game_id": "401869533",
-      "kickoff_utc": "2026-12-05T01:00:00+00:00",
-      "venue": "AT&T Stadium",
-      "network": null,
-      "indoor": true,
-      "indoor_source": "venue_registry",
-      "forecast": null,
-      "conditions_line": "Indoor \u00b7 Climate controlled \u00b7 Weather Neutral",
-      "impact": "Minimal",
-      "note": "Indoor venue; weather adjustment is automatically zero.",
-      "baseline": {
-        "home_spread": -8.5,
-        "total": 56.0
-      },
-      "adjustments": {
-        "breakdown": {
-          "wind": 0.0,
-          "precipitation": 0.0,
-          "temperature": 0.0
-        },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
-        "home_spread_points": 0.0
-      },
-      "adjusted": {
-        "home_spread": -8.5,
-        "total": 56.0
-      },
-      "spread_logic": {
-        "status": "LOCKED",
-        "reason": "forecast or tendency inputs unavailable"
-      }
-    },
     "401869536": {
       "game_id": "401869536",
       "kickoff_utc": "2026-12-05T17:00:00+00:00",
@@ -215,10 +79,30 @@
       "network": null,
       "indoor": false,
       "indoor_source": null,
-      "forecast": null,
-      "conditions_line": "Forecast unavailable",
+      "forecast": {
+        "forecast_time_utc": "2026-12-05T17:00Z",
+        "temperature_f": 66.0,
+        "precip_probability_pct": 1.0,
+        "precipitation_in": 0.0,
+        "rain_in": 0.0,
+        "snowfall_in": 0.0,
+        "wind_mph": 4.3,
+        "wind_gust_mph": 8.1,
+        "weather_code": 3,
+        "summary": "Cloudy",
+        "precipitation_label": "Dry",
+        "location": {
+          "latitude": 35.22709,
+          "longitude": -80.84313,
+          "resolved_name": "Charlotte",
+          "resolved_admin1": "North Carolina",
+          "resolved_country": "United States",
+          "query": "Charlotte, NC, USA"
+        }
+      },
+      "conditions_line": "66\u00b0F \u00b7 4 mph wind \u00b7 Dry",
       "impact": "Minimal",
-      "note": "Weather source unavailable: HTTPError; Model A baseline remains unchanged.",
+      "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
         "home_spread": 7.0,
         "total": 57.5
@@ -238,8 +122,27 @@
         "total": 57.5
       },
       "spread_logic": {
-        "status": "LOCKED",
-        "reason": "forecast or tendency inputs unavailable"
+        "status": "ACTIVE",
+        "home_spread_points": 0.0,
+        "favored_style_team": null,
+        "pass_lean_gap": 0.3,
+        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
+        "home_tendency": {
+          "team": "Miami",
+          "plays": 684,
+          "epa_pass": 0.54,
+          "epa_rush": 0.082,
+          "pass_lean_score": 0.458,
+          "eligible": true
+        },
+        "away_tendency": {
+          "team": "Wake Forest",
+          "plays": 615,
+          "epa_pass": 0.473,
+          "epa_rush": 0.316,
+          "pass_lean_score": 0.157,
+          "eligible": true
+        }
       }
     },
     "401869545": {
@@ -342,6 +245,79 @@
       "spread_logic": {
         "status": "LOCKED",
         "reason": "forecast or tendency inputs unavailable"
+      }
+    },
+    "401862844": {
+      "game_id": "401862844",
+      "kickoff_utc": "2026-12-12T20:00:00+00:00",
+      "venue": "MetLife Stadium",
+      "network": null,
+      "indoor": false,
+      "indoor_source": null,
+      "forecast": {
+        "forecast_time_utc": "2026-12-12T20:00Z",
+        "temperature_f": 48.7,
+        "precip_probability_pct": 0.0,
+        "precipitation_in": 0.0,
+        "rain_in": 0.0,
+        "snowfall_in": 0.0,
+        "wind_mph": 7.1,
+        "wind_gust_mph": 13.2,
+        "weather_code": 0,
+        "summary": "Clear",
+        "precipitation_label": "Dry",
+        "location": {
+          "latitude": 40.83399,
+          "longitude": -74.09709,
+          "resolved_name": "East Rutherford",
+          "resolved_admin1": "New Jersey",
+          "resolved_country": "United States",
+          "query": "East Rutherford, NJ, USA"
+        }
+      },
+      "conditions_line": "49\u00b0F \u00b7 7 mph wind \u00b7 gusts 13 \u00b7 Dry",
+      "impact": "Minimal",
+      "note": "No material weather-driven scoring effect is projected.",
+      "baseline": {
+        "home_spread": 7.0,
+        "total": 53.5
+      },
+      "adjustments": {
+        "breakdown": {
+          "wind": 0.0,
+          "precipitation": 0.0,
+          "temperature": -0.5
+        },
+        "raw_total_points": -0.5,
+        "total_points": -0.5,
+        "home_spread_points": 0.0
+      },
+      "adjusted": {
+        "home_spread": 7.0,
+        "total": 53.0
+      },
+      "spread_logic": {
+        "status": "ACTIVE",
+        "home_spread_points": 0.0,
+        "favored_style_team": null,
+        "pass_lean_gap": -0.3,
+        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
+        "home_tendency": {
+          "team": "Army",
+          "plays": 590,
+          "epa_pass": 0.042,
+          "epa_rush": 0.275,
+          "pass_lean_score": -0.233,
+          "eligible": true
+        },
+        "away_tendency": {
+          "team": "Navy",
+          "plays": 621,
+          "epa_pass": 0.312,
+          "epa_rush": 0.287,
+          "pass_lean_score": 0.025,
+          "eligible": true
+        }
       }
     }
   }
