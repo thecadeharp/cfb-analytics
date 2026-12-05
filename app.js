@@ -4750,11 +4750,15 @@ function retrospectiveMarketResult(game, results) {
   const replay = game.retrospective;
   if (!replay) return null;
   const kickoff = Date.parse(game.start_date);
+  const kickoffDay = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(kickoff);
   const final = (results?.games ?? []).find(row => {
     if (row.game_state !== "final" && !["final", "completed"].includes(row.status)) return false;
     if (String(row.game_id) === String(game.game_id)) return true;
-    return row.home_team === game.home.team && row.away_team === game.away.team &&
-      Math.abs(Date.parse(row.start_date) - kickoff) <= 3 * 60 * 60 * 1000;
+    if (row.home_team !== game.home.team || row.away_team !== game.away.team) return false;
+    return Math.abs(Date.parse(row.start_date) - kickoff) <= 3 * 60 * 60 * 1000 ||
+      (Number(row.week) === Number(game.week) && row.start_date === kickoffDay);
   });
   if (!final || !hasValue(final.home_points) || !hasValue(final.away_points)) return null;
   const home = Number(final.home_points);
@@ -4768,6 +4772,7 @@ function retrospectiveMarketResult(game, results) {
   return {
     home,
     away,
+    winner: grade(-replay.model_home_spread, home - away),
     spread: grade(replay.market_home_spread - replay.model_home_spread,
                   home - away + replay.market_home_spread),
     total: grade(replay.model_total - replay.market_total, home + away - replay.market_total)
@@ -4790,7 +4795,7 @@ function renderMatchup(game) {
         <p>Reported pregame market: ${escapeHtml(favoredLine(homeName, awayName, replay.market_home_spread))} · Total ${formatNumber(replay.market_total, 1)}</p>
         <p>NDSU +9.5 by 4.0 points · Over 39.5 by 14.5 points</p>
         ${settled ? `<p>Final: ${escapeHtml(awayName)} ${settled.away}, ${escapeHtml(homeName)} ${settled.home}</p>
-        <p>Retrospective grading · ATS: <strong>${settled.spread}</strong> · Total: <strong>${settled.total}</strong></p>`
+        <p>Retrospective grading · SU: <strong>${settled.winner}</strong> · ATS: <strong>${settled.spread}</strong> · Total: <strong>${settled.total}</strong></p>`
         : "<p>Retrospective grading awaits a verified final score.</p>"}
         <p>Reconstructed after kickoff with saved Week 13 inputs. Excluded from THI’s tracked results and closing-line value.</p>
         <a href="${escapeHtml(replay.market_source)}" target="_blank" rel="noopener noreferrer">Pregame market reference</a>
