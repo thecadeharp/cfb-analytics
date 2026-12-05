@@ -4746,6 +4746,34 @@ function relativeMarketFitMarkup(game) {
   </section>`;
 }
 
+function retrospectiveMarketResult(game, results) {
+  const replay = game.retrospective;
+  if (!replay) return null;
+  const kickoff = Date.parse(game.start_date);
+  const final = (results?.games ?? []).find(row => {
+    if (row.game_state !== "final" && !["final", "completed"].includes(row.status)) return false;
+    if (String(row.game_id) === String(game.game_id)) return true;
+    return row.home_team === game.home.team && row.away_team === game.away.team &&
+      Math.abs(Date.parse(row.start_date) - kickoff) <= 3 * 60 * 60 * 1000;
+  });
+  if (!final || !hasValue(final.home_points) || !hasValue(final.away_points)) return null;
+  const home = Number(final.home_points);
+  const away = Number(final.away_points);
+  const grade = (edge, result) => {
+    if (edge === 0) return "—";
+    const surplus = Math.sign(edge) * result;
+    if (surplus === 0) return "PUSH";
+    return surplus > 0 ? "WIN" : "LOSS";
+  };
+  return {
+    home,
+    away,
+    spread: grade(replay.market_home_spread - replay.model_home_spread,
+                  home - away + replay.market_home_spread),
+    total: grade(replay.model_total - replay.market_total, home + away - replay.market_total)
+  };
+}
+
 function renderMatchup(game) {
   const container = document.getElementById("matchup-container");
   if (!container) return;
@@ -4754,12 +4782,16 @@ function renderMatchup(game) {
   const homeName = game?.home?.team ?? "Home";
   if (game.scoreboard_only) {
     const replay = game.retrospective;
+    const settled = retrospectiveMarketResult(game, resultsData);
     const retrospectiveMarkup = replay ? `
       <section class="card" aria-label="Retrospective model reconstruction">
         <h2>Retrospective Model A reconstruction</h2>
         <p>THI fair spread: ${escapeHtml(favoredLine(homeName, awayName, replay.model_home_spread))} · THI total: ${formatNumber(replay.model_total, 1)}</p>
         <p>Reported pregame market: ${escapeHtml(favoredLine(homeName, awayName, replay.market_home_spread))} · Total ${formatNumber(replay.market_total, 1)}</p>
         <p>NDSU +9.5 by 4.0 points · Over 39.5 by 14.5 points</p>
+        ${settled ? `<p>Final: ${escapeHtml(awayName)} ${settled.away}, ${escapeHtml(homeName)} ${settled.home}</p>
+        <p>Retrospective grading · ATS: <strong>${settled.spread}</strong> · Total: <strong>${settled.total}</strong></p>`
+        : "<p>Retrospective grading awaits a verified final score.</p>"}
         <p>Reconstructed after kickoff with saved Week 13 inputs. Excluded from THI’s tracked results and closing-line value.</p>
         <a href="${escapeHtml(replay.market_source)}" target="_blank" rel="noopener noreferrer">Pregame market reference</a>
       </section>` : "";
