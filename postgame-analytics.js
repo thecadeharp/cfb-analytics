@@ -454,6 +454,40 @@
     return `<div class="perf-stat"><div class="perf-label">${escapeHtml(label)}</div><div class="perf-value">${escapeHtml(value)}</div><div class="perf-sub">${escapeHtml(sub)}</div></div>`;
   }
 
+  function recordsWithRetrospectiveMarkup(period, selected, ytd) {
+    if (typeof retrospectiveMarketResult !== "function" || typeof resultsData === "undefined") return "";
+    const officialIds = new Set(ytd.rows.flatMap(row => [row.game_key, row.result_game_id]).filter(Boolean).map(String));
+    const comparisons = (window.THIProjectionGames ?? []).flatMap(game => {
+      if (!game.scoreboard_only || officialIds.has(String(game.game_id))) return [];
+      const grade = retrospectiveMarketResult(game, resultsData);
+      return grade ? [{ game, grade }] : [];
+    });
+    if (!comparisons.length) return "";
+
+    const combined = (record, entries, field) => {
+      const wins = record.wins + entries.filter(entry => entry.grade[field] === "WIN").length;
+      const losses = record.losses + entries.filter(entry => entry.grade[field] === "LOSS").length;
+      const pushes = record.pushes + entries.filter(entry => entry.grade[field] === "PUSH").length;
+      return recordText({ wins, losses, pushes, decisions: wins + losses });
+    };
+    const group = (label, stats, entries) => `<div class="perf-section-label">${label}</div><div class="perf-grid">
+      ${perfStat("Games Final", stats.rows.length + entries.length)}
+      ${perfStat("Straight Up", combined(stats.su, entries, "winner"))}
+      ${perfStat("ATS", combined(stats.ats, entries, "spread"))}
+      ${perfStat("Totals", combined(stats.totals, entries, "total"))}
+    </div>`;
+    const inPeriod = comparisons.filter(({ game }) => period === "ALL" || Number(game.week) === Number(period));
+    const matchupLinks = comparisons.map(({ game }) =>
+      `<a href="#matchup=${encodeURIComponent(game.game_id)}">${escapeHtml(game.display_label)}</a>`
+    ).join(", ");
+    return `<section class="perf-ytd" aria-label="Records including retrospective grades">
+      <div class="perf-ytd-title">Records including retrospective grades</div>
+      <p class="perf-note" style="max-width:none;text-align:left">Includes post-kickoff reconstructions (${matchupLinks}). Official pregame records and closing-line metrics are shown below.</p>
+      ${inPeriod.length && period !== "ALL" ? group(`Week ${escapeHtml(period)}`, selected, inPeriod) : ""}
+      ${group("Season to Date", ytd, comparisons)}
+    </section>`;
+  }
+
   function signalRows(rows) {
     const order = signalReport?.signal_system?.order || ["ALIGNED", "SMALL EDGE", "PLAY", "MATERIAL DISAGREEMENT", "OUTLIER"];
     const spreadRows = order.map(signal => {
@@ -488,6 +522,7 @@
       <div class="perf-header"><div><div class="perf-kicker">🔨 Transparent Model Tracking</div><div class="perf-title">${weekLabel} Performance</div></div>
       <div class="perf-note">Frozen pregame projections graded against final scores and closing markets. Pushes are excluded from win percentages.${excludedRows.length ? ` ${excludedRows.length} game${excludedRows.length === 1 ? "" : "s"} retained for diagnostics but excluded from qualified records after a material late availability change.` : ""}</div></div>
       <div class="perf-periods" aria-label="Model tracking period">${periodButtons}</div>
+      ${recordsWithRetrospectiveMarkup(period, selected, ytd)}
       <div class="perf-section-label">${weekLabel}</div>
       <div class="perf-grid">
         ${perfStat("Games Final",selected.rows.length,`${selected.postgame} postgame analyses available`)}
