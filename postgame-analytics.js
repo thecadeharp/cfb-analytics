@@ -454,38 +454,31 @@
     return `<div class="perf-stat"><div class="perf-label">${escapeHtml(label)}</div><div class="perf-value">${escapeHtml(value)}</div><div class="perf-sub">${escapeHtml(sub)}</div></div>`;
   }
 
-  function recordsWithRetrospectiveMarkup(period, selected, ytd) {
-    if (typeof retrospectiveMarketResult !== "function" || typeof resultsData === "undefined") return "";
-    const officialIds = new Set(ytd.rows.flatMap(row => [row.game_key, row.result_game_id]).filter(Boolean).map(String));
-    const comparisons = (window.THIProjectionGames ?? []).flatMap(game => {
+  function retrospectiveGrades(officialRows) {
+    if (typeof retrospectiveMarketResult !== "function" || typeof resultsData === "undefined") return [];
+    const officialIds = new Set(officialRows.flatMap(row => [row.game_key, row.result_game_id]).filter(Boolean).map(String));
+    return (window.THIProjectionGames ?? []).flatMap(game => {
       if (!game.scoreboard_only || officialIds.has(String(game.game_id))) return [];
       const grade = retrospectiveMarketResult(game, resultsData);
       return grade ? [{ game, grade }] : [];
     });
-    if (!comparisons.length) return "";
+  }
 
-    const combined = (record, entries, field) => {
+  function withRetrospectiveRecords(stats, entries) {
+    const combined = (record, field) => {
       const wins = record.wins + entries.filter(entry => entry.grade[field] === "WIN").length;
       const losses = record.losses + entries.filter(entry => entry.grade[field] === "LOSS").length;
       const pushes = record.pushes + entries.filter(entry => entry.grade[field] === "PUSH").length;
-      return recordText({ wins, losses, pushes, decisions: wins + losses });
+      const decisions = wins + losses;
+      return { wins, losses, pushes, decisions, pct: decisions ? 100 * wins / decisions : null };
     };
-    const group = (label, stats, entries) => `<div class="perf-section-label">${label}</div><div class="perf-grid">
-      ${perfStat("Games Final", stats.rows.length + entries.length)}
-      ${perfStat("Straight Up", combined(stats.su, entries, "winner"))}
-      ${perfStat("ATS", combined(stats.ats, entries, "spread"))}
-      ${perfStat("Totals", combined(stats.totals, entries, "total"))}
-    </div>`;
-    const inPeriod = comparisons.filter(({ game }) => period === "ALL" || Number(game.week) === Number(period));
-    const matchupLinks = comparisons.map(({ game }) =>
-      `<a href="#matchup=${encodeURIComponent(game.game_id)}">${escapeHtml(game.display_label)}</a>`
-    ).join(", ");
-    return `<section class="perf-ytd" aria-label="Records including retrospective grades">
-      <div class="perf-ytd-title">Records including retrospective grades</div>
-      <p class="perf-note" style="max-width:none;text-align:left">Includes post-kickoff reconstructions (${matchupLinks}). Official pregame records and closing-line metrics are shown below.</p>
-      ${inPeriod.length && period !== "ALL" ? group(`Week ${escapeHtml(period)}`, selected, inPeriod) : ""}
-      ${group("Season to Date", ytd, comparisons)}
-    </section>`;
+    return {
+      ...stats,
+      finals: stats.rows.length + entries.length,
+      su: combined(stats.su, "winner"),
+      ats: combined(stats.ats, "spread"),
+      totals: combined(stats.totals, "total")
+    };
   }
 
   function signalRows(rows) {
@@ -508,24 +501,25 @@
   }
 
   function scorecardMarkup(period, selectedRows, ytdRows, excludedRows = []) {
-    const selected = performanceStats(selectedRows);
-    const ytd = performanceStats(ytdRows);
+    const comparisons = retrospectiveGrades(ytdRows);
+    const forPeriod = value => comparisons.filter(({ game }) => value === "ALL" || Number(game.week) === Number(value));
+    const selected = withRetrospectiveRecords(performanceStats(selectedRows), forPeriod(period));
+    const ytd = withRetrospectiveRecords(performanceStats(ytdRows), comparisons);
     const moneylineBody = [...ytd.moneylineRows].sort((a,b) => String(b.start_date || "").localeCompare(String(a.start_date || ""))).slice(0,50).map(row => `<tr><td>${escapeHtml(String(row.start_date || "").slice(0,10))}</td><td>${escapeHtml(row.moneyline_team || "—")}</td><td>${formatSigned(row.moneyline_price,0)}</td><td>${hasValue(row.moneyline_model_probability) ? `${(100*Number(row.moneyline_model_probability)).toFixed(1)}%` : "—"}</td><td>${hasValue(row.moneyline_market_probability) ? `${(100*Number(row.moneyline_market_probability)).toFixed(1)}%` : "—"}</td><td>${formatSigned(row.moneyline_closing_price,0)}</td><td>${hasValue(row.moneyline_clv_probability_points) ? formatSigned(row.moneyline_clv_probability_points,2," pp") : "—"}</td><td>${hasValue(row.moneyline_roi_units) ? formatSigned(row.moneyline_roi_units,2,"u") : "—"}</td><td>${escapeHtml(row.moneyline_result || "—")}</td></tr>`).join("");
     const weeks = [...new Set(ytdRows.map(row => Number(row.week)).filter(Number.isFinite))].sort((a, b) => a - b);
     const weekLabel = period === "ALL" ? "Season to Date" : `Week ${period}`;
     const periodButtons = ["ALL", ...weeks].map(value => `<button type="button" class="perf-period ${String(value) === String(period) ? "active" : ""}" data-tracking-week="${value}">${value === "ALL" ? "Season" : `Week ${value}`}</button>`).join("");
     const weeklyBody = weeks.map(week => {
-      const stats = performanceStats(ytdRows.filter(row => Number(row.week) === week));
-      return `<tr><td>Week ${week}</td><td>${stats.rows.length}</td><td>${recordText(stats.su)}</td><td>${recordText(stats.ats)}</td><td>${recordText(stats.totals)}</td><td>${hasValue(stats.totalClv) ? formatSigned(stats.totalClv,1," pts") : "—"}</td><td>${hasValue(stats.totalBeatPct) ? `${stats.totalBeatPct.toFixed(1)}%` : "—"}</td><td>${hasValue(stats.error) ? `${stats.error.toFixed(1)} pts` : "—"}</td><td>${hasValue(stats.clv) ? formatSigned(stats.clv,1," pts") : "—"}</td></tr>`;
+      const stats = withRetrospectiveRecords(performanceStats(ytdRows.filter(row => Number(row.week) === week)), forPeriod(week));
+      return `<tr><td>Week ${week}</td><td>${stats.finals}</td><td>${recordText(stats.su)}</td><td>${recordText(stats.ats)}</td><td>${recordText(stats.totals)}</td><td>${hasValue(stats.totalClv) ? formatSigned(stats.totalClv,1," pts") : "—"}</td><td>${hasValue(stats.totalBeatPct) ? `${stats.totalBeatPct.toFixed(1)}%` : "—"}</td><td>${hasValue(stats.error) ? `${stats.error.toFixed(1)} pts` : "—"}</td><td>${hasValue(stats.clv) ? formatSigned(stats.clv,1," pts") : "—"}</td></tr>`;
     }).join("");
     return `<div class="perf-shell">
       <div class="perf-header"><div><div class="perf-kicker">🔨 Transparent Model Tracking</div><div class="perf-title">${weekLabel} Performance</div></div>
-      <div class="perf-note">Frozen pregame projections graded against final scores and closing markets. Pushes are excluded from win percentages.${excludedRows.length ? ` ${excludedRows.length} game${excludedRows.length === 1 ? "" : "s"} retained for diagnostics but excluded from qualified records after a material late availability change.` : ""}</div></div>
+      <div class="perf-note">${comparisons.length ? "Win–loss records include retrospective grades. CLV and projection error use frozen pregame entries." : "Frozen pregame projections graded against final scores and closing markets."} Pushes are excluded from win percentages.${excludedRows.length ? ` ${excludedRows.length} game${excludedRows.length === 1 ? "" : "s"} retained for diagnostics but excluded from qualified records after a material late availability change.` : ""}</div></div>
       <div class="perf-periods" aria-label="Model tracking period">${periodButtons}</div>
-      ${recordsWithRetrospectiveMarkup(period, selected, ytd)}
       <div class="perf-section-label">${weekLabel}</div>
       <div class="perf-grid">
-        ${perfStat("Games Final",selected.rows.length,`${selected.postgame} postgame analyses available`)}
+        ${perfStat("Games Final",selected.finals,`${selected.postgame} postgame analyses available`)}
         ${perfStat("Straight Up",recordText(selected.su),hasValue(selected.su.pct) ? `${selected.su.pct.toFixed(1)}% correct` : "No decisions")}
         ${perfStat("Overall ATS",recordText(selected.ats),hasValue(selected.ats.pct) ? `${selected.ats.pct.toFixed(1)}%` : "No decisions")}
         ${perfStat("Tracked Totals",recordText(selected.totals),hasValue(selected.totals.pct) ? `${selected.totals.pct.toFixed(1)}%` : "No decisions")}
