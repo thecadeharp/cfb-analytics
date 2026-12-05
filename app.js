@@ -2763,7 +2763,8 @@ function includePostseasonScoreboardGames(games, registry) {
       schedule_phase: entry.schedule_phase,
       display_label: entry.display_label,
       tracking_eligible: false,
-      scoreboard_only: true
+      scoreboard_only: true,
+      retrospective: fixture.retrospective
     }];
   });
   return [...games, ...missing];
@@ -4752,6 +4753,16 @@ function renderMatchup(game) {
   const awayName = game?.away?.team ?? "Away";
   const homeName = game?.home?.team ?? "Home";
   if (game.scoreboard_only) {
+    const replay = game.retrospective;
+    const retrospectiveMarkup = replay ? `
+      <section class="card" aria-label="Retrospective model reconstruction">
+        <h2>Retrospective Model A reconstruction</h2>
+        <p>THI fair spread: ${escapeHtml(favoredLine(homeName, awayName, replay.model_home_spread))} · THI total: ${formatNumber(replay.model_total, 1)}</p>
+        <p>Reported pregame market: ${escapeHtml(favoredLine(homeName, awayName, replay.market_home_spread))} · Total ${formatNumber(replay.market_total, 1)}</p>
+        <p>NDSU +9.5 by 4.0 points · Over 39.5 by 14.5 points</p>
+        <p>Reconstructed after kickoff with saved Week 13 inputs. Excluded from THI’s tracked results and closing-line value.</p>
+        <a href="${escapeHtml(replay.market_source)}" target="_blank" rel="noopener noreferrer">Pregame market reference</a>
+      </section>` : "";
     container.innerHTML = `
       <section class="card">
         <div class="table-kicker">${escapeHtml(game.display_label)}</div>
@@ -4759,7 +4770,8 @@ function renderMatchup(game) {
         <p>${escapeHtml(gameVenueText(game))} · ${escapeHtml(gameBroadcastText(game))}</p>
         <p>Scoreboard only. No pregame THI projection was published for this game.</p>
         <a href="https://www.espn.com/college-football/game/_/gameId/${Number(game.game_id)}" target="_blank" rel="noopener noreferrer">Live score and box score</a>
-      </section>`;
+      </section>
+      ${retrospectiveMarkup}`;
     return;
   }
 
