@@ -26,6 +26,7 @@ const DATA_URLS = {
   cfpProjection: "./data/cfp_projection.json",
   rosterNotes: "./data/roster_notes.json",
   postseasonAvailability: "./data/postseason_availability.json",
+  postseasonRegistry: "./data/postseason_game_registry.json",
   teamIntelligence: "./data/team_intelligence.json",
   marketHistory: "./data/market_history.json",
   predictionArchive: "./data/reports/prediction_archive.json",
@@ -2649,6 +2650,7 @@ function ensureRosterAssetsLoaded() {
 async function init() {
   try {
     ensureMatchupView();
+    let postseasonRegistry;
 
     [
       metricsData,
@@ -2674,7 +2676,8 @@ async function init() {
       postseasonAvailabilityData,
       teamIntelligenceData,
       marketHistoryData,
-      predictionArchiveData
+      predictionArchiveData,
+      postseasonRegistry
     ] = await Promise.all([
       loadJson(DATA_URLS.metrics),
       loadJson(DATA_URLS.schedule),
@@ -2700,10 +2703,11 @@ async function init() {
       loadJson(DATA_URLS.teamIntelligence).catch(() => null),
       loadJson(DATA_URLS.marketHistory).catch(() => ({ games: {} })),
       loadJson(DATA_URLS.predictionArchive).catch(() => ({ rows: [] })),
+      loadJson(DATA_URLS.postseasonRegistry).catch(() => null),
     ]);
 
     teams = metricsData?.teams ?? {};
-    projections = projectionsData?.games ?? [];
+    projections = includePostseasonScoreboardGames(projectionsData?.games ?? [], postseasonRegistry);
     seasonProjections = projectionsData?.season_projections ?? {};
     window.THIProjectionsPayload = projectionsData;
     window.THIProjectionGames = projections;
@@ -2740,6 +2744,29 @@ async function init() {
       `;
     }
   }
+}
+
+function includePostseasonScoreboardGames(games, registry) {
+  const gameIds = new Set(games.map(game => String(game.game_id)));
+  const missing = Object.entries(registry?.games ?? {}).flatMap(([id, entry]) => {
+    const fixture = entry.scoreboard_only;
+    if (!fixture || gameIds.has(id)) return [];
+    return [{
+      game_id: Number(id),
+      week: fixture.week,
+      start_date: fixture.start_date,
+      venue: fixture.venue,
+      network: fixture.network,
+      home: { team: fixture.home_team, conference: fixture.conference, classification: "FBS" },
+      away: { team: fixture.away_team, conference: fixture.conference, classification: "FBS" },
+      opponent_type: "FBS",
+      schedule_phase: entry.schedule_phase,
+      display_label: entry.display_label,
+      tracking_eligible: false,
+      scoreboard_only: true
+    }];
+  });
+  return [...games, ...missing];
 }
 
 
@@ -3133,7 +3160,7 @@ function renderProjectionRow(game) {
   const cssStatus = statusClass(status);
   const confidenceCss = confidenceClass(confidence);
 
-  const disagreementNote = hasValue(disagreement)
+  const disagreementNote = game.scoreboard_only ? "Scoreboard only" : hasValue(disagreement)
     ? (preferred ? `Model favors ${preferred}` : "Model agrees with market")
     : "No market line";
 
@@ -4724,6 +4751,17 @@ function renderMatchup(game) {
 
   const awayName = game?.away?.team ?? "Away";
   const homeName = game?.home?.team ?? "Home";
+  if (game.scoreboard_only) {
+    container.innerHTML = `
+      <section class="card">
+        <div class="table-kicker">${escapeHtml(game.display_label)}</div>
+        <h1>${escapeHtml(awayName)} @ ${escapeHtml(homeName)}</h1>
+        <p>${escapeHtml(gameVenueText(game))} · ${escapeHtml(gameBroadcastText(game))}</p>
+        <p>Scoreboard only. No pregame THI projection was published for this game.</p>
+        <a href="https://www.espn.com/college-football/game/_/gameId/${Number(game.game_id)}" target="_blank" rel="noopener noreferrer">Live score and box score</a>
+      </section>`;
+    return;
+  }
 
   const projection = game?.projection ?? {};
   const components = projection?.components ?? {};
