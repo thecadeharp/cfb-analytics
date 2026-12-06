@@ -1,17 +1,17 @@
 {
-  "captured_at_utc": "2026-12-06T07:23:05.434752+00:00",
+  "captured_at_utc": "2026-12-06T18:42:53.078499+00:00",
   "model_version": "production-model-a-2026-week1-freeze-v1",
   "snapshots_added": 1,
   "excluded_untracked_games": 127,
-  "excluded_availability_hold_games": 13,
+  "excluded_availability_hold_games": 0,
   "ledger_path": "data/snapshots/projection_market_snapshots.jsonl",
   "note": "Prospective timestamped Model A model/market snapshot. Closing lines are evaluation targets only. tracking_eligible=false, FCS fallback games and active availability holds are excluded.",
   "snapshots": [
     {
-      "snapshot_id": "5d2cf5206a52a5e8c1bc590c",
-      "captured_at_utc": "2026-12-06T07:23:05.434752+00:00",
+      "snapshot_id": "aa00a65659b7a3e915998440",
+      "captured_at_utc": "2026-12-06T18:42:53.078499+00:00",
       "model_version": "production-model-a-2026-week1-freeze-v1",
-      "projection_source_generated": "2026-12-06T07:23:01.216163",
+      "projection_source_generated": "2026-12-06T18:42:52.741129",
       "model_type": "fbs_full_model",
       "tracking_eligible": true,
       "game_id": 401862844,
@@ -40,16 +40,16 @@
         "weather_applied": true
       },
       "weather_at_snapshot": {
-        "conditions_line": "48\u00b0F \u00b7 8 mph wind \u00b7 gusts 16 \u00b7 Dry",
+        "conditions_line": "50\u00b0F \u00b7 9 mph wind \u00b7 Dry",
         "impact": "Minimal",
         "total_adjustment": -0.5,
         "spread_adjustment": 0.0,
         "spread_status": "ACTIVE"
       },
       "market_at_snapshot": {
-        "home_spread": -1.0,
-        "total": 38.5,
-        "bookmaker": "Consensus (10 books)",
+        "home_spread": 0.0,
+        "total": 37.5,
+        "bookmaker": "Consensus (9 books)",
         "reference_spread": {
           "bookmaker": "BetOnline.ag",
           "bookmaker_key": "betonlineag",
@@ -57,7 +57,7 @@
           "home_price": -110,
           "away_spread": 0.0,
           "away_price": -110,
-          "last_update": "2026-12-06T07:22:53Z",
+          "last_update": "2026-12-06T18:41:21Z",
           "implied_probability": {
             "home": 0.52380952,
             "away": 0.52380952
@@ -74,16 +74,16 @@
           "bookmaker_key": "betonlineag",
           "total": 38.0,
           "under_total": 38.0,
-          "over_price": -105,
-          "under_price": -115,
-          "last_update": "2026-12-06T07:22:53Z",
+          "over_price": -115,
+          "under_price": -105,
+          "last_update": "2026-12-06T18:41:21Z",
           "implied_probability": {
-            "over": 0.51219512,
-            "under": 0.53488372
+            "over": 0.53488372,
+            "under": 0.51219512
           },
           "no_vig_probability": {
-            "over": 0.48916576,
-            "under": 0.51083424
+            "over": 0.51083424,
+            "under": 0.48916576
           },
           "overround": 0.04707884,
           "price_format": "american"
@@ -91,18 +91,18 @@
         "reference_moneyline": {
           "bookmaker": "BetMGM",
           "bookmaker_key": "betmgm",
-          "home_price": -112,
-          "away_price": -105,
-          "last_update": "2026-12-06T07:22:19Z",
+          "home_price": -110,
+          "away_price": -108,
+          "last_update": "2026-12-06T18:40:50Z",
           "implied_probability": {
-            "home": 0.52830189,
-            "away": 0.51219512
+            "home": 0.52380952,
+            "away": 0.51923077
           },
           "no_vig_probability": {
-            "home": 0.50773994,
-            "away": 0.49226006
+            "home": 0.50219491,
+            "away": 0.49780509
           },
-          "overround": 0.04049701,
+          "overround": 0.04304029,
           "price_format": "american"
         },
         "moneyline_book_count": 9,
@@ -111,28 +111,28 @@
           "team": "Navy",
           "team_spread": 1.5,
           "home_spread": -1.5,
-          "price": -115,
+          "price": -118,
           "bookmaker": "DraftKings",
           "bookmaker_key": "draftkings",
-          "last_update": "2026-12-06T07:22:19Z",
+          "last_update": "2026-12-06T18:41:21Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "execution_total": {
           "direction": "OVER",
           "total": 37.5,
-          "price": -115,
+          "price": -110,
           "bookmaker": "theScore Bet",
           "bookmaker_key": "espnbet",
-          "last_update": "2026-12-06T07:22:34Z",
+          "last_update": "2026-12-06T18:42:28Z",
           "selection_policy": "best_fresh_two_sided_quote"
         },
         "price_policy": "single_book_two_sided_quote_only",
         "execution_policy": "Best fresh two-sided quote for the THI side/direction, maximum -125 price, with consensus retained as benchmark."
       },
       "comparison_at_snapshot": {
-        "disagreement": 8.0,
+        "disagreement": 7.0,
         "preferred_side": "Navy",
-        "market_disagreement_status": "STRONG EDGE",
+        "market_disagreement_status": "EDGE",
         "status_system": "v2_the_signal"
       },
       "clv": {
