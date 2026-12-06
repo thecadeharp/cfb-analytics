@@ -3189,16 +3189,17 @@ function renderProjectionRow(game) {
   const homeRank = cfbThiRank(homeName);
   const awayRank = cfbThiRank(awayName);
 
-  const modelSpread = game?.projection?.home_spread;
-  const modelTotal = game?.projection?.total;
+  const modelSpread = game.cfp_review?.home_spread ?? game?.projection?.home_spread;
+  const modelTotal = game.cfp_review?.total ?? game?.projection?.total;
 
   const marketSpread = game?.market?.home_spread;
   const marketTotal = game?.market?.total;
   const bookmaker = game?.market?.bookmaker;
 
-  const disagreement = game?.comparison?.disagreement;
-  const preferred = game?.comparison?.preferred_side;
-  const status = game?.comparison?.signal ?? game?.comparison?.status;
+  const reviewedSpread = hasValue(game.cfp_review?.home_spread);
+  const disagreement = reviewedSpread ? (hasValue(marketSpread) ? Math.abs(modelSpread - marketSpread) : null) : game?.comparison?.disagreement;
+  const preferred = reviewedSpread ? null : game?.comparison?.preferred_side;
+  const status = reviewedSpread ? "REVIEWED SPREAD" : game?.comparison?.signal ?? game?.comparison?.status;
   const researchOnly = game?.tracking_eligible === false && game?.schedule_phase === "bowl";
   const rosterHold = researchOnly && bowlRosterCertainty(game)?.key === "unstable";
   const recommendedSide = !rosterHold && preferred && status !== "ALIGNED" && hasValue(marketSpread)
@@ -3213,7 +3214,7 @@ function renderProjectionRow(game) {
   const confidenceCss = confidenceClass(confidence);
 
   const disagreementNote = game.scoreboard_only ? "Scoreboard only" : hasValue(disagreement)
-    ? (preferred ? `Model favors ${preferred}` : "Model agrees with market")
+    ? (reviewedSpread ? "Reviewed spread vs. market" : preferred ? `Model favors ${preferred}` : "Model agrees with market")
     : "No market line";
 
   const gameId = String(game.game_id ?? "");
@@ -4879,7 +4880,9 @@ function renderMatchup(game) {
   const modelTotal = projection?.total;
   const marketTotal = game?.market?.total;
 
-  const comparison = game?.comparison ?? {};
+  const reviewedSpread = hasValue(game.cfp_review?.home_spread);
+  const reviewGap = reviewedSpread && hasValue(marketSpread) ? Math.abs(game.cfp_review.home_spread - marketSpread) : null;
+  const comparison = reviewedSpread ? { disagreement: reviewGap } : game?.comparison ?? {};
   const status = comparison?.signal ?? comparison?.status;
   const confidence = signalConfidence(status);
   const statusCss = statusClass(status);
@@ -4931,7 +4934,7 @@ function renderMatchup(game) {
       : "No current market signal";
 
   container.innerHTML = `
-    ${game.cfp_review ? `<div class="game-meta"><strong>${escapeHtml(game.cfp_review.label)}</strong><p>${escapeHtml(game.cfp_review.method)} The original Model A line was ${hasValue(game.cfp_review.home_spread) ? escapeHtml(favoredLine(homeName, awayName, modelSpread)) : formatNumber(modelTotal, 1)}. The reviewed estimate is separate from the Model A tracking record.</p></div>` : ""}
+    ${game.cfp_review ? `<div class="game-meta"><strong>${escapeHtml(game.cfp_review.label)}</strong><p>${escapeHtml(game.cfp_review.method)}</p></div>` : ""}
     <div class="matchup-header">
       <div>
         <div class="eyebrow">Game analysis</div>
@@ -4949,12 +4952,12 @@ function renderMatchup(game) {
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
         <button class="thi-account-button" type="button" onclick="copyMatchupLink('${escapeJsString(String(game.game_id ?? ""))}', this)">Share matchup</button>
         <button class="thi-account-button" type="button" onclick="trackMatchupPlay('${escapeJsString(String(game.game_id ?? ""))}')">Track a Play</button>
-        <span class="status ${statusCss}">
+        ${reviewedSpread ? `<span class="status">Reviewed spread</span>` : `<span class="status ${statusCss}">
           ${rosterHold ? "ROSTER HOLD" : availabilityHold ? "AVAILABILITY HOLD" : escapeHtml(displayStatus(status))}
         </span>
         <span class="status ${confidenceCss}">
           ${researchOnly ? "Bowl research only · not tracked" : availabilityHold ? "WITHHELD · NOT TRACKED" : `Signal Confidence: ${escapeHtml(confidence)}`}
-        </span>
+        </span>`}
       </div>
     </div>
 
@@ -4969,9 +4972,9 @@ function renderMatchup(game) {
       <span class="status status-hold">WITHHELD</span>
     </div>` : ""}
 
-    <div class="model-edge-banner">
+    ${reviewedSpread ? "" : `<div class="model-edge-banner">
       <div>
-        <div class="model-edge-title">${researchOnly ? "Research Comparison" : game.cfp_review?.home_spread != null ? "Original Model A Signal" : "Model Signal"}</div>
+        <div class="model-edge-title">${researchOnly ? "Research Comparison" : "Model Signal"}</div>
         <div class="model-edge-side ${edgeClass}">
           ${rosterHold ? "Comparison held — roster unstable" : availabilityHold ? "Comparison held — availability unresolved" : escapeHtml(modelEdgeSide)}
         </div>
@@ -4994,7 +4997,7 @@ function renderMatchup(game) {
           ${researchOnly || availabilityHold ? "NOT TRACKED" : escapeHtml(confidence)}
         </span>
       </div>
-    </div>
+    </div>`}
 
     <div class="analysis-grid">
       <div class="analysis-card">
@@ -5024,7 +5027,7 @@ function renderMatchup(game) {
       </div>
 
       <div class="analysis-card">
-        <div class="analysis-label">${game.cfp_review?.home_spread != null ? "Original Model A Signal Size" : "Signal Size"}</div>
+        <div class="analysis-label">${reviewedSpread ? "Reviewed Market Gap" : "Signal Size"}</div>
         <div class="analysis-value ${edgeClass}">
           ${availabilityHold ? "WITHHELD" : hasValue(edgeSize) ? `${formatNumber(edgeSize, 1)} pts` : "—"}
         </div>
@@ -5033,15 +5036,15 @@ function renderMatchup(game) {
             ? "No public side while critical status is unresolved"
             : preferred
             ? `Market side: ${escapeHtml(modelEdgeSide)}`
-            : "No current directional signal"}
-          ${availabilityHold ? "" : `<br>${escapeHtml(signalRecordText(status))} · ${escapeHtml(signalAtsText(status))} · ${escapeHtml(signalClvText(status))} · ${escapeHtml(signalBeatCloseText(status))}`}
+            : reviewedSpread ? "Reviewed spread compared with the market" : "No current directional signal"}
+          ${availabilityHold || reviewedSpread ? "" : `<br>${escapeHtml(signalRecordText(status))} · ${escapeHtml(signalAtsText(status))} · ${escapeHtml(signalClvText(status))} · ${escapeHtml(signalBeatCloseText(status))}`}
         </div>
       </div>
     </div>
 
-    ${relativeMarketFitMarkup(game)}
+    ${reviewedSpread ? "" : relativeMarketFitMarkup(game)}
 
-    ${marketChangeSummaryMarkup(game)}
+    ${reviewedSpread ? "" : marketChangeSummaryMarkup(game)}
 
     ${availabilityReportMarkup(awayName, homeName, game)}
 
@@ -5053,12 +5056,12 @@ function renderMatchup(game) {
 
     ${cfbMatchupRecentResultsMarkup(awayName, homeName)}
 
-    ${cfbGameScriptMarkup(game)}
+    ${game.cfp_review ? "" : cfbGameScriptMarkup(game)}
 
-    ${marketMovementMarkup(game)}
+    ${reviewedSpread ? "" : marketMovementMarkup(game)}
 
     <div class="analysis-layout">
-      <div class="analysis-panel">
+      ${reviewedSpread ? "" : `<div class="analysis-panel">
         <div class="analysis-panel-header">
           <div class="analysis-panel-title">Win probability</div>
         </div>
@@ -5206,7 +5209,7 @@ function renderMatchup(game) {
         <div class="analysis-panel-body">
           ${insightMarkup(game?.insights)}
         </div>
-      </div>
+      </div>`}
     </div>
   `;
 }

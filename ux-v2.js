@@ -271,7 +271,7 @@
     }
 
     const marketSpread = game?.market?.home_spread;
-    const adjustedSpread = effectiveModelSpread(game);
+    const adjustedSpread = game?.cfp_review?.home_spread ?? effectiveModelSpread(game);
 
     if (!hasValue(marketSpread) || !hasValue(adjustedSpread)) {
       return {
@@ -1756,18 +1756,18 @@
           <div class="disagreement-number ${cssStatus}">
             ${availabilityHold ? "WITHHELD" : hasValue(disagreement) ? `${formatNumber(disagreement, 1)} pts` : "—"}
           </div>
-          <div class="disagreement-note">${availabilityHold ? "Awaiting verified quarterback status" : reviewedSpread ? "Original Model A edge" : escapeHtml(disagreementNote)}</div>
+          <div class="disagreement-note">${availabilityHold ? "Awaiting verified quarterback status" : reviewedSpread ? "Reviewed spread vs. market" : escapeHtml(disagreementNote)}</div>
         </td>
 
         <td class="status-cell">
-          <span class="status ${availabilityHold ? "signal-untracked" : cssStatus}">${availabilityHold ? "AVAILABILITY HOLD" : escapeHtml(displayStatus(status))}</span>
+          <span class="status ${availabilityHold ? "signal-untracked" : cssStatus}">${availabilityHold ? "AVAILABILITY HOLD" : reviewedSpread ? "REVIEWED SPREAD" : escapeHtml(displayStatus(status))}</span>
         </td>
 
         <td class="status-cell">
-          <span class="status ${availabilityHold ? "signal-untracked" : confidenceCss}">${availabilityHold ? "SOURCE REVIEW" : escapeHtml(confidence)}</span>
+          ${reviewedSpread && !availabilityHold ? "—" : `<span class="status ${availabilityHold ? "signal-untracked" : confidenceCss}">${availabilityHold ? "SOURCE REVIEW" : escapeHtml(confidence)}</span>
           <div class="signal-record">
             ${availabilityHold ? "No public play while critical status is unresolved" : `${escapeHtml(signalRecordText(status))} · ${escapeHtml(signalAtsText(status))}`}
-          </div>
+          </div>`}
         </td>
       </tr>
     `;
@@ -1871,7 +1871,7 @@
     // If a directional spread weather adjustment is active, update the headline
     // fair-line/signal display while leaving the deeper Model A projection build intact.
     if (
-      conditions?.spread_logic?.status === "ACTIVE" &&
+      !hasValue(game.cfp_review?.home_spread) && conditions?.spread_logic?.status === "ACTIVE" &&
       hasValue(conditions?.adjustments?.home_spread_points) &&
       Math.abs(Number(conditions.adjustments.home_spread_points)) > 0.001
     ) {
