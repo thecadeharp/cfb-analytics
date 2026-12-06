@@ -246,6 +246,16 @@ function displayStatus(status) {
   })[canonicalSignal(status)] || canonicalSignal(status);
 }
 
+function reviewedSpreadStatus(review) {
+  if (!review?.editorial) return "REVIEWED SPREAD";
+  const label = String(review.label || "").toUpperCase();
+  return ({
+    "SMALL DISAGREEMENT": "SMALL EDGE",
+    "NOTABLE DISAGREEMENT": "PLAY",
+    "MAJOR DISAGREEMENT": "MATERIAL DISAGREEMENT",
+  })[label] || "REVIEWED SPREAD";
+}
+
 function signalStats(status) {
   const signal = canonicalSignal(status);
   return signalReportData?.signals?.[signal] ?? null;
@@ -3199,7 +3209,7 @@ function renderProjectionRow(game) {
   const reviewedSpread = hasValue(game.cfp_review?.home_spread);
   const disagreement = reviewedSpread ? (hasValue(marketSpread) ? Math.abs(modelSpread - marketSpread) : null) : game?.comparison?.disagreement;
   const preferred = reviewedSpread ? null : game?.comparison?.preferred_side;
-  const status = reviewedSpread ? (game.cfp_review.editorial ? game.cfp_review.label : "REVIEWED SPREAD") : game?.comparison?.signal ?? game?.comparison?.status;
+  const status = reviewedSpread ? reviewedSpreadStatus(game.cfp_review) : game?.comparison?.signal ?? game?.comparison?.status;
   const researchOnly = game?.tracking_eligible === false && game?.schedule_phase === "bowl";
   const rosterHold = researchOnly && bowlRosterCertainty(game)?.key === "unstable";
   const recommendedSide = !rosterHold && preferred && status !== "ALIGNED" && hasValue(marketSpread)
@@ -4883,7 +4893,7 @@ function renderMatchup(game) {
   const reviewedSpread = hasValue(game.cfp_review?.home_spread);
   const reviewGap = reviewedSpread && hasValue(marketSpread) ? Math.abs(game.cfp_review.home_spread - marketSpread) : null;
   const comparison = reviewedSpread ? { disagreement: reviewGap } : game?.comparison ?? {};
-  const status = comparison?.signal ?? comparison?.status;
+  const status = reviewedSpread ? reviewedSpreadStatus(game.cfp_review) : comparison?.signal ?? comparison?.status;
   const confidence = signalConfidence(status);
   const statusCss = statusClass(status);
   const confidenceCss = confidenceClass(confidence);
@@ -4952,7 +4962,7 @@ function renderMatchup(game) {
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
         <button class="thi-account-button" type="button" onclick="copyMatchupLink('${escapeJsString(String(game.game_id ?? ""))}', this)">Share matchup</button>
         <button class="thi-account-button" type="button" onclick="trackMatchupPlay('${escapeJsString(String(game.game_id ?? ""))}')">Track a Play</button>
-        ${reviewedSpread ? `<span class="status">${escapeHtml(game.cfp_review.label)}</span>` : `<span class="status ${statusCss}">
+        ${reviewedSpread ? `<span class="status ${statusCss}">${escapeHtml(displayStatus(status))}</span>` : `<span class="status ${statusCss}">
           ${rosterHold ? "ROSTER HOLD" : availabilityHold ? "AVAILABILITY HOLD" : escapeHtml(displayStatus(status))}
         </span>
         <span class="status ${confidenceCss}">

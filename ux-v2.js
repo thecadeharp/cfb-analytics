@@ -1662,7 +1662,8 @@
     const comparison = effectiveComparison(game);
     const disagreement = comparison.disagreement;
     const preferred = comparison.preferred_side;
-    const status = comparison.signal;
+    const reviewedSpread = hasValue(game.cfp_review?.home_spread);
+    const status = reviewedSpread ? reviewedSpreadStatus(game.cfp_review) : comparison.signal;
     const confidence = signalConfidence(status);
     const cssStatus = statusClass(status);
     const confidenceCss = confidenceClass(confidence);
@@ -1681,7 +1682,6 @@
     const editorialScenario = editorialAvailabilityScenario(game, availabilityHolds);
     const displayedSpread = editorialScenario?.homeSpread ?? game.cfp_review?.home_spread ?? modelSpread;
     const displayedTotal = editorialScenario?.total ?? game.cfp_review?.total ?? modelTotal;
-    const reviewedSpread = hasValue(game.cfp_review?.home_spread);
     const recommendedSide = !reviewedSpread && !availabilityHold && preferred && status !== "ALIGNED" && hasValue(marketSpread)
       ? marketSideForTeam(preferred, homeName, awayName, marketSpread)
       : null;
@@ -1760,7 +1760,7 @@
         </td>
 
         <td class="status-cell">
-          <span class="status ${availabilityHold ? "signal-untracked" : cssStatus}">${availabilityHold ? "AVAILABILITY HOLD" : reviewedSpread ? (game.cfp_review.editorial ? escapeHtml(game.cfp_review.label) : "REVIEWED SPREAD") : escapeHtml(displayStatus(status))}</span>
+          <span class="status ${availabilityHold ? "signal-untracked" : cssStatus}">${availabilityHold ? "AVAILABILITY HOLD" : escapeHtml(displayStatus(status))}</span>
         </td>
 
         <td class="status-cell">

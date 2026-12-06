@@ -74,7 +74,7 @@ class PostseasonNavigationTests(unittest.TestCase):
 
     def test_postseason_assets_have_matching_cache_version(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
-        version = "2026-cfp-first-round-v07"
+        version = "2026-cfp-first-round-v08"
         self.assertIn(f'app.js?v={version}', source)
         self.assertIn(f'ux-v2.js?v={version}', source)
 
