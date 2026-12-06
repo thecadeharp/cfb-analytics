@@ -5001,9 +5001,9 @@ function renderMatchup(game) {
 
     <div class="analysis-grid">
       <div class="analysis-card">
-        <div class="analysis-label">${editorialScenario ? "THI Withheld Line" : game.cfp_review?.editorial ? "Editorial Fair Line" : "THI Fair Line"}</div>
+        <div class="analysis-label">${editorialScenario ? "THI Withheld Line" : game.cfp_review?.editorial ? "Matchup Outlook Spread" : "THI Fair Line"}</div>
         <div class="analysis-value">${escapeHtml(fairLine)}</div>
-        <div class="analysis-small">${editorialScenario ? "Availability-adjusted estimate · not tracked" : game.cfp_review?.editorial ? "Editorial estimate" : "Model-implied spread"}</div>
+        <div class="analysis-small">${editorialScenario ? "Availability-adjusted estimate · not tracked" : game.cfp_review?.editorial ? "Pregame outlook" : "Model-implied spread"}</div>
       </div>
 
       <div class="analysis-card">
@@ -5036,7 +5036,7 @@ function renderMatchup(game) {
             ? "No public side while critical status is unresolved"
             : preferred
             ? `Market side: ${escapeHtml(modelEdgeSide)}`
-            : reviewedSpread ? `${game.cfp_review.editorial ? "Editorial" : "Reviewed"} spread compared with the market` : "No current directional signal"}
+            : reviewedSpread ? (game.cfp_review.editorial ? "Matchup outlook vs. market" : "Reviewed spread vs. market") : "No current directional signal"}
           ${availabilityHold || reviewedSpread ? "" : `<br>${escapeHtml(signalRecordText(status))} · ${escapeHtml(signalAtsText(status))} · ${escapeHtml(signalClvText(status))} · ${escapeHtml(signalBeatCloseText(status))}`}
         </div>
       </div>
