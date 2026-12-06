@@ -3199,7 +3199,7 @@ function renderProjectionRow(game) {
   const reviewedSpread = hasValue(game.cfp_review?.home_spread);
   const disagreement = reviewedSpread ? (hasValue(marketSpread) ? Math.abs(modelSpread - marketSpread) : null) : game?.comparison?.disagreement;
   const preferred = reviewedSpread ? null : game?.comparison?.preferred_side;
-  const status = reviewedSpread ? "REVIEWED SPREAD" : game?.comparison?.signal ?? game?.comparison?.status;
+  const status = reviewedSpread ? (game.cfp_review.editorial ? game.cfp_review.label : "REVIEWED SPREAD") : game?.comparison?.signal ?? game?.comparison?.status;
   const researchOnly = game?.tracking_eligible === false && game?.schedule_phase === "bowl";
   const rosterHold = researchOnly && bowlRosterCertainty(game)?.key === "unstable";
   const recommendedSide = !rosterHold && preferred && status !== "ALIGNED" && hasValue(marketSpread)
@@ -4952,7 +4952,7 @@ function renderMatchup(game) {
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
         <button class="thi-account-button" type="button" onclick="copyMatchupLink('${escapeJsString(String(game.game_id ?? ""))}', this)">Share matchup</button>
         <button class="thi-account-button" type="button" onclick="trackMatchupPlay('${escapeJsString(String(game.game_id ?? ""))}')">Track a Play</button>
-        ${reviewedSpread ? `<span class="status">Reviewed spread</span>` : `<span class="status ${statusCss}">
+        ${reviewedSpread ? `<span class="status">${escapeHtml(game.cfp_review.label)}</span>` : `<span class="status ${statusCss}">
           ${rosterHold ? "ROSTER HOLD" : availabilityHold ? "AVAILABILITY HOLD" : escapeHtml(displayStatus(status))}
         </span>
         <span class="status ${confidenceCss}">
@@ -5001,9 +5001,9 @@ function renderMatchup(game) {
 
     <div class="analysis-grid">
       <div class="analysis-card">
-        <div class="analysis-label">${editorialScenario ? "THI Withheld Line" : "THI Fair Line"}</div>
+        <div class="analysis-label">${editorialScenario ? "THI Withheld Line" : game.cfp_review?.editorial ? "Editorial Fair Line" : "THI Fair Line"}</div>
         <div class="analysis-value">${escapeHtml(fairLine)}</div>
-        <div class="analysis-small">${editorialScenario ? "Availability-adjusted estimate · not tracked" : "Model-implied spread"}</div>
+        <div class="analysis-small">${editorialScenario ? "Availability-adjusted estimate · not tracked" : game.cfp_review?.editorial ? "Editorial estimate" : "Model-implied spread"}</div>
       </div>
 
       <div class="analysis-card">
@@ -5036,7 +5036,7 @@ function renderMatchup(game) {
             ? "No public side while critical status is unresolved"
             : preferred
             ? `Market side: ${escapeHtml(modelEdgeSide)}`
-            : reviewedSpread ? "Reviewed spread compared with the market" : "No current directional signal"}
+            : reviewedSpread ? `${game.cfp_review.editorial ? "Editorial" : "Reviewed"} spread compared with the market` : "No current directional signal"}
           ${availabilityHold || reviewedSpread ? "" : `<br>${escapeHtml(signalRecordText(status))} · ${escapeHtml(signalAtsText(status))} · ${escapeHtml(signalClvText(status))} · ${escapeHtml(signalBeatCloseText(status))}`}
         </div>
       </div>
