@@ -1196,7 +1196,7 @@
 
     return `
       <div class="projected-score-card">
-        <div class="projected-score-title">${game.cfp_review?.editorial ? "Matchup Outlook Score" : game.cfp_review ? "Score implied by reviewed estimate" : "Projected Final Score"}</div>
+        <div class="projected-score-title">${game.cfp_review && !game.cfp_review.editorial ? "Score implied by reviewed estimate" : "Projected Final Score"}</div>
         <div class="projected-score-line">
           <div class="projected-team">
             <div class="projected-team-name">${escapeHtml(awayName)}</div>
@@ -1716,7 +1716,7 @@
             ${escapeHtml(gameKickoffText(game))} · ${escapeHtml(broadcast)}
           </div>
           <div class="team-meta" style="margin-top:3px;">${escapeHtml(venue)}</div>
-          ${game.cfp_review ? `<div class="team-meta">${escapeHtml(game.cfp_review.label)}</div>` : ""}
+          ${game.cfp_review && !game.cfp_review.editorial ? `<div class="team-meta">${escapeHtml(game.cfp_review.label)}</div>` : ""}
           ${varianceContextMarkup(game)}
           ${availabilityHold ? `<div class="thi-availability-hold" title="${escapeHtml(availabilityHolds.map(note => `${note.team}: ${note.text}`).join(" · "))}">Critical availability · signal held</div>` : ""}
         </td>
@@ -1729,7 +1729,7 @@
             ${spreadWeatherApplied ? `<span class="weather-adjusted-dot" title="Weather-adjusted spread"></span>` : ""}
           </div>
           <div class="line-secondary">
-            ${editorialScenario ? `Withheld availability projection · ${editorialScenario.awayScore}–${editorialScenario.homeScore} · not tracked` : reviewedSpread ? (game.cfp_review.editorial ? "Matchup outlook" : "THI Power Index estimate") : availabilityHold ? "Raw Model A · player availability excluded" : recommendedSide ? "THI preferred side at current market" : "THI projected spread"}
+            ${editorialScenario ? `Withheld availability projection · ${editorialScenario.awayScore}–${editorialScenario.homeScore} · not tracked` : reviewedSpread ? (game.cfp_review.editorial ? "Staff estimate" : "THI Power Index estimate") : availabilityHold ? "Raw Model A · player availability excluded" : recommendedSide ? "THI preferred side at current market" : "THI projected spread"}
           </div>
         </td>
 
@@ -1756,7 +1756,7 @@
           <div class="disagreement-number ${cssStatus}">
             ${availabilityHold ? "WITHHELD" : hasValue(disagreement) ? `${formatNumber(disagreement, 1)} pts` : "—"}
           </div>
-          <div class="disagreement-note">${availabilityHold ? "Awaiting verified quarterback status" : reviewedSpread ? (game.cfp_review.editorial ? "Matchup outlook vs. market" : "Reviewed spread vs. market") : escapeHtml(disagreementNote)}</div>
+          <div class="disagreement-note">${availabilityHold ? "Awaiting verified quarterback status" : reviewedSpread ? "Spread estimate vs. market" : escapeHtml(disagreementNote)}</div>
         </td>
 
         <td class="status-cell">
