@@ -25,7 +25,8 @@ class PostseasonNavigationTests(unittest.TestCase):
         )
         self.assertEqual(registry["meta"]["season"], 2026)
         games = registry["games"]
-        self.assertEqual(len(games), 9)
+        self.assertEqual(len(games), 10)
+        self.assertTrue(all(game["schedule_phase"] == "conference_championship" for game in games.values()))
         self.assertEqual(
             {game["display_label"] for game in games.values()},
             {
@@ -35,18 +36,21 @@ class PostseasonNavigationTests(unittest.TestCase):
                 "Big Ten Championship",
                 "Conference USA Championship",
                 "MAC Championship",
+                "Mountain West Championship",
                 "Pac-12 Championship",
                 "SEC Championship",
                 "Sun Belt Championship",
             },
         )
-        self.assertTrue(
-            all(
-                game["schedule_phase"] == "conference_championship"
-                for game in games.values()
-            )
-        )
 
+    def test_all_confirmed_first_round_pairings_are_registered(self):
+        registry = json.loads((ROOT / "data" / "postseason_game_registry.json").read_text())
+        fixtures = registry["pending_cfp_games"].values()
+        self.assertEqual(
+            {(g["away_team"], g["home_team"], g["away_seed"], g["home_seed"]) for g in fixtures},
+            {("Boise State", "Texas", 12, 5), ("Iowa", "Tennessee", 11, 6),
+             ("Texas Tech", "Miami", 10, 7), ("Indiana", "BYU", 9, 8)},
+        )
     def test_projection_rows_show_specific_championship_name(self):
         source = (ROOT / "app.js").read_text(encoding="utf-8")
         self.assertIn('period === "conference_championship" && game?.display_label', source)
@@ -70,7 +74,7 @@ class PostseasonNavigationTests(unittest.TestCase):
 
     def test_postseason_assets_have_matching_cache_version(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
-        version = "2026-indiana-ucla-withheld-v01"
+        version = "2026-cfp-first-round-v01"
         self.assertIn(f'app.js?v={version}', source)
         self.assertIn(f'ux-v2.js?v={version}', source)
 

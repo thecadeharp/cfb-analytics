@@ -1608,7 +1608,7 @@
           </div>
           ${postseasonPeriod ? `<div class="team-meta postseason-game-label">${escapeHtml(gameStageLabel(game))}</div>` : ""}
           <div class="team-meta" style="margin-top:${postseasonPeriod ? "3" : "5"}px;">
-            ${escapeHtml(gameDateText(game.start_date))} · ${escapeHtml(broadcast)}
+            ${escapeHtml(gameKickoffText(game))} · ${escapeHtml(broadcast)}
           </div>
           <div class="team-meta" style="margin-top:3px;">${escapeHtml(venue)}</div>
           <span class="final-label">FINAL</span>
@@ -1712,7 +1712,7 @@
 
           ${postseasonPeriod ? `<div class="team-meta postseason-game-label">${escapeHtml(gameStageLabel(game))}</div>` : ""}
           <div class="team-meta" style="margin-top:${postseasonPeriod ? "3" : "5"}px;">
-            ${escapeHtml(gameDateText(game.start_date))} · ${escapeHtml(broadcast)}
+            ${escapeHtml(gameKickoffText(game))} · ${escapeHtml(broadcast)}
           </div>
           <div class="team-meta" style="margin-top:3px;">${escapeHtml(venue)}</div>
           ${varianceContextMarkup(game)}

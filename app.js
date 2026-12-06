@@ -364,6 +364,10 @@ function gameBroadcastText(game) {
   ).trim();
 }
 
+function gameKickoffText(game) {
+  return game.fixture_pending ? "Dec. 18–19 · Kickoff TBD" : gameDateText(game.start_date);
+}
+
 function gameVenueText(game) {
   return String(game?.venue ?? "").trim();
 }
@@ -2767,7 +2771,35 @@ function includePostseasonScoreboardGames(games, registry) {
       retrospective: fixture.retrospective
     }];
   });
-  return [...games, ...missing];
+  const firstRound = Object.entries(registry?.pending_cfp_games ?? {});
+  const tagged = games.map(game => {
+    const kickoff = Date.parse(game.start_date);
+    const match = kickoff >= Date.parse("2026-12-18T05:00:00Z") &&
+      kickoff < Date.parse("2026-12-20T05:00:00Z") && firstRound.find(([, fixture]) =>
+        fixture.home_team === game.home?.team && fixture.away_team === game.away?.team);
+    if (!match) return game;
+    const [fixtureId, fixture] = match;
+    return {
+      ...game, schedule_phase: "cfp", postseason_round: "first_round", cfp_fixture_id: fixtureId,
+      home: { ...game.home, cfp_seed: fixture.home_seed },
+      away: { ...game.away, cfp_seed: fixture.away_seed }
+    };
+  });
+  const published = new Set(tagged.map(game => game.cfp_fixture_id));
+  const pending = firstRound.filter(([id]) => !published.has(id)).map(([id, fixture]) => ({
+    game_id: id,
+    cfp_fixture_id: id,
+    home: { team: fixture.home_team, conference: fixture.home_conference, classification: "FBS", cfp_seed: fixture.home_seed },
+    away: { team: fixture.away_team, conference: fixture.away_conference, classification: "FBS", cfp_seed: fixture.away_seed },
+    venue: fixture.venue,
+    opponent_type: "FBS",
+    schedule_phase: "cfp",
+    postseason_round: "first_round",
+    display_label: "CFP First Round",
+    tracking_eligible: false,
+    fixture_pending: true
+  }));
+  return [...tagged, ...missing, ...pending];
 }
 
 
@@ -3199,7 +3231,7 @@ function renderProjectionRow(game) {
 
         ${postseasonPeriod ? `<div class="team-meta postseason-game-label">${escapeHtml(gameStageLabel(game))}</div>` : ""}
         <div class="team-meta" style="margin-top:${postseasonPeriod ? "3" : "5"}px;">
-          ${escapeHtml(gameDateText(game.start_date))} · ${escapeHtml(broadcast)}
+          ${escapeHtml(gameKickoffText(game))} · ${escapeHtml(broadcast)}
         </div>
         <div class="team-meta" style="margin-top:3px;">
           ${escapeHtml(venue)}
@@ -3264,7 +3296,7 @@ function renderProjectionRow(game) {
 // ============================================================================
 
 function findGame(gameId) {
-  return projections.find(game => String(game.game_id) === String(gameId));
+  return projections.find(game => String(game.game_id) === String(gameId) || game.cfp_fixture_id === String(gameId));
 }
 
 function openMatchup(gameId, options = {}) {
@@ -4785,6 +4817,16 @@ function renderMatchup(game) {
 
   const awayName = game?.away?.team ?? "Away";
   const homeName = game?.home?.team ?? "Home";
+  if (game.fixture_pending) {
+    container.innerHTML = `
+      <section class="card">
+        <div class="table-kicker">${escapeHtml(gameStageLabel(game))}</div>
+        <h1>No. ${game.away.cfp_seed} ${escapeHtml(awayName)} @ No. ${game.home.cfp_seed} ${escapeHtml(homeName)}</h1>
+        <p>Dec. 18–19 · ${escapeHtml(gameVenueText(game))}</p>
+        <p>Kickoff time, TV and THI projection pending.</p>
+      </section>`;
+    return;
+  }
   if (game.scoreboard_only) {
     const replay = game.retrospective;
     const settled = retrospectiveMarketResult(game, resultsData);
