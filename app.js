@@ -376,7 +376,7 @@ function gameBroadcastText(game) {
 }
 
 function gameKickoffText(game) {
-  return game.fixture_pending ? "Dec. 18–19 · Kickoff TBD" : gameDateText(game.start_date);
+  return game.fixture_pending && !game.start_date ? "Dec. 18–19 · Kickoff TBD" : gameDateText(game.start_date);
 }
 
 function gameVenueText(game) {
@@ -2794,6 +2794,7 @@ function includePostseasonScoreboardGames(games, registry, cfpOpening) {
     const [fixtureId, fixture] = match;
     return {
       ...game, schedule_phase: "cfp", postseason_round: "first_round", cfp_fixture_id: fixtureId,
+      network: game.network || fixture.network,
       venue: game.venue || fixture.venue,
       venue_location: fixture.venue_location,
       home: { ...game.home, cfp_seed: fixture.home_seed },
@@ -2811,6 +2812,8 @@ function includePostseasonScoreboardGames(games, registry, cfpOpening) {
     } : {}),
     game_id: id,
     cfp_fixture_id: id,
+    start_date: fixture.start_date,
+    network: fixture.network,
     home: { team: fixture.home_team, conference: fixture.home_conference, classification: "FBS", cfp_seed: fixture.home_seed },
     away: { team: fixture.away_team, conference: fixture.away_conference, classification: "FBS", cfp_seed: fixture.away_seed },
     venue: fixture.venue,

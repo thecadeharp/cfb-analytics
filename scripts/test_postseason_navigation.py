@@ -51,6 +51,16 @@ class PostseasonNavigationTests(unittest.TestCase):
             {("Boise State", "Texas", 12, 5), ("Iowa", "Tennessee", 11, 6),
              ("Texas Tech", "Miami", 10, 7), ("Indiana", "BYU", 9, 8)},
         )
+        self.assertEqual(
+            {g["home_team"]: (g["start_date"], g["network"]) for g in fixtures},
+            {
+                "Texas": ("2026-12-19T20:30:00Z", "TNT / truTV / HBO Max"),
+                "Tennessee": ("2026-12-19T17:00:00Z", "ABC / ESPN"),
+                "Miami": ("2026-12-20T00:30:00Z", "TNT / truTV / HBO Max"),
+                "BYU": ("2026-12-19T01:00:00Z", "ESPN"),
+            },
+        )
+
     def test_projection_rows_show_specific_championship_name(self):
         source = (ROOT / "app.js").read_text(encoding="utf-8")
         self.assertIn('period === "conference_championship" && game?.display_label', source)
@@ -74,7 +84,7 @@ class PostseasonNavigationTests(unittest.TestCase):
 
     def test_postseason_assets_have_matching_cache_version(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
-        version = "2026-cfp-first-round-v08"
+        version = "2026-cfp-first-round-v09"
         self.assertIn(f'app.js?v={version}', source)
         self.assertIn(f'ux-v2.js?v={version}', source)
 
