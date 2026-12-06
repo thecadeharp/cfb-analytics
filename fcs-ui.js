@@ -14,7 +14,8 @@
       game &&
       (
         game.model_type === "fcs_fallback" ||
-        game.tracking_eligible === false
+        String(game.opponent_type || "").toUpperCase() === "FCS" ||
+        [game.home, game.away].some(team => String(team?.classification || "").toUpperCase() === "FCS")
       )
     );
   }
@@ -24,9 +25,11 @@
   }
 
   function isFcsSide(game, side) {
+    const classification = String(game?.[side]?.classification || "").toUpperCase();
     return (
-      String(game?.[side]?.classification || "").toUpperCase() === "FCS" ||
+      classification === "FCS" ||
       (
+        !classification &&
         isFcsFallback(game) &&
         !Number.isFinite(Number(game?.[side]?.power_rating))
       )
