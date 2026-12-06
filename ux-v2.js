@@ -225,7 +225,7 @@
   }
 
   function totalSignalForGame(game) {
-    const rawModelTotal = effectiveModelTotal(game);
+    const rawModelTotal = game?.cfp_review?.total ?? effectiveModelTotal(game);
     const rawMarketTotal = game?.market?.total;
     if (!hasValue(rawModelTotal) || !hasValue(rawMarketTotal)) return null;
     const modelTotal = Number(rawModelTotal);
@@ -1167,8 +1167,8 @@
   }
 
   function projectedScore(game) {
-    const total = Number(effectiveModelTotal(game));
-    const homeSpread = Number(effectiveModelSpread(game));
+    const total = Number(game.cfp_review?.total ?? effectiveModelTotal(game));
+    const homeSpread = Number(game.cfp_review?.home_spread ?? effectiveModelSpread(game));
 
     if (!Number.isFinite(total) || !Number.isFinite(homeSpread)) return null;
 
@@ -1196,7 +1196,7 @@
 
     return `
       <div class="projected-score-card">
-        <div class="projected-score-title">Projected Final Score</div>
+        <div class="projected-score-title">${game.cfp_review ? "Score implied by reviewed estimate" : "Projected Final Score"}</div>
         <div class="projected-score-line">
           <div class="projected-team">
             <div class="projected-team-name">${escapeHtml(awayName)}</div>
@@ -1679,9 +1679,10 @@
     const availabilityHolds = criticalAvailabilityNotes(game);
     const availabilityHold = availabilityHolds.length > 0;
     const editorialScenario = editorialAvailabilityScenario(game, availabilityHolds);
-    const displayedSpread = editorialScenario?.homeSpread ?? modelSpread;
-    const displayedTotal = editorialScenario?.total ?? modelTotal;
-    const recommendedSide = !availabilityHold && preferred && status !== "ALIGNED" && hasValue(marketSpread)
+    const displayedSpread = editorialScenario?.homeSpread ?? game.cfp_review?.home_spread ?? modelSpread;
+    const displayedTotal = editorialScenario?.total ?? game.cfp_review?.total ?? modelTotal;
+    const reviewedSpread = hasValue(game.cfp_review?.home_spread);
+    const recommendedSide = !reviewedSpread && !availabilityHold && preferred && status !== "ALIGNED" && hasValue(marketSpread)
       ? marketSideForTeam(preferred, homeName, awayName, marketSpread)
       : null;
 
@@ -1715,6 +1716,7 @@
             ${escapeHtml(gameKickoffText(game))} · ${escapeHtml(broadcast)}
           </div>
           <div class="team-meta" style="margin-top:3px;">${escapeHtml(venue)}</div>
+          ${game.cfp_review ? `<div class="team-meta">${escapeHtml(game.cfp_review.label)}</div>` : ""}
           ${varianceContextMarkup(game)}
           ${availabilityHold ? `<div class="thi-availability-hold" title="${escapeHtml(availabilityHolds.map(note => `${note.team}: ${note.text}`).join(" · "))}">Critical availability · signal held</div>` : ""}
         </td>
@@ -1727,7 +1729,7 @@
             ${spreadWeatherApplied ? `<span class="weather-adjusted-dot" title="Weather-adjusted spread"></span>` : ""}
           </div>
           <div class="line-secondary">
-            ${editorialScenario ? `Withheld availability projection · ${editorialScenario.awayScore}–${editorialScenario.homeScore} · not tracked` : availabilityHold ? "Raw Model A · player availability excluded" : recommendedSide ? "THI preferred side at current market" : "THI projected spread"}
+            ${editorialScenario ? `Withheld availability projection · ${editorialScenario.awayScore}–${editorialScenario.homeScore} · not tracked` : reviewedSpread ? "THI Power Index estimate" : availabilityHold ? "Raw Model A · player availability excluded" : recommendedSide ? "THI preferred side at current market" : "THI projected spread"}
           </div>
         </td>
 
@@ -1754,7 +1756,7 @@
           <div class="disagreement-number ${cssStatus}">
             ${availabilityHold ? "WITHHELD" : hasValue(disagreement) ? `${formatNumber(disagreement, 1)} pts` : "—"}
           </div>
-          <div class="disagreement-note">${availabilityHold ? "Awaiting verified quarterback status" : escapeHtml(disagreementNote)}</div>
+          <div class="disagreement-note">${availabilityHold ? "Awaiting verified quarterback status" : reviewedSpread ? "Original Model A edge" : escapeHtml(disagreementNote)}</div>
         </td>
 
         <td class="status-cell">
@@ -1856,7 +1858,7 @@
     // Keep the headline total in sync whenever Weather Engine data is available.
     const totalCard = container.querySelector(".analysis-grid .analysis-card:nth-child(3) .analysis-value");
     if (totalCard && hasValue(adjustedTotal)) {
-      totalCard.textContent = formatNumber(adjustedTotal, 1);
+      totalCard.textContent = formatNumber(game.cfp_review?.total ?? adjustedTotal, 1);
       const totalSignal = totalSignalForGame(game);
       if (totalSignal) {
         totalCard.insertAdjacentHTML(
@@ -1884,7 +1886,7 @@
       const marketSpread = game?.market?.home_spread;
 
       const fairLineCard = container.querySelector(".analysis-grid .analysis-card:nth-child(1) .analysis-value");
-      if (fairLineCard) fairLineCard.textContent = favoredLine(homeName, awayName, adjustedSpread);
+      if (fairLineCard) fairLineCard.textContent = favoredLine(homeName, awayName, game.cfp_review?.home_spread ?? adjustedSpread);
 
       const signalCard = container.querySelector(".analysis-grid .analysis-card:nth-child(4) .analysis-value");
       if (signalCard) {

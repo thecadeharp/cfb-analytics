@@ -2814,7 +2814,11 @@ function includePostseasonScoreboardGames(games, registry, cfpOpening) {
     tracking_eligible: false,
     fixture_pending: true
   }));
-  return [...tagged, ...missing, ...pending];
+  return [...tagged, ...missing, ...pending].map(game => {
+    const review = cfpOpening?.matchup_reviews?.[game.cfp_fixture_id];
+    if (!review || !game.projection || String(game.status).toLowerCase() === "completed") return game;
+    return { ...game, cfp_review: review };
+  });
 }
 
 
@@ -4885,8 +4889,8 @@ function renderMatchup(game) {
   const rosterHold = researchOnly && bowlRosterCertainty(game)?.key === "unstable";
   const availabilityHold = relativeMarketAvailabilityHold(awayName, homeName, game);
   const editorialScenario = editorialAvailabilityScenario(game);
-  const displayedSpread = editorialScenario?.homeSpread ?? modelSpread;
-  const displayedTotal = editorialScenario?.total ?? modelTotal;
+  const displayedSpread = editorialScenario?.homeSpread ?? game.cfp_review?.home_spread ?? modelSpread;
+  const displayedTotal = editorialScenario?.total ?? game.cfp_review?.total ?? modelTotal;
 
   const winProb = projection?.win_probability ?? {};
   const awayWin = hasValue(winProb.away) ? Number(winProb.away) : null;
@@ -4927,6 +4931,7 @@ function renderMatchup(game) {
       : "No current market signal";
 
   container.innerHTML = `
+    ${game.cfp_review ? `<div class="game-meta"><strong>${escapeHtml(game.cfp_review.label)}</strong><p>${escapeHtml(game.cfp_review.method)} The original Model A line was ${hasValue(game.cfp_review.home_spread) ? escapeHtml(favoredLine(homeName, awayName, modelSpread)) : formatNumber(modelTotal, 1)}. The reviewed estimate is separate from the Model A tracking record.</p></div>` : ""}
     <div class="matchup-header">
       <div>
         <div class="eyebrow">Game analysis</div>
@@ -4966,7 +4971,7 @@ function renderMatchup(game) {
 
     <div class="model-edge-banner">
       <div>
-        <div class="model-edge-title">${researchOnly ? "Research Comparison" : "Model Signal"}</div>
+        <div class="model-edge-title">${researchOnly ? "Research Comparison" : game.cfp_review?.home_spread != null ? "Original Model A Signal" : "Model Signal"}</div>
         <div class="model-edge-side ${edgeClass}">
           ${rosterHold ? "Comparison held — roster unstable" : availabilityHold ? "Comparison held — availability unresolved" : escapeHtml(modelEdgeSide)}
         </div>
@@ -5019,7 +5024,7 @@ function renderMatchup(game) {
       </div>
 
       <div class="analysis-card">
-        <div class="analysis-label">Signal Size</div>
+        <div class="analysis-label">${game.cfp_review?.home_spread != null ? "Original Model A Signal Size" : "Signal Size"}</div>
         <div class="analysis-value ${edgeClass}">
           ${availabilityHold ? "WITHHELD" : hasValue(edgeSize) ? `${formatNumber(edgeSize, 1)} pts` : "—"}
         </div>
