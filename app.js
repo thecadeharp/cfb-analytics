@@ -27,6 +27,7 @@ const DATA_URLS = {
   rosterNotes: "./data/roster_notes.json",
   postseasonAvailability: "./data/postseason_availability.json",
   postseasonRegistry: "./data/postseason_game_registry.json",
+  cfpFirstRoundOpening: "./data/cfp_first_round_opening.json",
   teamIntelligence: "./data/team_intelligence.json",
   marketHistory: "./data/market_history.json",
   predictionArchive: "./data/reports/prediction_archive.json",
@@ -369,7 +370,7 @@ function gameKickoffText(game) {
 }
 
 function gameVenueText(game) {
-  return String(game?.venue ?? "").trim();
+  return [game?.venue, game?.venue_location].filter(Boolean).join(" · ").trim();
 }
 
 function metricRank(team, section, rankField, value) {
@@ -2654,7 +2655,7 @@ function ensureRosterAssetsLoaded() {
 async function init() {
   try {
     ensureMatchupView();
-    let postseasonRegistry;
+    let postseasonRegistry, cfpOpening;
 
     [
       metricsData,
@@ -2681,7 +2682,8 @@ async function init() {
       teamIntelligenceData,
       marketHistoryData,
       predictionArchiveData,
-      postseasonRegistry
+      postseasonRegistry,
+      cfpOpening
     ] = await Promise.all([
       loadJson(DATA_URLS.metrics),
       loadJson(DATA_URLS.schedule),
@@ -2708,10 +2710,11 @@ async function init() {
       loadJson(DATA_URLS.marketHistory).catch(() => ({ games: {} })),
       loadJson(DATA_URLS.predictionArchive).catch(() => ({ rows: [] })),
       loadJson(DATA_URLS.postseasonRegistry).catch(() => null),
+      loadJson(DATA_URLS.cfpFirstRoundOpening).catch(() => null),
     ]);
 
     teams = metricsData?.teams ?? {};
-    projections = includePostseasonScoreboardGames(projectionsData?.games ?? [], postseasonRegistry);
+    projections = includePostseasonScoreboardGames(projectionsData?.games ?? [], postseasonRegistry, cfpOpening);
     seasonProjections = projectionsData?.season_projections ?? {};
     window.THIProjectionsPayload = projectionsData;
     window.THIProjectionGames = projections;
@@ -2750,7 +2753,7 @@ async function init() {
   }
 }
 
-function includePostseasonScoreboardGames(games, registry) {
+function includePostseasonScoreboardGames(games, registry, cfpOpening) {
   const gameIds = new Set(games.map(game => String(game.game_id)));
   const missing = Object.entries(registry?.games ?? {}).flatMap(([id, entry]) => {
     const fixture = entry.scoreboard_only;
@@ -2781,17 +2784,29 @@ function includePostseasonScoreboardGames(games, registry) {
     const [fixtureId, fixture] = match;
     return {
       ...game, schedule_phase: "cfp", postseason_round: "first_round", cfp_fixture_id: fixtureId,
+      venue: game.venue || fixture.venue,
+      venue_location: fixture.venue_location,
       home: { ...game.home, cfp_seed: fixture.home_seed },
       away: { ...game.away, cfp_seed: fixture.away_seed }
     };
   });
   const published = new Set(tagged.map(game => game.cfp_fixture_id));
   const pending = firstRound.filter(([id]) => !published.has(id)).map(([id, fixture]) => ({
+    ...cfpOpening?.games?.[id],
+    ...(cfpOpening?.games?.[id]?.market ? {
+      market: {
+        ...cfpOpening.games[id].market,
+        bookmaker: `${cfpOpening.games[id].market.bookmaker} · Opening snapshot`
+      }
+    } : {}),
     game_id: id,
     cfp_fixture_id: id,
     home: { team: fixture.home_team, conference: fixture.home_conference, classification: "FBS", cfp_seed: fixture.home_seed },
     away: { team: fixture.away_team, conference: fixture.away_conference, classification: "FBS", cfp_seed: fixture.away_seed },
     venue: fixture.venue,
+    venue_location: fixture.venue_location,
+    neutral_site: false,
+    status: "scheduled",
     opponent_type: "FBS",
     schedule_phase: "cfp",
     postseason_round: "first_round",
@@ -4817,16 +4832,6 @@ function renderMatchup(game) {
 
   const awayName = game?.away?.team ?? "Away";
   const homeName = game?.home?.team ?? "Home";
-  if (game.fixture_pending) {
-    container.innerHTML = `
-      <section class="card">
-        <div class="table-kicker">${escapeHtml(gameStageLabel(game))}</div>
-        <h1>No. ${game.away.cfp_seed} ${escapeHtml(awayName)} @ No. ${game.home.cfp_seed} ${escapeHtml(homeName)}</h1>
-        <p>Dec. 18–19 · ${escapeHtml(gameVenueText(game))}</p>
-        <p>Kickoff time, TV and THI projection pending.</p>
-      </section>`;
-    return;
-  }
   if (game.scoreboard_only) {
     const replay = game.retrospective;
     const settled = retrospectiveMarketResult(game, resultsData);
@@ -4930,7 +4935,7 @@ function renderMatchup(game) {
         </div>
         <div class="matchup-subtitle">
           ${escapeHtml(gameStageLabel(game))}
-          · ${escapeHtml(gameDateText(game.start_date))}
+          · ${escapeHtml(gameKickoffText(game))}
           · ${escapeHtml(broadcast)}
           · ${escapeHtml(venue)}
         </div>
