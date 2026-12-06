@@ -24,9 +24,11 @@ class PostseasonNavigationTests(unittest.TestCase):
             (ROOT / "data" / "postseason_game_registry.json").read_text(encoding="utf-8")
         )
         self.assertEqual(registry["meta"]["season"], 2026)
-        games = registry["games"]
+        games = {
+            game_id: game for game_id, game in registry["games"].items()
+            if game["schedule_phase"] == "conference_championship"
+        }
         self.assertEqual(len(games), 10)
-        self.assertTrue(all(game["schedule_phase"] == "conference_championship" for game in games.values()))
         self.assertEqual(
             {game["display_label"] for game in games.values()},
             {
@@ -84,7 +86,7 @@ class PostseasonNavigationTests(unittest.TestCase):
 
     def test_postseason_assets_have_matching_cache_version(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
-        version = "2026-cfp-first-round-v09"
+        version = "2026-bowl-schedule-v01"
         self.assertIn(f'app.js?v={version}', source)
         self.assertIn(f'ux-v2.js?v={version}', source)
 

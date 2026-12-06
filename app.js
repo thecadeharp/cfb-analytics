@@ -2773,12 +2773,15 @@ function includePostseasonScoreboardGames(games, registry, cfpOpening) {
       week: fixture.week,
       start_date: fixture.start_date,
       venue: fixture.venue,
+      venue_location: fixture.venue_location,
       network: fixture.network,
-      home: { team: fixture.home_team, conference: fixture.conference, classification: "FBS" },
-      away: { team: fixture.away_team, conference: fixture.conference, classification: "FBS" },
+      home: { team: fixture.home_team, conference: fixture.home_conference ?? fixture.conference, classification: "FBS" },
+      away: { team: fixture.away_team, conference: fixture.away_conference ?? fixture.conference, classification: "FBS" },
       opponent_type: "FBS",
       schedule_phase: entry.schedule_phase,
-      display_label: entry.display_label,
+      bowl_name: entry.bowl_name,
+      display_label: entry.display_label ?? entry.bowl_name,
+      ...(entry.schedule_phase === "bowl" ? { neutral_site: fixture.neutral_site ?? true } : {}),
       tracking_eligible: false,
       scoreboard_only: true,
       retrospective: fixture.retrospective
@@ -2786,6 +2789,20 @@ function includePostseasonScoreboardGames(games, registry, cfpOpening) {
   });
   const firstRound = Object.entries(registry?.pending_cfp_games ?? {});
   const tagged = games.map(game => {
+    const bowl = registry?.games?.[String(game.game_id)];
+    if (bowl?.schedule_phase === "bowl" && bowl.scoreboard_only) {
+      return {
+        ...game,
+        schedule_phase: "bowl",
+        bowl_name: bowl.bowl_name,
+        display_label: bowl.bowl_name,
+        tracking_eligible: false,
+        start_date: game.start_date || bowl.scoreboard_only.start_date,
+        network: game.network || bowl.scoreboard_only.network,
+        venue: game.venue || bowl.scoreboard_only.venue,
+        venue_location: game.venue_location || bowl.scoreboard_only.venue_location
+      };
+    }
     const kickoff = Date.parse(game.start_date);
     const match = kickoff >= Date.parse("2026-12-18T05:00:00Z") &&
       kickoff < Date.parse("2026-12-20T05:00:00Z") && firstRound.find(([, fixture]) =>
@@ -4868,9 +4885,9 @@ function renderMatchup(game) {
     container.innerHTML = `
       <section class="card">
         <div class="table-kicker">${escapeHtml(game.display_label)}</div>
-        <h1>${escapeHtml(awayName)} @ ${escapeHtml(homeName)}</h1>
-        <p>${escapeHtml(gameVenueText(game))} · ${escapeHtml(gameBroadcastText(game))}</p>
-        <p>Scoreboard only. No pregame THI projection was published for this game.</p>
+        <h1>${escapeHtml(awayName)} ${game.neutral_site ? "vs." : "@"} ${escapeHtml(homeName)}</h1>
+        <p>${escapeHtml(gameKickoffText(game))} · ${escapeHtml(gameBroadcastText(game) || "TV TBD")} · ${escapeHtml(gameVenueText(game))}</p>
+        <p>${game.schedule_phase === "bowl" ? "Bowl schedule · THI projection pending" : "Scoreboard only. No pregame THI projection was published for this game."}</p>
         <a href="https://www.espn.com/college-football/game/_/gameId/${Number(game.game_id)}" target="_blank" rel="noopener noreferrer">Live score and box score</a>
       </section>
       ${retrospectiveMarkup}`;

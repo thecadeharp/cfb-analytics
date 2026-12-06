@@ -1703,7 +1703,7 @@
           </div>
 
           <div class="team-line">
-            <span class="at-symbol">@</span>
+            <span class="at-symbol">${game.neutral_site ? "vs." : "@"}</span>
             ${uTeamLogo(homeName)}
             <span class="team-name" onclick="event.stopPropagation(); openDossier('${escapeJsString(homeName)}');">
               ${escapeHtml(homeName)}
@@ -1721,6 +1721,9 @@
           ${availabilityHold ? `<div class="thi-availability-hold" title="${escapeHtml(availabilityHolds.map(note => `${note.team}: ${note.text}`).join(" · "))}">Critical availability · signal held</div>` : ""}
         </td>
 
+        ${game.scoreboard_only && game.schedule_phase === "bowl" ? `
+        <td colspan="7"><div class="line-secondary">THI projection pending</div></td>
+        ` : `
         <td>${window.THIIntelligence?.watchMarkup?.(game) ?? "—"}</td>
 
         <td>
@@ -1769,6 +1772,7 @@
             ${availabilityHold ? "No public play while critical status is unresolved" : `${escapeHtml(signalRecordText(status))} · ${escapeHtml(signalAtsText(status))}`}
           </div>`}
         </td>
+        `}
       </tr>
     `;
   };
