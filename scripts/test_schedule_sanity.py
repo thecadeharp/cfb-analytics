@@ -98,6 +98,31 @@ class ScheduleSanityTests(unittest.TestCase):
         self.assertEqual(updated["meta"]["postseason_registry_matches"], 1)
         self.assertEqual(updated["meta"]["postseason_games"], 1)
 
+    def test_confirmed_bowl_enters_projection_schedule_once(self):
+        team_schedules = {"Fresno State": [], "South Alabama": []}
+        schedule = {"games": [], "team_schedules": team_schedules}
+        registry = {
+            "401932016": {
+                "schedule_phase": "bowl",
+                "bowl_name": "TransPerfect San Juan Bowl",
+                "scoreboard_only": {
+                    "home_team": "Fresno State",
+                    "away_team": "South Alabama",
+                    "start_date": "2026-12-17T00:30:00.000Z",
+                    "network": "CBS Sports Network",
+                },
+            }
+        }
+        for _ in range(2):
+            apply_postseason_registry(schedule, registry)
+        self.assertEqual(len(schedule["games"]), 1)
+        game = schedule["games"][0]
+        self.assertEqual(game["id"], 401932016)
+        self.assertEqual(game["season_type"], "postseason")
+        self.assertTrue(game["neutral_site"])
+        self.assertFalse(is_official_tracking_game(game))
+        self.assertEqual(schedule["team_schedules"], {"Fresno State": [], "South Alabama": []})
+
     def test_traditional_bowls_are_research_only(self):
         self.assertFalse(is_official_tracking_game({"schedule_phase": "bowl"}))
 

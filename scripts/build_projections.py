@@ -766,11 +766,10 @@ def load_cached_schedule():
 
 
 def apply_postseason_registry(schedule, registry=None):
-    """Reapply verified postseason metadata to cached schedule copies.
+    """Apply verified postseason metadata and fill missing FBS bowl fixtures.
 
-    Conference title assignments are often confirmed after the weekly CFBD
-    schedule fetch. No-CFBD projection refreshes must still see those games as
-    championships rather than leaving them stranded under a numeric week.
+    Bowl selections can arrive after the weekly schedule refresh. Add those
+    games to the projection schedule without changing team win distributions.
     """
     if not isinstance(schedule, dict):
         return schedule
@@ -792,13 +791,43 @@ def apply_postseason_registry(schedule, registry=None):
         game.update(classify_schedule_phase(game, season_type, override))
         updated_ids.add(str(game_id))
 
-    for game in schedule.get("games", []):
+    games = schedule.setdefault("games", [])
+    game_ids = {
+        str(first_value(game, "id", "game_id"))
+        for game in games if isinstance(game, dict)
+    }
+    for game in games:
         update_game(game)
     for rows in (schedule.get("team_schedules", {}) or {}).values():
         for game in rows if isinstance(rows, list) else []:
             update_game(game)
 
+    team_schedules = schedule.get("team_schedules", {}) or {}
+    for game_id, override in overrides.items():
+        fixture = override.get("scoreboard_only") or {}
+        if game_id in game_ids or override.get("schedule_phase") != "bowl" or not fixture:
+            continue
+        home, away = fixture.get("home_team"), fixture.get("away_team")
+        kickoff = fixture.get("start_date")
+        if home not in team_schedules or away not in team_schedules or not parse_utc(kickoff):
+            continue
+        games.append({
+            "id": int(game_id),
+            "week": None,
+            "start_date": kickoff,
+            "home_team": home,
+            "away_team": away,
+            "venue": fixture.get("venue"),
+            "network": fixture.get("network"),
+            "neutral_site": fixture.get("neutral_site", True),
+            "status": "scheduled",
+            "opponent_type": "FBS",
+            **classify_schedule_phase({}, "postseason", override),
+        })
+        updated_ids.add(game_id)
+
     meta = schedule.setdefault("meta", {})
+    meta["fbs_fbs_games"] = len(games)
     meta["postseason_games"] = sum(
         1
         for game in schedule.get("games", [])
@@ -3404,6 +3433,7 @@ def main():
             valid_teams,
             fbs_lookup,
         )
+        schedule = apply_postseason_registry(schedule)
 
     verify_known_schedule_errors(schedule)
 
