@@ -279,6 +279,18 @@ function marketCoverage(game) {
   return { books, state: "consensus", label: `${books} books` };
 }
 
+function marketSourceLabel(game) {
+  const market = game?.market;
+  if (game?.schedule_phase !== "bowl" || !market) return market?.bookmaker || "";
+  const hasSpread = hasValue(market.home_spread);
+  const count = Number(hasSpread ? market.spread_books : market.total_books);
+  if (count !== 1) return market.bookmaker || "";
+  const quote = market.book_lines?.find(book => hasSpread
+    ? book.spread?.home_spread === market.home_spread
+    : book.total?.total === market.total);
+  return quote?.bookmaker ? `${quote.bookmaker} · 1 book` : "1 sportsbook";
+}
+
 function marketDisagreementDriver(game) {
   const status = canonicalSignal(game?.comparison?.signal ?? game?.comparison?.status);
   if (status !== "OUTLIER") return null;
@@ -3224,7 +3236,7 @@ function renderProjectionRow(game) {
 
   const marketSpread = game?.market?.home_spread;
   const marketTotal = game?.market?.total;
-  const bookmaker = game?.market?.bookmaker;
+  const bookmaker = marketSourceLabel(game);
 
   const reviewedSpread = hasValue(game.cfp_review?.home_spread);
   const disagreement = reviewedSpread ? (hasValue(marketSpread) ? Math.abs(modelSpread - marketSpread) : null) : game?.comparison?.disagreement;
@@ -5040,7 +5052,7 @@ function renderMatchup(game) {
         <div class="analysis-label">Market Line</div>
         <div class="analysis-value">${escapeHtml(marketLine)}</div>
         <div class="analysis-small">
-          ${game?.market?.bookmaker ? escapeHtml(game.market.bookmaker) : "No current market"}
+          ${escapeHtml(marketSourceLabel(game) || "No current market")}
         </div>
       </div>
 

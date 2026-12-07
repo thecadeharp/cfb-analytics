@@ -1657,7 +1657,7 @@
 
     const marketSpread = game?.market?.home_spread;
     const marketTotal = game?.market?.total;
-    const bookmaker = game?.market?.bookmaker;
+    const bookmaker = marketSourceLabel(game);
 
     const comparison = effectiveComparison(game);
     const disagreement = comparison.disagreement;
