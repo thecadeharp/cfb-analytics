@@ -44,6 +44,9 @@ jobs:
         run: |
           python scripts/build_projections.py
 
+      - name: Refresh display-only CFB player projections
+        run: python scripts/build_cfb_player_projections.py
+
       - name: Capture immutable projection and market snapshot
         run: |
           python scripts/snapshot_projections.py
@@ -56,6 +59,7 @@ jobs:
 
           git add data/odds.json
           git add data/projections.json
+          git add data/player_projections.json
           git add data/snapshots/projection_market_snapshots.jsonl
           git add data/snapshots/latest_snapshot.json
           git add data/reports/operations_readiness.json

@@ -2816,9 +2816,11 @@ function includePostseasonScoreboardGames(games, registry, cfpOpening) {
       };
     }
     const kickoff = Date.parse(game.start_date);
-    const match = kickoff >= Date.parse("2026-12-18T05:00:00Z") &&
-      kickoff < Date.parse("2026-12-20T05:00:00Z") && firstRound.find(([, fixture]) =>
-        fixture.home_team === game.home?.team && fixture.away_team === game.away?.team);
+    const match = firstRound.find(([, fixture]) =>
+      String(fixture.game_id) === String(game.game_id) ||
+      (kickoff >= Date.parse("2026-12-18T05:00:00Z") &&
+        kickoff < Date.parse("2026-12-20T05:00:00Z") &&
+        fixture.home_team === game.home?.team && fixture.away_team === game.away?.team));
     if (!match) return game;
     const [fixtureId, fixture] = match;
     return {

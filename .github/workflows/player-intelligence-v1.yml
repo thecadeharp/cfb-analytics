@@ -69,6 +69,7 @@ jobs:
           python -m json.tool data/player_projections.json >/dev/null
           python - <<'PY'
           import json
+          from scripts.build_cfb_player_projections import upcoming_games
           team = json.load(open('data/team_intelligence.json'))
           player = json.load(open('data/player_intelligence.json'))
           audit = json.load(open('data/player_intelligence_audit.json'))
@@ -85,7 +86,10 @@ jobs:
           assert projections['meta']['model_usage'] == 'display_only_not_used_by_model_a'
           assert projections['meta']['market_data_usage'] == 'none_ingested_retained_or_displayed'
           assert projections['meta']['intended_use'].startswith('player_performance_forecasting')
-          assert len(projections['projections']) >= 100
+          upcoming = upcoming_games(json.load(open('data/projections.json')))
+          forecasts = projections['projections']
+          assert set(upcoming) == {row['team'] for row in forecasts}
+          assert all(row['matchup']['game_id'] == upcoming[row['team']]['game_id'] for row in forecasts)
           assert all(row['position_group'] in {'QB','RB','WR','TE'} for row in projections['projections'])
           assert player['meta']['heisman_status'] in {'NOT_RUN', 'BOARD_ONLY_CALIBRATION_GATE_FAILED', 'PASSED_FOR_BETA_PROBABILITIES'}
           if player['meta']['heisman_status'] != 'PASSED_FOR_BETA_PROBABILITIES':

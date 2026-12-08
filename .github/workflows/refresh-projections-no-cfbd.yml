@@ -49,6 +49,9 @@ jobs:
       - name: Enrich confirmed kickoff, broadcast and venue metadata
         run: python scripts/enrich_cfb_schedule.py
 
+      - name: Refresh display-only CFB player projections
+        run: python scripts/build_cfb_player_projections.py
+
       - name: Capture executable spread and total quotes
         run: python scripts/snapshot_projections.py
 
@@ -65,6 +68,7 @@ jobs:
 
           git add data/odds.json
           git add data/projections.json
+          git add data/player_projections.json
           git add data/schedule.json
           git add data/snapshots/projection_market_snapshots.jsonl
           git add data/snapshots/latest_snapshot.json

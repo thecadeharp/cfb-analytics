@@ -129,6 +129,9 @@ jobs:
       - name: Enrich confirmed kickoff, broadcast and venue metadata
         run: python scripts/enrich_cfb_schedule.py
 
+      - name: Refresh display-only CFB player projections
+        run: python scripts/build_cfb_player_projections.py
+
       - name: Commit THI market layer
         run: |
           git config user.name "github-actions[bot]"
@@ -136,6 +139,7 @@ jobs:
 
           git add data/odds.json
           git add data/projections.json
+          git add data/player_projections.json
           git add data/market_history.json
           git add data/schedule.json
 

@@ -7,6 +7,7 @@ with patch.dict("sys.modules", {"requests": MagicMock()}):
         classify_schedule_phase,
         is_official_tracking_game,
         kickoff_local_date,
+        load_postseason_registry,
     )
 
 
@@ -131,6 +132,23 @@ class ScheduleSanityTests(unittest.TestCase):
         self.assertTrue(
             is_official_tracking_game({"schedule_phase": "conference_championship"})
         )
+
+    def test_confirmed_first_round_uses_production_game_ids_without_duplicates(self):
+        registry = load_postseason_registry()
+        fixtures = {game_id: row["confirmed_fixture"] for game_id, row in registry.items()
+                    if row.get("postseason_round") == "first_round"}
+        self.assertEqual(set(fixtures), {"401874295", "401874296", "401874297", "401874298"})
+        teams = {fixture[side]: [] for fixture in fixtures.values()
+                 for side in ("home_team", "away_team")}
+        schedule = {"games": [], "team_schedules": teams}
+        for _ in range(2):
+            apply_postseason_registry(schedule, registry)
+        self.assertEqual(len(schedule["games"]), 4)
+        for game in schedule["games"]:
+            self.assertEqual(game["postseason_round"], "first_round")
+            self.assertEqual(game["season_type"], "postseason")
+            self.assertFalse(game["neutral_site"])
+            self.assertTrue(is_official_tracking_game(game))
 
 
 if __name__ == "__main__":

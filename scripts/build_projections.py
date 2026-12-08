@@ -766,7 +766,7 @@ def load_cached_schedule():
 
 
 def apply_postseason_registry(schedule, registry=None):
-    """Apply verified postseason metadata and fill missing FBS bowl fixtures.
+    """Apply verified postseason metadata and fill missing FBS postseason fixtures.
 
     Bowl selections can arrive after the weekly schedule refresh. Add those
     games to the projection schedule without changing team win distributions.
@@ -787,7 +787,9 @@ def apply_postseason_registry(schedule, registry=None):
         override = overrides.get(str(game_id))
         if not override:
             return
-        season_type = first_value(game, "season_type", default="regular")
+        season_type = "postseason" if override.get("schedule_phase") == "cfp" else first_value(
+            game, "season_type", default="regular"
+        )
         game.update(classify_schedule_phase(game, season_type, override))
         updated_ids.add(str(game_id))
 
@@ -804,8 +806,9 @@ def apply_postseason_registry(schedule, registry=None):
 
     team_schedules = schedule.get("team_schedules", {}) or {}
     for game_id, override in overrides.items():
-        fixture = override.get("scoreboard_only") or {}
-        if game_id in game_ids or override.get("schedule_phase") != "bowl" or not fixture:
+        phase = override.get("schedule_phase")
+        fixture = override.get("confirmed_fixture") or override.get("scoreboard_only")
+        if game_id in game_ids or phase not in {"bowl", "cfp"} or not fixture:
             continue
         home, away = fixture.get("home_team"), fixture.get("away_team")
         kickoff = fixture.get("start_date")
@@ -819,7 +822,7 @@ def apply_postseason_registry(schedule, registry=None):
             "away_team": away,
             "venue": fixture.get("venue"),
             "network": fixture.get("network"),
-            "neutral_site": fixture.get("neutral_site", True),
+            "neutral_site": fixture.get("neutral_site", phase == "bowl"),
             "status": "scheduled",
             "opponent_type": "FBS",
             **classify_schedule_phase({}, "postseason", override),
@@ -957,11 +960,19 @@ def load_postseason_registry(path=POSTSEASON_REGISTRY_PATH):
     with registry_path.open("r", encoding="utf-8") as handle:
         payload = json.load(handle)
     games = payload.get("games", {}) if isinstance(payload, dict) else {}
-    return {
+    overrides = {
         str(game_id): value
         for game_id, value in games.items()
         if isinstance(value, dict)
     }
+    for fixture in payload.get("pending_cfp_games", {}).values() if isinstance(payload, dict) else ():
+        if fixture.get("game_id") is not None:
+            overrides[str(fixture["game_id"])] = {
+                "schedule_phase": "cfp",
+                "postseason_round": "first_round",
+                "confirmed_fixture": fixture,
+            }
+    return overrides
 
 
 def classify_schedule_phase(raw, season_type, registry_entry=None):

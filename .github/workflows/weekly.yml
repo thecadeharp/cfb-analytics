@@ -53,6 +53,9 @@ jobs:
       - name: Enrich confirmed kickoff, broadcast and venue metadata
         run: python scripts/enrich_cfb_schedule.py
 
+      - name: Refresh display-only CFB player projections
+        run: python scripts/build_cfb_player_projections.py
+
       - name: Build display-only THI season outlook
         run: |
           sha256sum \
@@ -88,6 +91,7 @@ jobs:
           git add data/schedule.json
           git add data/odds.json
           git add data/projections.json
+          git add data/player_projections.json
           git add data/thi_season_outlook.json
 
           if git diff --staged --quiet; then
