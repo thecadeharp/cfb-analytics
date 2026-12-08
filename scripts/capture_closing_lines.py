@@ -23,9 +23,10 @@ official closing-line ledger so they cannot enter CLV / Signal Confidence data.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +36,7 @@ LATEST_CLOSING_PATH = ROOT / "data" / "snapshots" / "latest_closing_capture.json
 
 PRE_KICKOFF_WINDOW_MINUTES = 90
 POST_KICKOFF_GRACE_MINUTES = 10
+RESERVE_PRE_KICKOFF_MINUTES = 30
 MODEL_VERSION = "production-model-a-2026-week1-freeze-v1"
 
 
@@ -106,7 +108,22 @@ def load_existing_game_keys(path=CLOSING_LEDGER_PATH):
     return keys, price_complete_keys
 
 
+def eligible_in_window(game, now, pregame_only=False):
+    if not tracking_eligible(game) or str(game.get("status") or "").lower() == "completed":
+        return False
+    kickoff = parse_datetime(game.get("start_date"))
+    if kickoff is None:
+        return False
+    minutes = (kickoff - now).total_seconds() / 60
+    if pregame_only:
+        return 0 < minutes <= RESERVE_PRE_KICKOFF_MINUTES
+    return -POST_KICKOFF_GRACE_MINUTES <= minutes <= PRE_KICKOFF_WINDOW_MINUTES
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reserve-pregame", action="store_true")
+    args = parser.parse_args()
     if not PROJECTIONS_PATH.exists():
         raise SystemExit("data/projections.json does not exist.")
 
@@ -128,20 +145,14 @@ def main():
     rows = []
     excluded_untracked = 0
 
-    earliest = now - timedelta(minutes=POST_KICKOFF_GRACE_MINUTES)
-    latest = now + timedelta(minutes=PRE_KICKOFF_WINDOW_MINUTES)
-
     for game in games:
         if not tracking_eligible(game):
             excluded_untracked += 1
             continue
 
-        if str(game.get("status") or "").lower() == "completed":
+        if not eligible_in_window(game, now, args.reserve_pregame):
             continue
-
         kickoff = parse_datetime(game.get("start_date"))
-        if kickoff is None or kickoff < earliest or kickoff > latest:
-            continue
 
         key = game_key(game)
         if key in price_complete_keys:
@@ -222,8 +233,8 @@ def main():
     latest_payload = {
         "captured_at_utc": now.isoformat(),
         "window": {
-            "pre_kickoff_minutes": PRE_KICKOFF_WINDOW_MINUTES,
-            "post_kickoff_grace_minutes": POST_KICKOFF_GRACE_MINUTES,
+            "pre_kickoff_minutes": RESERVE_PRE_KICKOFF_MINUTES if args.reserve_pregame else PRE_KICKOFF_WINDOW_MINUTES,
+            "post_kickoff_grace_minutes": 0 if args.reserve_pregame else POST_KICKOFF_GRACE_MINUTES,
         },
         "closing_lines_added": len(rows),
         "excluded_untracked_games": excluded_untracked,

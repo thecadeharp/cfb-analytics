@@ -9,7 +9,11 @@ on:
         default: false
         type: boolean
   schedule:
-    - cron: "2,17,32,47 * * * *"
+    # Keep all 15-minute CBBD refreshes. The even-hour :02 job also checks
+    # the licensed fallback for unmatched games during the quota reserve.
+    - cron: "2,17,32,47 1-23/2 * * *"
+    - cron: "17,32,47 0-22/2 * * *"
+    - cron: "2 0-22/2 * * *"
 
 permissions:
   contents: write
@@ -44,7 +48,12 @@ jobs:
         env:
           CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          SCHEDULE_SLOT: ${{ github.event.schedule }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && python scripts/odds_quota_reserve.py active \
+            && [ "$SCHEDULE_SLOT" != "2 0-22/2 * * *" ]; then
+            unset ODDS_API_KEY
+          fi
           extra=""
           if [ "${{ inputs.force || false }}" = "true" ]; then extra="--force"; fi
           python scripts/refresh_cbb_markets.py $extra

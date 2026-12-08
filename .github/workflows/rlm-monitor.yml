@@ -40,8 +40,11 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
-          if [ -z "$ODDS_API_KEY" ]; then
-            echo "The Odds API free key is not configured; the monitor remains API-key pending."
+          if python scripts/odds_quota_reserve.py active; then
+            echo "Skipping the secondary Pinnacle poll during the quota reserve."
+            echo "FREE_SHARP_ENABLED=0" >> "$GITHUB_ENV"
+          elif [ -z "$ODDS_API_KEY" ]; then
+            echo "The Odds API key is not configured; the monitor remains API-key pending."
             echo "FREE_SHARP_ENABLED=0" >> "$GITHUB_ENV"
           else
             python scripts/poll_free_sharp_lines.py

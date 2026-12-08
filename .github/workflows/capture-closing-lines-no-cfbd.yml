@@ -13,6 +13,12 @@ on:
     - cron: "20 14,18,22 * * 4,5"
     - cron: "20 12-23 * * 6"
     - cron: "20 0-3 * * 0"
+    # Redundant pregame attempts for Army–Navy and all four CFP first-round games.
+    # The reserve gate spends credits only for a match still awaiting a priced close.
+    - cron: "34,44,54 19 12 12 *"
+    - cron: "34,44,54 0,16 19 12 *"
+    - cron: "4,14,24 20 19 12 *"
+    - cron: "4,14,24 0 20 12 *"
 
 permissions:
   contents: write
@@ -38,12 +44,25 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Check whether a scheduled game needs a closing quote
+        id: window
+        run: |
+          if python scripts/odds_quota_reserve.py closing-due; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            status=$?
+            if [ "$status" -ne 3 ]; then exit "$status"; fi
+            echo "No eligible game is awaiting a close in this capture window."
+          fi
+
       - name: Install dependencies
+        if: steps.window.outputs.due == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install requests pandas
 
       - name: Refresh current market without CFBD
+        if: steps.window.outputs.due == 'true'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           USE_CACHED_SCHEDULE: "1"
@@ -51,20 +70,28 @@ jobs:
           python scripts/build_projections.py
 
       - name: Update THI market movement history
+        if: steps.window.outputs.due == 'true'
         env:
           FETCH_ALT_LINES: "0"
         run: |
           python scripts/build_market_layer.py
 
       - name: Capture near-kickoff closing lines
+        if: steps.window.outputs.due == 'true'
         run: |
-          python scripts/capture_closing_lines.py
+          if python scripts/odds_quota_reserve.py active; then
+            python scripts/capture_closing_lines.py --reserve-pregame
+          else
+            python scripts/capture_closing_lines.py
+          fi
 
       - name: Build CLV report
+        if: steps.window.outputs.due == 'true'
         run: |
           python scripts/build_clv_report.py
 
       - name: Commit closing-line captures, market history and CLV report
+        if: steps.window.outputs.due == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -42,14 +42,20 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           USE_CACHED_SCHEDULE: "1"
         run: |
-          python scripts/build_projections.py
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && python scripts/odds_quota_reserve.py active; then
+            echo "The regular projections workflow is handling market refresh and snapshots during the quota reserve."
+          else
+            python scripts/build_projections.py
+          fi
 
       - name: Refresh display-only CFB player projections
         run: python scripts/build_cfb_player_projections.py
 
       - name: Capture immutable projection and market snapshot
         run: |
-          python scripts/snapshot_projections.py
+          if [ "$GITHUB_EVENT_NAME" != schedule ] || ! python scripts/odds_quota_reserve.py active; then
+            python scripts/snapshot_projections.py
+          fi
           python scripts/build_operations_readiness.py
 
       - name: Commit refreshed projections and snapshot ledger
