@@ -38,6 +38,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -47,6 +48,7 @@ RESULTS_PATH = ROOT / "data" / "results.json"
 LIVE_PATH = ROOT / "data" / "live_scores.json"
 PROJECTIONS_PATH = ROOT / "data" / "projections.json"
 MANUAL_RESULTS_PATH = ROOT / "data" / "manual_results.json"
+POSTSEASON_REGISTRY_PATH = ROOT / "data" / "postseason_game_registry.json"
 
 SEASON = int(os.getenv("CFB_SEASON", "2026"))
 NCAA_BASE_URL = "https://ncaa-api.henrygd.me/scoreboard/football/fbs"
@@ -274,6 +276,39 @@ def align_to_projection_names(
         "away_team": away,
         "home_team": home,
     }
+
+
+def scoreboard_local_date(value: Any) -> str | None:
+    text = str(value or "").strip()
+    try:
+        stamp = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            stamp = datetime.strptime(text, "%m/%d/%Y")
+        except ValueError:
+            return None
+    if stamp.tzinfo is not None:
+        stamp = stamp.astimezone(ZoneInfo("America/New_York"))
+    return stamp.date().isoformat()
+
+
+def align_cfp_game_id(game: dict[str, Any], fixtures: list[dict[str, Any]]) -> dict[str, Any]:
+    date = scoreboard_local_date(game.get("start_date"))
+    for fixture in fixtures:
+        game_id = str(fixture["game_id"])
+        if matchup_key(game) != matchup_key(fixture):
+            continue
+        if str(game.get("game_id")) != game_id and (
+            not date or date != scoreboard_local_date(fixture["start_date"])
+        ):
+            continue
+        return {
+            **game,
+            "game_id": game_id,
+            "source_game_id": game.get("source_game_id") or game.get("game_id"),
+            "start_date": fixture["start_date"],
+        }
+    return game
 
 
 def load_manual_result_overrides(
@@ -1173,8 +1208,14 @@ def main() -> None:
         existing_payload
     )
     known_projection_matchups = projection_matchups()
+    registry = load_json(POSTSEASON_REGISTRY_PATH, {})
+    cfp_fixtures = [
+        fixture for fixture in registry.get("pending_cfp_games", {}).values()
+        if registry.get("meta", {}).get("season") == SEASON
+        and fixture.get("game_id") and fixture.get("start_date")
+    ]
     existing_games = [
-        align_to_projection_names(game, known_projection_matchups)
+        align_cfp_game_id(align_to_projection_names(game, known_projection_matchups), cfp_fixtures)
         for game in existing_games
         if isinstance(game, dict)
     ]
@@ -1216,6 +1257,7 @@ def main() -> None:
                     normalized,
                     known_projection_matchups,
                 )
+                normalized = align_cfp_game_id(normalized, cfp_fixtures)
 
                 if normalized["game_state"] == "final":
                     ncaa_completed.append(normalized)
@@ -1286,6 +1328,7 @@ def main() -> None:
                     normalized,
                     known_projection_matchups,
                 )
+                normalized = align_cfp_game_id(normalized, cfp_fixtures)
 
                 if normalized["game_state"] == "final":
                     espn_completed.append(normalized)
