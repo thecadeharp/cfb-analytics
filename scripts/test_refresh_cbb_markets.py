@@ -1,5 +1,12 @@
+import json
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from urllib.error import URLError
+
+from scripts import refresh_cbb_markets
 
 from scripts.refresh_cbb_markets import active_window, capture_window, odds_api_lines, refresh
 
@@ -91,6 +98,35 @@ class RefreshCbbMarketsTests(unittest.TestCase):
         self.assertEqual(board["games"][0]["market"]["opening_home_spread"], -1.5)
         self.assertEqual(board["games"][0]["market"]["spread_move"], -1.5)
         self.assertEqual(len(history["games"]["9"]), 2)
+
+    def test_failed_fallback_still_publishes_primary_lines_and_has_a_cooldown(self):
+        now = datetime(2026, 12, 8, 1, tzinfo=timezone.utc)
+        games = [
+            {"game_id": 1, "status": "scheduled", "start_date": "2026-12-08T23:00:00Z"},
+            {"game_id": 2, "status": "scheduled", "start_date": "2026-12-08T23:00:00Z"},
+        ]
+        primary = [{"gameId": 1, "lines": [{"provider": "DraftKings", "spread": -1.5}]}]
+        with TemporaryDirectory() as folder:
+            board_path = Path(folder) / "board.json"
+            history_path = Path(folder) / "history.json"
+            board_path.write_text(json.dumps({"games": games}))
+            args = ["capture", "--board", str(board_path), "--history", str(history_path)]
+            with (
+                patch("sys.argv", args),
+                patch.dict("os.environ", {"CBBD_API_KEY": "primary", "ODDS_API_KEY": "backup"}),
+                patch.object(refresh_cbb_markets, "datetime", wraps=datetime) as clock,
+                patch.object(refresh_cbb_markets, "fetch_json", return_value=primary) as cb,
+                patch.object(refresh_cbb_markets, "fetch_odds_api", side_effect=URLError("test")) as odds,
+            ):
+                for elapsed in (0, 15, 120):
+                    clock.now.return_value = now + timedelta(minutes=elapsed)
+                    refresh_cbb_markets.main()
+                self.assertEqual(cb.call_count, 3)
+                self.assertEqual(odds.call_count, 2)
+            board = json.loads(board_path.read_text())
+            history = json.loads(history_path.read_text())
+            self.assertEqual(board["games"][0]["market"]["consensus_home_spread"], -1.5)
+            self.assertEqual(history["meta"]["odds_api_fallback_attempted_at_utc"], (now + timedelta(hours=2)).isoformat())
 
     def test_per_game_fallback_source_is_preserved(self):
         now = datetime(2026, 11, 11, 18, tzinfo=timezone.utc)

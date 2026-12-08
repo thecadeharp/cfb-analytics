@@ -3,13 +3,22 @@
 import argparse
 from datetime import datetime, timezone
 
-from capture_closing_lines import (
-    PROJECTIONS_PATH,
-    eligible_in_window,
-    game_key,
-    load_existing_game_keys,
-    load_json,
-)
+try:
+    from scripts.capture_closing_lines import (
+        PROJECTIONS_PATH,
+        eligible_in_window,
+        game_key,
+        load_existing_game_keys,
+        load_json,
+    )
+except ModuleNotFoundError:
+    from capture_closing_lines import (
+        PROJECTIONS_PATH,
+        eligible_in_window,
+        game_key,
+        load_existing_game_keys,
+        load_json,
+    )
 
 RESERVE_END = datetime(2026, 12, 20, 5, tzinfo=timezone.utc)
 

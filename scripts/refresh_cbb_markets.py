@@ -11,14 +11,17 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
+from urllib.error import URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 try:
     from scripts.build_cbb_data_foundation import market_summary
+    from scripts.odds_quota_reserve import RESERVE_END
     from scripts.verify_cbb_api_foundation import clean_key, fetch_json
 except ModuleNotFoundError:
     from build_cbb_data_foundation import market_summary
+    from odds_quota_reserve import RESERVE_END
     from verify_cbb_api_foundation import clean_key, fetch_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -256,6 +259,7 @@ def refresh(
     board["meta"]["market_capture_version"] = VERSION
     board["meta"]["games_with_market"] = sum(bool(game.get("market")) for game in board.get("games") or [])
     history["meta"] = {
+        **(history.get("meta") or {}),
         "version": VERSION,
         "generated_at_utc": captured_at,
         "tracked_games": len(history_games),
@@ -296,9 +300,23 @@ def main() -> None:
         and market_summary([item for item in row.get("lines") or [] if isinstance(item, dict)])
     }
     odds_api_key = str(os.environ.get("ODDS_API_KEY") or "").strip()
-    unmatched_ids = active_ids - matched_provider_ids
-    if unmatched_ids and odds_api_key:
-        fallback_events = fetch_odds_api(odds_api_key)
+    unmatched_ids = {
+        str(game.get("game_id")) for game in active
+        if (kickoff := parse_time(game.get("start_date"))) is not None and kickoff > now
+    } - matched_provider_ids
+    history = json.loads(args.history.read_text()) if args.history.exists() else {}
+    history_meta = history.setdefault("meta", {})
+    last_attempt = parse_time(history_meta.get("odds_api_fallback_attempted_at_utc"))
+    fallback_due = now >= RESERVE_END or last_attempt is None or now - last_attempt >= timedelta(hours=2)
+    if unmatched_ids and odds_api_key and fallback_due:
+        history_meta["odds_api_fallback_attempted_at_utc"] = now.isoformat()
+        try:
+            fallback_events = fetch_odds_api(odds_api_key)
+        except (URLError, TimeoutError, ValueError, RuntimeError) as error:
+            # Publish CBBD data even if the secondary feed is unavailable.
+            # Log the error type only because the request URL includes a key.
+            print(f"{VERSION}: Odds API fallback unavailable ({type(error).__name__})")
+            fallback_events = []
         fallback_lines = odds_api_lines(board, fallback_events, unmatched_ids)
         for row in fallback_lines:
             row["source"] = "The Odds API licensed multi-book feed"
@@ -307,7 +325,6 @@ def main() -> None:
             f"{VERSION}: The Odds API fallback matched {len(fallback_lines)} of "
             f"{len(unmatched_ids)} CBBD-unmatched games from {len(fallback_events)} listed events"
         )
-    history = json.loads(args.history.read_text()) if args.history.exists() else None
     board, history, changed = refresh(board, history, lines, now, active_ids)
     atomic_write(args.board, board)
     atomic_write(args.history, history)
