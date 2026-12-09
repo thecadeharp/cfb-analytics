@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "weather-engine-v1",
-    "generated": "2026-12-08T23:32:45.156201+00:00",
+    "generated": "2026-12-09T11:16:10.909705+00:00",
     "forecast_source": "Open-Meteo",
     "venue_source": "ESPN event venue metadata",
     "broadcast_source": "ESPN event broadcast metadata",
@@ -47,13 +47,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-12T20:00Z",
-        "temperature_f": 45.5,
+        "temperature_f": 45.8,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 12.0,
-        "wind_gust_mph": 17.4,
+        "wind_mph": 11.4,
+        "wind_gust_mph": 18.1,
         "weather_code": 0,
         "summary": "Clear",
         "precipitation_label": "Dry",
@@ -66,7 +66,7 @@
           "query": "East Rutherford, NJ, USA"
         }
       },
-      "conditions_line": "46\u00b0F \u00b7 12 mph wind \u00b7 gusts 17 \u00b7 Dry",
+      "conditions_line": "46\u00b0F \u00b7 11 mph wind \u00b7 gusts 18 \u00b7 Dry",
       "impact": "Moderate",
       "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
@@ -120,13 +120,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-15T22:00Z",
-        "temperature_f": 52.6,
-        "precip_probability_pct": 11.0,
+        "temperature_f": 51.0,
+        "precip_probability_pct": 8.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 8.6,
-        "wind_gust_mph": 14.8,
+        "wind_mph": 10.5,
+        "wind_gust_mph": 20.1,
         "weather_code": 0,
         "summary": "Clear",
         "precipitation_label": "Dry",
@@ -139,26 +139,26 @@
           "query": "Montgomery, AL, USA"
         }
       },
-      "conditions_line": "53\u00b0F \u00b7 9 mph wind \u00b7 gusts 15 \u00b7 Dry",
-      "impact": "Minimal",
-      "note": "No material weather-driven scoring effect is projected.",
+      "conditions_line": "51\u00b0F \u00b7 10 mph wind \u00b7 gusts 20 \u00b7 Dry",
+      "impact": "Moderate",
+      "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
         "home_spread": -4.0,
         "total": 52.5
       },
       "adjustments": {
         "breakdown": {
-          "wind": 0.0,
+          "wind": -0.5,
           "precipitation": 0.0,
           "temperature": 0.0
         },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
+        "raw_total_points": -0.5,
+        "total_points": -0.5,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -4.0,
-        "total": 52.5
+        "total": 52.0
       },
       "spread_logic": {
         "status": "ACTIVE",
@@ -191,34 +191,54 @@
       "network": null,
       "indoor": false,
       "indoor_source": null,
-      "forecast": null,
-      "conditions_line": "Forecast unavailable",
-      "impact": "Minimal",
-      "note": "Forecast unavailable; Model A baseline remains unchanged.",
+      "forecast": {
+        "forecast_time_utc": "2026-12-16T02:00Z",
+        "temperature_f": 51.0,
+        "precip_probability_pct": 0.0,
+        "precipitation_in": 0.0,
+        "rain_in": 0.0,
+        "snowfall_in": 0.0,
+        "wind_mph": 10.5,
+        "wind_gust_mph": 21.7,
+        "weather_code": 0,
+        "summary": "Clear",
+        "precipitation_label": "Dry",
+        "location": {
+          "latitude": 33.15067,
+          "longitude": -96.82361,
+          "resolved_name": "Frisco",
+          "resolved_admin1": "Texas",
+          "resolved_country": "United States",
+          "query": "Frisco, TX, USA"
+        }
+      },
+      "conditions_line": "51\u00b0F \u00b7 10 mph wind \u00b7 gusts 22 \u00b7 Dry",
+      "impact": "Moderate",
+      "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
         "home_spread": 6.0,
         "total": 52.0
       },
       "adjustments": {
         "breakdown": {
-          "wind": 0.0,
+          "wind": -0.5,
           "precipitation": 0.0,
           "temperature": 0.0
         },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
+        "raw_total_points": -0.5,
+        "total_points": -0.5,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": 6.0,
-        "total": 52.0
+        "total": 51.5
       },
       "spread_logic": {
-        "status": "LOCKED",
+        "status": "ACTIVE",
         "home_spread_points": 0.0,
         "favored_style_team": null,
         "pass_lean_gap": -0.3,
-        "reason": "forecast unavailable; directional weather adjustment cannot be evaluated",
+        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
         "home_tendency": {
           "team": "Buffalo",
           "plays": 665,
@@ -233,6 +253,79 @@
           "epa_pass": 0.336,
           "epa_rush": 0.137,
           "pass_lean_score": 0.199,
+          "eligible": true
+        }
+      }
+    },
+    "401932016": {
+      "game_id": "401932016",
+      "kickoff_utc": "2026-12-17T00:30:00+00:00",
+      "venue": "Hiram Bithorn Stadium",
+      "network": null,
+      "indoor": false,
+      "indoor_source": null,
+      "forecast": {
+        "forecast_time_utc": "2026-12-16T23:00Z",
+        "temperature_f": 80.6,
+        "precip_probability_pct": 30.0,
+        "precipitation_in": 0.0,
+        "rain_in": 0.0,
+        "snowfall_in": 0.0,
+        "wind_mph": 14.4,
+        "wind_gust_mph": 25.3,
+        "weather_code": 0,
+        "summary": "Clear",
+        "precipitation_label": "Dry",
+        "location": {
+          "latitude": 18.46633,
+          "longitude": -66.10572,
+          "resolved_name": "San Juan",
+          "resolved_admin1": "San Juan",
+          "resolved_country": null,
+          "query": "San Juan, Puerto Rico"
+        }
+      },
+      "conditions_line": "81\u00b0F \u00b7 14 mph wind \u00b7 gusts 25 \u00b7 Dry",
+      "impact": "Moderate",
+      "note": "Wind may modestly suppress passing and kicking efficiency.",
+      "baseline": {
+        "home_spread": -1.5,
+        "total": 52.0
+      },
+      "adjustments": {
+        "breakdown": {
+          "wind": -0.5,
+          "precipitation": 0.0,
+          "temperature": 0.0
+        },
+        "raw_total_points": -0.5,
+        "total_points": -0.5,
+        "home_spread_points": 0.0
+      },
+      "adjusted": {
+        "home_spread": -1.5,
+        "total": 51.5
+      },
+      "spread_logic": {
+        "status": "ACTIVE",
+        "home_spread_points": 0.0,
+        "favored_style_team": null,
+        "pass_lean_gap": 0.3,
+        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
+        "home_tendency": {
+          "team": "Fresno State",
+          "plays": 644,
+          "epa_pass": 0.356,
+          "epa_rush": -0.009,
+          "pass_lean_score": 0.365,
+          "eligible": true
+        },
+        "away_tendency": {
+          "team": "South Alabama",
+          "plays": 711,
+          "epa_pass": 0.246,
+          "epa_rush": 0.205,
+          "pass_lean_score": 0.041,
           "eligible": true
         }
       }
