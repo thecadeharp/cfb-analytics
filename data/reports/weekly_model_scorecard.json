@@ -1,5 +1,5 @@
 {
-  "latest_settled_kickoff_utc": "2026-12-06T01:00:00.000Z",
+  "latest_settled_kickoff_utc": "2026-12-12T20:00:00.000Z",
   "definition": "First captured prospective Model A snapshot per game. MAE is mean absolute error against the final margin or total. Incomplete and unmatched games are excluded from MAE and counted separately. Later model snapshots never replace the first one.",
   "season": {
     "frozen_snapshot_games": 768,
@@ -7,14 +7,14 @@
     "excluded_qualified_games": 7,
     "excluded_material_availability_games": 3,
     "excluded_schedule_conflict_games": 4,
-    "settled_games": 752,
-    "unsettled_or_unmatched": 9,
+    "settled_games": 753,
+    "unsettled_or_unmatched": 8,
     "model_margin_mae_points": 12.3,
-    "model_margin_sample": 752,
-    "market_snapshot_margin_mae_points": 11.75,
-    "market_snapshot_margin_sample": 752,
-    "model_total_mae_points": 13.29,
-    "model_total_sample": 752,
+    "model_margin_sample": 753,
+    "market_snapshot_margin_mae_points": 11.74,
+    "market_snapshot_margin_sample": 753,
+    "model_total_mae_points": 13.28,
+    "model_total_sample": 753,
     "market_comparison_definition": "Market MAE uses the market-implied margin captured in the same first prospective snapshot as the Model A forecast. It is a same-snapshot benchmark, not a closing-line comparison."
   },
   "weeks": [
@@ -161,12 +161,12 @@
     {
       "week": 15,
       "games_with_frozen_snapshots": 1,
-      "settled_games": 0,
-      "unsettled_or_unmatched": 1,
-      "margin_mae_points": null,
-      "margin_sample": 0,
-      "total_mae_points": null,
-      "total_sample": 0
+      "settled_games": 1,
+      "unsettled_or_unmatched": 0,
+      "margin_mae_points": 12.5,
+      "margin_sample": 1,
+      "total_mae_points": 2.5,
+      "total_sample": 1
     }
   ]
 }
