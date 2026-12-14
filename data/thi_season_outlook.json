@@ -3,8 +3,8 @@
     "version": "thi_season_outlook_v1",
     "status": "DISPLAY_ONLY",
     "season": 2026,
-    "through_week": 14,
-    "generated_at": "2026-12-06T19:47:36.087716+00:00",
+    "through_week": 15,
+    "generated_at": "2026-12-14T03:05:44.988009+00:00",
     "source": "existing THI production game probabilities",
     "model_a_touched": false,
     "method": "Exact Poisson-binomial distributions over fixed THI game win probabilities"
@@ -14,19 +14,19 @@
       "team": "Air Force",
       "conference": "Mountain West",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 9,
         "actual_losses": 3,
-        "expected_wins": 9.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "9-3",
+        "expected_wins": 9.62,
+        "expected_remaining_wins": 0.62,
+        "most_likely_record": "10-3",
         "range_50": [
           9,
-          9
+          10
         ],
         "range_80": [
           9,
-          9
+          10
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -38,17 +38,18 @@
           "6": 0.0,
           "7": 0.0,
           "8": 0.0,
-          "9": 100.0,
-          "10": 0.0,
+          "9": 37.7,
+          "10": 62.3,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
           "9_wins": 100.0,
-          "10_wins": 0.0,
+          "10_wins": 62.3,
           "11_wins": 0.0,
           "12_wins": 0.0
         }
@@ -178,6 +179,19 @@
           "probability_source": "completed_result",
           "network": "MW+",
           "venue": "Falcon Stadium"
+        },
+        {
+          "game_id": 401874413,
+          "week": 1,
+          "start_date": "2026-12-23T22:30:00.000Z",
+          "opponent": "UTSA",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 62.3,
+          "team_line": -5.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401864502,
@@ -686,19 +700,19 @@
       "team": "Alabama",
       "conference": "SEC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 9,
         "actual_losses": 3,
-        "expected_wins": 9.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "9-3",
+        "expected_wins": 9.82,
+        "expected_remaining_wins": 0.82,
+        "most_likely_record": "10-3",
         "range_50": [
-          9,
-          9
+          10,
+          10
         ],
         "range_80": [
           9,
-          9
+          10
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -710,17 +724,18 @@
           "6": 0.0,
           "7": 0.0,
           "8": 0.0,
-          "9": 100.0,
-          "10": 0.0,
+          "9": 18.2,
+          "10": 81.8,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
           "9_wins": 100.0,
-          "10_wins": 0.0,
+          "10_wins": 81.8,
           "11_wins": 0.0,
           "12_wins": 0.0
         }
@@ -861,6 +876,19 @@
           "probability_source": "completed_result",
           "network": "ABC",
           "venue": "Bryant-Denny Stadium"
+        },
+        {
+          "game_id": 401874406,
+          "week": 1,
+          "start_date": "2026-12-18T19:30:00.000Z",
+          "opponent": "Cincinnati",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 81.8,
+          "team_line": -14.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856674,
@@ -1033,19 +1061,19 @@
       "team": "App State",
       "conference": "Sun Belt",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.5,
+        "expected_remaining_wins": 0.5,
+        "most_likely_record": "7-6",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -1055,17 +1083,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 50.0,
+          "8": 50.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 50.0,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -1197,6 +1226,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Kidd Brewer Stadium"
+        },
+        {
+          "game_id": 401874407,
+          "week": 1,
+          "start_date": "2026-12-21T16:00:00.000Z",
+          "opponent": "Middle Tennessee",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 50.0,
+          "team_line": 0.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401864571,
@@ -1369,19 +1411,19 @@
       "team": "Arizona",
       "conference": "Big 12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 9,
         "actual_losses": 3,
-        "expected_wins": 9.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "9-3",
+        "expected_wins": 9.54,
+        "expected_remaining_wins": 0.54,
+        "most_likely_record": "10-3",
         "range_50": [
           9,
-          9
+          10
         ],
         "range_80": [
           9,
-          9
+          10
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -1393,17 +1435,18 @@
           "6": 0.0,
           "7": 0.0,
           "8": 0.0,
-          "9": 100.0,
-          "10": 0.0,
+          "9": 46.3,
+          "10": 53.7,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
           "9_wins": 100.0,
-          "10_wins": 0.0,
+          "10_wins": 53.7,
           "11_wins": 0.0,
           "12_wins": 0.0
         }
@@ -1544,6 +1587,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Casino Del Sol Stadium"
+        },
+        {
+          "game_id": 401915453,
+          "week": 1,
+          "start_date": "2026-12-28T22:00:00.000Z",
+          "opponent": "Duke",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 53.7,
+          "team_line": -1.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856810,
@@ -1716,19 +1772,19 @@
       "team": "Arizona State",
       "conference": "Big 12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.49,
+        "expected_remaining_wins": 0.49,
+        "most_likely_record": "6-7",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -1737,13 +1793,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 51.2,
+          "7": 48.8,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -1891,6 +1948,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Mountain America Stadium"
+        },
+        {
+          "game_id": 401874411,
+          "week": 1,
+          "start_date": "2026-12-23T01:30:00.000Z",
+          "opponent": "Washington",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 48.8,
+          "team_line": 0.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856683,
@@ -2746,19 +2816,19 @@
       "team": "Army",
       "conference": "American Athletic",
       "overall": {
-        "games": 12,
-        "actual_wins": 6,
+        "games": 13,
+        "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 6.33,
-        "expected_remaining_wins": 0.33,
-        "most_likely_record": "6-6",
+        "expected_wins": 7.47,
+        "expected_remaining_wins": 0.47,
+        "most_likely_record": "7-6",
         "range_50": [
-          6,
-          7
+          7,
+          8
         ],
         "range_80": [
-          6,
-          7
+          7,
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -2767,18 +2837,19 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 66.9,
-          "7": 33.1,
-          "8": 0.0,
+          "6": 0.0,
+          "7": 52.5,
+          "8": 47.5,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 47.5,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -2788,17 +2859,17 @@
       "conference_outlook": {
         "applicable": true,
         "games": 9,
-        "actual_wins": 5,
+        "actual_wins": 6,
         "actual_losses": 3,
-        "expected_wins": 5.33,
-        "expected_remaining_wins": 0.33,
-        "most_likely_record": "5-4",
+        "expected_wins": 6.0,
+        "expected_remaining_wins": 0.0,
+        "most_likely_record": "6-3",
         "range_50": [
-          5,
+          6,
           6
         ],
         "range_80": [
-          5,
+          6,
           6
         ],
         "exact_win_distribution": {
@@ -2807,8 +2878,8 @@
           "2": 0.0,
           "3": 0.0,
           "4": 0.0,
-          "5": 66.9,
-          "6": 33.1,
+          "5": 0.0,
+          "6": 100.0,
           "7": 0.0,
           "8": 0.0,
           "9": 0.0
@@ -2899,10 +2970,10 @@
             "week": 15,
             "opponent": "Navy",
             "location": "neutral",
-            "status": "scheduled",
-            "win_probability": 33.1,
-            "team_line": 7.0,
-            "probability_source": "fbs_model"
+            "status": "completed",
+            "win_probability": 100.0,
+            "team_line": null,
+            "probability_source": "completed_result"
           }
         ]
       },
@@ -2921,6 +2992,19 @@
           "probability_source": "completed_result",
           "network": "CBSSN",
           "venue": "Michie Stadium"
+        },
+        {
+          "game_id": 401874423,
+          "week": 1,
+          "start_date": "2026-12-28T19:00:00.000Z",
+          "opponent": "Virginia Tech",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 47.5,
+          "team_line": 1.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401862702,
@@ -3079,11 +3163,11 @@
           "opponent": "Navy",
           "opponent_type": "FBS",
           "location": "neutral",
-          "status": "scheduled",
-          "win_probability": 33.1,
-          "team_line": 7.0,
-          "home_field_advantage_used": 0.0,
-          "probability_source": "fbs_model",
+          "status": "completed",
+          "win_probability": 100.0,
+          "team_line": null,
+          "home_field_advantage_used": null,
+          "probability_source": "completed_result",
           "network": "CBS",
           "venue": "MetLife Stadium"
         }
@@ -3093,19 +3177,19 @@
       "team": "Auburn",
       "conference": "SEC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.21,
+        "expected_remaining_wins": 0.21,
+        "most_likely_record": "8-5",
         "range_50": [
           8,
           8
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -3116,17 +3200,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 79.2,
+          "9": 20.8,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 20.8,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -3268,6 +3353,19 @@
           "probability_source": "completed_result",
           "network": "ABC / Disney+",
           "venue": "Mercedes-Benz Stadium"
+        },
+        {
+          "game_id": 401874427,
+          "week": 1,
+          "start_date": "2026-12-30T16:30:00.000Z",
+          "opponent": "Louisville",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 20.8,
+          "team_line": 13.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856671,
@@ -3440,19 +3538,19 @@
       "team": "BYU",
       "conference": "Big 12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 10,
         "actual_losses": 2,
-        "expected_wins": 10.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "10-2",
+        "expected_wins": 10.49,
+        "expected_remaining_wins": 0.49,
+        "most_likely_record": "10-3",
         "range_50": [
           10,
-          10
+          11
         ],
         "range_80": [
           10,
-          10
+          11
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -3465,9 +3563,10 @@
           "7": 0.0,
           "8": 0.0,
           "9": 0.0,
-          "10": 100.0,
-          "11": 0.0,
-          "12": 0.0
+          "10": 51.2,
+          "11": 48.8,
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -3475,7 +3574,7 @@
           "8_wins": 100.0,
           "9_wins": 100.0,
           "10_wins": 100.0,
-          "11_wins": 0.0,
+          "11_wins": 48.8,
           "12_wins": 0.0
         }
       },
@@ -3615,6 +3714,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "LaVell Edwards Stadium"
+        },
+        {
+          "game_id": 401874295,
+          "week": 1,
+          "start_date": "2026-12-19T01:00:00.000Z",
+          "opponent": "Indiana",
+          "opponent_type": "FBS",
+          "location": "home",
+          "status": "scheduled",
+          "win_probability": 48.8,
+          "team_line": 0.5,
+          "home_field_advantage_used": 3.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856810,
@@ -4123,19 +4235,19 @@
       "team": "Baylor",
       "conference": "Big 12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.49,
+        "expected_remaining_wins": 0.49,
+        "most_likely_record": "6-7",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -4144,13 +4256,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 51.2,
+          "7": 48.8,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -4298,6 +4411,19 @@
           "probability_source": "completed_result",
           "network": "ABC / Disney+",
           "venue": "Mercedes-Benz Stadium"
+        },
+        {
+          "game_id": 401874431,
+          "week": 1,
+          "start_date": "2027-01-01T00:30:00.000Z",
+          "opponent": "Missouri",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 48.8,
+          "team_line": 0.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856784,
@@ -4470,19 +4596,19 @@
       "team": "Boise State",
       "conference": "Pac-12",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 11,
         "actual_losses": 2,
-        "expected_wins": 11.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "11-2",
+        "expected_wins": 11.62,
+        "expected_remaining_wins": 0.62,
+        "most_likely_record": "12-2",
         "range_50": [
           11,
-          11
+          12
         ],
         "range_80": [
           11,
-          11
+          12
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -4496,9 +4622,10 @@
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
-          "11": 100.0,
-          "12": 0.0,
-          "13": 0.0
+          "11": 37.7,
+          "12": 62.3,
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -4507,7 +4634,7 @@
           "9_wins": 100.0,
           "10_wins": 100.0,
           "11_wins": 100.0,
-          "12_wins": 0.0
+          "12_wins": 62.3
         }
       },
       "conference_outlook": {
@@ -4646,6 +4773,19 @@
           "probability_source": "completed_result",
           "network": "CBS",
           "venue": "Autzen Stadium"
+        },
+        {
+          "game_id": 401874297,
+          "week": 1,
+          "start_date": "2026-12-19T20:30:00.000Z",
+          "opponent": "Texas",
+          "opponent_type": "FBS",
+          "location": "away",
+          "status": "scheduled",
+          "win_probability": 62.3,
+          "team_line": -5.0,
+          "home_field_advantage_used": 3.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401860881,
@@ -5505,19 +5645,19 @@
       "team": "Buffalo",
       "conference": "Mid-American",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 9,
         "actual_losses": 4,
-        "expected_wins": 9.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "9-4",
+        "expected_wins": 9.35,
+        "expected_remaining_wins": 0.35,
+        "most_likely_record": "9-5",
         "range_50": [
           9,
-          9
+          10
         ],
         "range_80": [
           9,
-          9
+          10
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -5529,18 +5669,19 @@
           "6": 0.0,
           "7": 0.0,
           "8": 0.0,
-          "9": 100.0,
-          "10": 0.0,
+          "9": 64.6,
+          "10": 35.4,
           "11": 0.0,
           "12": 0.0,
-          "13": 0.0
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
           "9_wins": 100.0,
-          "10_wins": 0.0,
+          "10_wins": 35.4,
           "11_wins": 0.0,
           "12_wins": 0.0
         }
@@ -5681,6 +5822,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Broadview Stadium"
+        },
+        {
+          "game_id": 401874404,
+          "week": 1,
+          "start_date": "2026-12-16T02:00:00.000Z",
+          "opponent": "North Texas",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 35.4,
+          "team_line": 6.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401866414,
@@ -6215,19 +6369,19 @@
       "team": "Central Michigan",
       "conference": "Mid-American",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.65,
+        "expected_remaining_wins": 0.65,
+        "most_likely_record": "7-6",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -6236,13 +6390,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 35.4,
+          "7": 64.6,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -6379,6 +6534,19 @@
           "probability_source": "completed_result",
           "network": "FS1",
           "venue": "University Stadium (NM)"
+        },
+        {
+          "game_id": 401874420,
+          "week": 1,
+          "start_date": "2026-12-26T22:30:00.000Z",
+          "opponent": "Marshall",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 64.6,
+          "team_line": -6.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401866415,
@@ -6885,19 +7053,19 @@
       "team": "Cincinnati",
       "conference": "Big 12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.18,
+        "expected_remaining_wins": 0.18,
+        "most_likely_record": "6-7",
         "range_50": [
           6,
           6
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -6906,13 +7074,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 81.8,
+          "7": 18.2,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -7060,6 +7229,19 @@
           "probability_source": "completed_result",
           "network": "Fox",
           "venue": "Nippert Stadium"
+        },
+        {
+          "game_id": 401874406,
+          "week": 1,
+          "start_date": "2026-12-18T19:30:00.000Z",
+          "opponent": "Alabama",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 18.2,
+          "team_line": 14.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856786,
@@ -7232,19 +7414,19 @@
       "team": "Clemson",
       "conference": "ACC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.44,
+        "expected_remaining_wins": 0.44,
+        "most_likely_record": "8-5",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -7255,17 +7437,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 56.2,
+          "9": 43.8,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 43.8,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -7396,6 +7579,19 @@
           "probability_source": "completed_result",
           "network": "ABC / ERADM",
           "venue": "Tiger Stadium (LA)"
+        },
+        {
+          "game_id": 401874425,
+          "week": 1,
+          "start_date": "2026-12-29T22:30:00.000Z",
+          "opponent": "Oklahoma State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 43.8,
+          "team_line": 2.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858219,
@@ -8587,19 +8783,19 @@
       "team": "Delaware",
       "conference": "Conference USA",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.4,
+        "expected_remaining_wins": 0.4,
+        "most_likely_record": "6-7",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -8608,13 +8804,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 59.9,
+          "7": 40.1,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -8751,6 +8948,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Delaware Stadium"
+        },
+        {
+          "game_id": 401874409,
+          "week": 1,
+          "start_date": "2026-12-22T18:30:00.000Z",
+          "opponent": "Miami (OH)",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 40.1,
+          "team_line": 4.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856684,
@@ -8923,19 +9133,19 @@
       "team": "Duke",
       "conference": "ACC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.46,
+        "expected_remaining_wins": 0.46,
+        "most_likely_record": "7-6",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -8945,17 +9155,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 53.7,
+          "8": 46.3,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 46.3,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -9098,6 +9309,19 @@
           "probability_source": "completed_result",
           "network": "ACC Network / ACCNX",
           "venue": "Wallace Wade Stadium"
+        },
+        {
+          "game_id": 401915453,
+          "week": 1,
+          "start_date": "2026-12-28T22:00:00.000Z",
+          "opponent": "Arizona",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 46.3,
+          "team_line": 1.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858217,
@@ -9270,19 +9494,19 @@
       "team": "East Carolina",
       "conference": "American Athletic",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.45,
+        "expected_remaining_wins": 0.45,
+        "most_likely_record": "7-6",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -9292,17 +9516,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 55.0,
+          "8": 45.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 45.0,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -9434,6 +9659,19 @@
           "probability_source": "completed_result",
           "network": "ABC",
           "venue": "Bryant-Denny Stadium"
+        },
+        {
+          "game_id": 401874424,
+          "week": 1,
+          "start_date": "2026-12-29T19:00:00.000Z",
+          "opponent": "South Carolina",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 45.0,
+          "team_line": 2.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401864571,
@@ -9942,19 +10180,19 @@
       "team": "Florida",
       "conference": "SEC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.5,
+        "expected_remaining_wins": 0.5,
+        "most_likely_record": "8-5",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -9965,17 +10203,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 50.0,
+          "9": 50.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 50.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -10117,6 +10356,19 @@
           "probability_source": "completed_result",
           "network": "SEC Network",
           "venue": "Ben Hill Griffin Stadium"
+        },
+        {
+          "game_id": 401874429,
+          "week": 1,
+          "start_date": "2026-12-31T17:00:00.000Z",
+          "opponent": "Nebraska",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 50.0,
+          "team_line": 0.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856672,
@@ -10289,19 +10541,19 @@
       "team": "Florida Atlantic",
       "conference": "American Athletic",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.49,
+        "expected_remaining_wins": 0.49,
+        "most_likely_record": "8-5",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -10312,17 +10564,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 51.2,
+          "9": 48.8,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 48.8,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -10453,6 +10706,19 @@
           "probability_source": "completed_result",
           "network": "SEC Network",
           "venue": "Ben Hill Griffin Stadium"
+        },
+        {
+          "game_id": 401874405,
+          "week": 1,
+          "start_date": "2026-12-18T16:00:00.000Z",
+          "opponent": "UConn",
+          "opponent_type": "FBS",
+          "location": "home",
+          "status": "scheduled",
+          "win_probability": 48.8,
+          "team_line": 0.5,
+          "home_field_advantage_used": 1.7,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401862703,
@@ -11297,19 +11563,19 @@
       "team": "Fresno State",
       "conference": "Pac-12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.54,
+        "expected_remaining_wins": 0.54,
+        "most_likely_record": "7-6",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -11318,13 +11584,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 46.3,
+          "7": 53.7,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -11461,6 +11728,19 @@
           "probability_source": "completed_result",
           "network": "Fox",
           "venue": "Los Angeles Memorial Coliseum"
+        },
+        {
+          "game_id": 401932016,
+          "week": 1,
+          "start_date": "2026-12-17T00:30:00.000Z",
+          "opponent": "South Alabama",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 53.7,
+          "team_line": -1.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401860883,
@@ -12007,19 +12287,19 @@
       "team": "Georgia Southern",
       "conference": "Sun Belt",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 9,
         "actual_losses": 4,
-        "expected_wins": 9.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "9-4",
+        "expected_wins": 9.53,
+        "expected_remaining_wins": 0.53,
+        "most_likely_record": "10-4",
         "range_50": [
           9,
-          9
+          10
         ],
         "range_80": [
           9,
-          9
+          10
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -12031,18 +12311,19 @@
           "6": 0.0,
           "7": 0.0,
           "8": 0.0,
-          "9": 100.0,
-          "10": 0.0,
+          "9": 47.5,
+          "10": 52.5,
           "11": 0.0,
           "12": 0.0,
-          "13": 0.0
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
           "9_wins": 100.0,
-          "10_wins": 0.0,
+          "10_wins": 52.5,
           "11_wins": 0.0,
           "12_wins": 0.0
         }
@@ -12183,6 +12464,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Allen E. Paulson Stadium"
+        },
+        {
+          "game_id": 401874410,
+          "week": 1,
+          "start_date": "2026-12-22T22:00:00.000Z",
+          "opponent": "Toledo",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 52.5,
+          "team_line": -1.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858219,
@@ -13378,19 +13672,19 @@
       "team": "Houston",
       "conference": "Big 12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 9,
         "actual_losses": 3,
-        "expected_wins": 9.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "9-3",
+        "expected_wins": 9.5,
+        "expected_remaining_wins": 0.5,
+        "most_likely_record": "9-4",
         "range_50": [
           9,
-          9
+          10
         ],
         "range_80": [
           9,
-          9
+          10
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -13402,17 +13696,18 @@
           "6": 0.0,
           "7": 0.0,
           "8": 0.0,
-          "9": 100.0,
-          "10": 0.0,
+          "9": 50.0,
+          "10": 50.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
           "9_wins": 100.0,
-          "10_wins": 0.0,
+          "10_wins": 50.0,
           "11_wins": 0.0,
           "12_wins": 0.0
         }
@@ -13553,6 +13848,19 @@
           "probability_source": "completed_result",
           "network": "Disney+ / ESPNEWS",
           "venue": "TDECU Stadium"
+        },
+        {
+          "game_id": 401874426,
+          "week": 1,
+          "start_date": "2026-12-30T02:00:00.000Z",
+          "opponent": "Oregon",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 50.0,
+          "team_line": 0.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856787,
@@ -13725,19 +14033,19 @@
       "team": "Illinois",
       "conference": "Big Ten",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.3,
+        "expected_remaining_wins": 0.3,
+        "most_likely_record": "6-7",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -13746,13 +14054,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 70.2,
+          "7": 29.8,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -13900,6 +14209,19 @@
           "probability_source": "completed_result",
           "network": "BTN",
           "venue": "Gies Memorial Stadium"
+        },
+        {
+          "game_id": 401874419,
+          "week": 1,
+          "start_date": "2026-12-26T20:30:00.000Z",
+          "opponent": "North Carolina",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 29.8,
+          "team_line": 8.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858217,
@@ -14072,19 +14394,19 @@
       "team": "Indiana",
       "conference": "Big Ten",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 11,
         "actual_losses": 2,
-        "expected_wins": 11.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "11-2",
+        "expected_wins": 11.51,
+        "expected_remaining_wins": 0.51,
+        "most_likely_record": "12-2",
         "range_50": [
           11,
-          11
+          12
         ],
         "range_80": [
           11,
-          11
+          12
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -14098,9 +14420,10 @@
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
-          "11": 100.0,
-          "12": 0.0,
-          "13": 0.0
+          "11": 48.8,
+          "12": 51.2,
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -14109,7 +14432,7 @@
           "9_wins": 100.0,
           "10_wins": 100.0,
           "11_wins": 100.0,
-          "12_wins": 0.0
+          "12_wins": 51.2
         }
       },
       "conference_outlook": {
@@ -14259,6 +14582,19 @@
           "probability_source": "completed_result",
           "network": "Fox",
           "venue": "Memorial Stadium (Bloomington, IN)"
+        },
+        {
+          "game_id": 401874295,
+          "week": 1,
+          "start_date": "2026-12-19T01:00:00.000Z",
+          "opponent": "BYU",
+          "opponent_type": "FBS",
+          "location": "away",
+          "status": "scheduled",
+          "win_probability": 51.2,
+          "team_line": -0.5,
+          "home_field_advantage_used": 3.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858439,
@@ -14446,19 +14782,19 @@
       "team": "Iowa",
       "conference": "Big Ten",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 10,
         "actual_losses": 2,
-        "expected_wins": 10.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "10-2",
+        "expected_wins": 10.37,
+        "expected_remaining_wins": 0.37,
+        "most_likely_record": "10-3",
         "range_50": [
           10,
-          10
+          11
         ],
         "range_80": [
           10,
-          10
+          11
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -14471,9 +14807,10 @@
           "7": 0.0,
           "8": 0.0,
           "9": 0.0,
-          "10": 100.0,
-          "11": 0.0,
-          "12": 0.0
+          "10": 63.4,
+          "11": 36.6,
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -14481,7 +14818,7 @@
           "8_wins": 100.0,
           "9_wins": 100.0,
           "10_wins": 100.0,
-          "11_wins": 0.0,
+          "11_wins": 36.6,
           "12_wins": 0.0
         }
       },
@@ -14621,6 +14958,19 @@
           "probability_source": "completed_result",
           "network": "BTN",
           "venue": "Kinnick Stadium"
+        },
+        {
+          "game_id": 401874296,
+          "week": 1,
+          "start_date": "2026-12-19T17:00:00.000Z",
+          "opponent": "Tennessee",
+          "opponent_type": "FBS",
+          "location": "away",
+          "status": "scheduled",
+          "win_probability": 36.6,
+          "team_line": 5.5,
+          "home_field_advantage_used": 3.2,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856788,
@@ -14793,12 +15143,12 @@
       "team": "Iowa State",
       "conference": "Big 12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.09,
+        "expected_remaining_wins": 0.09,
+        "most_likely_record": "6-7",
         "range_50": [
           6,
           6
@@ -14814,13 +15164,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 90.5,
+          "7": 9.5,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -14968,6 +15319,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Jack Trice Stadium"
+        },
+        {
+          "game_id": 401874395,
+          "week": 1,
+          "start_date": "2027-01-03T00:30:00.000Z",
+          "opponent": "LSU",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 9.5,
+          "team_line": 21.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856788,
@@ -15140,19 +15504,19 @@
       "team": "Jacksonville State",
       "conference": "Conference USA",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 10,
         "actual_losses": 3,
-        "expected_wins": 10.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "10-3",
+        "expected_wins": 10.41,
+        "expected_remaining_wins": 0.41,
+        "most_likely_record": "10-4",
         "range_50": [
           10,
-          10
+          11
         ],
         "range_80": [
           10,
-          10
+          11
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -15165,10 +15529,11 @@
           "7": 0.0,
           "8": 0.0,
           "9": 0.0,
-          "10": 100.0,
-          "11": 0.0,
+          "10": 58.7,
+          "11": 41.3,
           "12": 0.0,
-          "13": 0.0
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -15176,7 +15541,7 @@
           "8_wins": 100.0,
           "9_wins": 100.0,
           "10_wins": 100.0,
-          "11_wins": 0.0,
+          "11_wins": 41.3,
           "12_wins": 0.0
         }
       },
@@ -15331,6 +15696,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "AmFirst Stadium"
+        },
+        {
+          "game_id": 401874412,
+          "week": 1,
+          "start_date": "2026-12-23T19:00:00.000Z",
+          "opponent": "Louisiana",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 41.3,
+          "team_line": 3.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401866418,
@@ -15503,19 +15881,19 @@
       "team": "James Madison",
       "conference": "Sun Belt",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 9,
         "actual_losses": 3,
-        "expected_wins": 9.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "9-3",
+        "expected_wins": 9.76,
+        "expected_remaining_wins": 0.76,
+        "most_likely_record": "10-3",
         "range_50": [
-          9,
-          9
+          10,
+          10
         ],
         "range_80": [
           9,
-          9
+          10
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -15527,17 +15905,18 @@
           "6": 0.0,
           "7": 0.0,
           "8": 0.0,
-          "9": 100.0,
-          "10": 0.0,
+          "9": 23.6,
+          "10": 76.4,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
           "9_wins": 100.0,
-          "10_wins": 0.0,
+          "10_wins": 76.4,
           "11_wins": 0.0,
           "12_wins": 0.0
         }
@@ -15667,6 +16046,19 @@
           "probability_source": "completed_result",
           "network": "ESPNU",
           "venue": "Bridgeforth Stadium"
+        },
+        {
+          "game_id": 401874418,
+          "week": 1,
+          "start_date": "2026-12-26T19:00:00.000Z",
+          "opponent": "Pittsburgh",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 76.4,
+          "team_line": -11.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401867929,
@@ -16533,19 +16925,19 @@
       "team": "Kennesaw State",
       "conference": "Conference USA",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.4,
+        "expected_remaining_wins": 0.4,
+        "most_likely_record": "6-7",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -16554,13 +16946,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 59.9,
+          "7": 40.1,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -16697,6 +17090,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Walens Family Field at Fifth Third Stadium"
+        },
+        {
+          "game_id": 401874403,
+          "week": 1,
+          "start_date": "2026-12-15T22:30:00.000Z",
+          "opponent": "Tulsa",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 40.1,
+          "team_line": 4.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401869955,
@@ -17205,19 +17611,19 @@
       "team": "Kentucky",
       "conference": "SEC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.41,
+        "expected_remaining_wins": 0.41,
+        "most_likely_record": "8-5",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -17228,17 +17634,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 58.7,
+          "9": 41.3,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 41.3,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -17380,6 +17787,19 @@
           "probability_source": "completed_result",
           "network": "SECN+",
           "venue": "Kroger Field"
+        },
+        {
+          "game_id": 401874428,
+          "week": 1,
+          "start_date": "2026-12-30T20:00:00.000Z",
+          "opponent": "Penn State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 41.3,
+          "team_line": 3.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856674,
@@ -17552,19 +17972,19 @@
       "team": "LSU",
       "conference": "SEC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.91,
+        "expected_remaining_wins": 0.91,
+        "most_likely_record": "8-5",
         "range_50": [
-          7,
-          7
+          8,
+          8
         ],
         "range_80": [
-          7,
-          7
+          8,
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -17574,17 +17994,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 9.5,
+          "8": 90.5,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 90.5,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -17727,6 +18148,19 @@
           "probability_source": "completed_result",
           "network": "ABC / ERADM",
           "venue": "Tiger Stadium (LA)"
+        },
+        {
+          "game_id": 401874395,
+          "week": 1,
+          "start_date": "2027-01-03T00:30:00.000Z",
+          "opponent": "Iowa State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 90.5,
+          "team_line": -21.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401867796,
@@ -17899,19 +18333,19 @@
       "team": "Liberty",
       "conference": "Conference USA",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 11,
         "actual_losses": 2,
-        "expected_wins": 11.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "11-2",
+        "expected_wins": 11.66,
+        "expected_remaining_wins": 0.66,
+        "most_likely_record": "12-2",
         "range_50": [
           11,
-          11
+          12
         ],
         "range_80": [
           11,
-          11
+          12
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -17925,9 +18359,10 @@
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
-          "11": 100.0,
-          "12": 0.0,
-          "13": 0.0
+          "11": 34.2,
+          "12": 65.8,
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -17936,7 +18371,7 @@
           "9_wins": 100.0,
           "10_wins": 100.0,
           "11_wins": 100.0,
-          "12_wins": 0.0
+          "12_wins": 65.8
         }
       },
       "conference_outlook": {
@@ -18075,6 +18510,19 @@
           "probability_source": "completed_result",
           "network": "ESPNU",
           "venue": "Bridgeforth Stadium"
+        },
+        {
+          "game_id": 401874414,
+          "week": 1,
+          "start_date": "2026-12-24T02:00:00.000Z",
+          "opponent": "New Mexico",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 65.8,
+          "team_line": -6.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401868187,
@@ -18262,19 +18710,19 @@
       "team": "Louisiana",
       "conference": "Sun Belt",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 9,
         "actual_losses": 3,
-        "expected_wins": 9.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "9-3",
+        "expected_wins": 9.59,
+        "expected_remaining_wins": 0.59,
+        "most_likely_record": "10-3",
         "range_50": [
           9,
-          9
+          10
         ],
         "range_80": [
           9,
-          9
+          10
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -18286,17 +18734,18 @@
           "6": 0.0,
           "7": 0.0,
           "8": 0.0,
-          "9": 100.0,
-          "10": 0.0,
+          "9": 41.3,
+          "10": 58.7,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
           "9_wins": 100.0,
-          "10_wins": 0.0,
+          "10_wins": 58.7,
           "11_wins": 0.0,
           "12_wins": 0.0
         }
@@ -18426,6 +18875,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Our Lady of Lourdes Stadium"
+        },
+        {
+          "game_id": 401874412,
+          "week": 1,
+          "start_date": "2026-12-23T19:00:00.000Z",
+          "opponent": "Jacksonville State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 58.7,
+          "team_line": -3.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858445,
@@ -18598,19 +19060,19 @@
       "team": "Louisiana Tech",
       "conference": "Sun Belt",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 9,
         "actual_losses": 4,
-        "expected_wins": 9.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "9-4",
+        "expected_wins": 9.45,
+        "expected_remaining_wins": 0.45,
+        "most_likely_record": "9-5",
         "range_50": [
           9,
-          9
+          10
         ],
         "range_80": [
           9,
-          9
+          10
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -18622,18 +19084,19 @@
           "6": 0.0,
           "7": 0.0,
           "8": 0.0,
-          "9": 100.0,
-          "10": 0.0,
+          "9": 55.0,
+          "10": 45.0,
           "11": 0.0,
           "12": 0.0,
-          "13": 0.0
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
           "9_wins": 100.0,
-          "10_wins": 0.0,
+          "10_wins": 45.0,
           "11_wins": 0.0,
           "12_wins": 0.0
         }
@@ -18774,6 +19237,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Joe Aillet Stadium"
+        },
+        {
+          "game_id": 401874433,
+          "week": 1,
+          "start_date": "2027-01-02T20:30:00.000Z",
+          "opponent": "Memphis",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 45.0,
+          "team_line": 2.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401867796,
@@ -18961,19 +19437,19 @@
       "team": "Louisville",
       "conference": "ACC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.79,
+        "expected_remaining_wins": 0.79,
+        "most_likely_record": "9-4",
         "range_50": [
-          8,
-          8
+          9,
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -18984,17 +19460,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 20.8,
+          "9": 79.2,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 79.2,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -19136,6 +19613,19 @@
           "probability_source": "completed_result",
           "network": "ABC / ERADM",
           "venue": "Nissan Stadium"
+        },
+        {
+          "game_id": 401874427,
+          "week": 1,
+          "start_date": "2026-12-30T16:30:00.000Z",
+          "opponent": "Auburn",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 79.2,
+          "team_line": -13.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858215,
@@ -19308,19 +19798,19 @@
       "team": "Marshall",
       "conference": "Sun Belt",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.35,
+        "expected_remaining_wins": 0.35,
+        "most_likely_record": "7-6",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -19330,17 +19820,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 64.6,
+          "8": 35.4,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 35.4,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -19472,6 +19963,19 @@
           "probability_source": "completed_result",
           "network": "FS1",
           "venue": "Beaver Stadium"
+        },
+        {
+          "game_id": 401874420,
+          "week": 1,
+          "start_date": "2026-12-26T22:30:00.000Z",
+          "opponent": "Central Michigan",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 35.4,
+          "team_line": 6.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401871045,
@@ -20327,19 +20831,19 @@
       "team": "Memphis",
       "conference": "American Athletic",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.55,
+        "expected_remaining_wins": 0.55,
+        "most_likely_record": "9-4",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -20350,17 +20854,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 45.0,
+          "9": 55.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 55.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -20506,6 +21011,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Simmons Bank Liberty Stadium"
+        },
+        {
+          "game_id": 401874433,
+          "week": 1,
+          "start_date": "2027-01-02T20:30:00.000Z",
+          "opponent": "Louisiana Tech",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 55.0,
+          "team_line": -2.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401860881,
@@ -20663,19 +21181,19 @@
       "team": "Miami",
       "conference": "ACC",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 11,
         "actual_losses": 2,
-        "expected_wins": 11.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "11-2",
+        "expected_wins": 11.59,
+        "expected_remaining_wins": 0.59,
+        "most_likely_record": "12-2",
         "range_50": [
           11,
-          11
+          12
         ],
         "range_80": [
           11,
-          11
+          12
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -20689,9 +21207,10 @@
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
-          "11": 100.0,
-          "12": 0.0,
-          "13": 0.0
+          "11": 41.3,
+          "12": 58.7,
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -20700,7 +21219,7 @@
           "9_wins": 100.0,
           "10_wins": 100.0,
           "11_wins": 100.0,
-          "12_wins": 0.0
+          "12_wins": 58.7
         }
       },
       "conference_outlook": {
@@ -20850,6 +21369,19 @@
           "probability_source": "completed_result",
           "network": "ESPN",
           "venue": "Stanford Stadium"
+        },
+        {
+          "game_id": 401874298,
+          "week": 1,
+          "start_date": "2026-12-20T00:30:00.000Z",
+          "opponent": "Texas Tech",
+          "opponent_type": "FBS",
+          "location": "home",
+          "status": "scheduled",
+          "win_probability": 58.7,
+          "team_line": -3.5,
+          "home_field_advantage_used": 2.4,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858213,
@@ -21037,19 +21569,19 @@
       "team": "Miami (OH)",
       "conference": "Mid-American",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.6,
+        "expected_remaining_wins": 0.6,
+        "most_likely_record": "9-4",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -21060,17 +21592,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 40.1,
+          "9": 59.9,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 59.9,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -21201,6 +21734,19 @@
           "probability_source": "completed_result",
           "network": "CW",
           "venue": "Acrisure Stadium"
+        },
+        {
+          "game_id": 401874409,
+          "week": 1,
+          "start_date": "2026-12-22T18:30:00.000Z",
+          "opponent": "Delaware",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 59.9,
+          "team_line": -4.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401866417,
@@ -22067,19 +22613,19 @@
       "team": "Middle Tennessee",
       "conference": "Conference USA",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.5,
+        "expected_remaining_wins": 0.5,
+        "most_likely_record": "7-6",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -22089,17 +22635,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 50.0,
+          "8": 50.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 50.0,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -22231,6 +22778,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Johnny \"Red\" Floyd Stadium"
+        },
+        {
+          "game_id": 401874407,
+          "week": 1,
+          "start_date": "2026-12-21T16:00:00.000Z",
+          "opponent": "App State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 50.0,
+          "team_line": 0.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401871045,
@@ -22403,19 +22963,19 @@
       "team": "Minnesota",
       "conference": "Big Ten",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.35,
+        "expected_remaining_wins": 0.35,
+        "most_likely_record": "6-7",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -22424,13 +22984,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 64.6,
+          "7": 35.4,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -22578,6 +23139,19 @@
           "probability_source": "completed_result",
           "network": "Peacock",
           "venue": "Huntington Bank Stadium"
+        },
+        {
+          "game_id": 401874422,
+          "week": 1,
+          "start_date": "2026-12-27T00:30:00.000Z",
+          "opponent": "UCF",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 35.4,
+          "team_line": 6.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856677,
@@ -23097,19 +23671,19 @@
       "team": "Missouri",
       "conference": "SEC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.51,
+        "expected_remaining_wins": 0.51,
+        "most_likely_record": "8-5",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -23119,17 +23693,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 48.8,
+          "8": 51.2,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 51.2,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -23272,6 +23847,19 @@
           "probability_source": "completed_result",
           "network": "SEC Network",
           "venue": "Memorial Stadium"
+        },
+        {
+          "game_id": 401874431,
+          "week": 1,
+          "start_date": "2027-01-01T00:30:00.000Z",
+          "opponent": "Baylor",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 51.2,
+          "team_line": -0.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856678,
@@ -24129,17 +24717,17 @@
       "overall": {
         "games": 12,
         "actual_wins": 5,
-        "actual_losses": 6,
-        "expected_wins": 5.67,
-        "expected_remaining_wins": 0.67,
-        "most_likely_record": "6-6",
+        "actual_losses": 7,
+        "expected_wins": 5.0,
+        "expected_remaining_wins": 0.0,
+        "most_likely_record": "5-7",
         "range_50": [
           5,
-          6
+          5
         ],
         "range_80": [
           5,
-          6
+          5
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -24147,8 +24735,8 @@
           "2": 0.0,
           "3": 0.0,
           "4": 0.0,
-          "5": 33.1,
-          "6": 66.9,
+          "5": 100.0,
+          "6": 0.0,
           "7": 0.0,
           "8": 0.0,
           "9": 0.0,
@@ -24156,9 +24744,9 @@
           "11": 0.0,
           "12": 0.0
         },
-        "bowl_eligible_probability": 66.9,
+        "bowl_eligible_probability": 0.0,
         "at_least": {
-          "6_wins": 66.9,
+          "6_wins": 0.0,
           "8_wins": 0.0,
           "9_wins": 0.0,
           "10_wins": 0.0,
@@ -24170,25 +24758,25 @@
         "applicable": true,
         "games": 9,
         "actual_wins": 4,
-        "actual_losses": 4,
-        "expected_wins": 4.67,
-        "expected_remaining_wins": 0.67,
-        "most_likely_record": "5-4",
+        "actual_losses": 5,
+        "expected_wins": 4.0,
+        "expected_remaining_wins": 0.0,
+        "most_likely_record": "4-5",
         "range_50": [
           4,
-          5
+          4
         ],
         "range_80": [
           4,
-          5
+          4
         ],
         "exact_win_distribution": {
           "0": 0.0,
           "1": 0.0,
           "2": 0.0,
           "3": 0.0,
-          "4": 33.1,
-          "5": 66.9,
+          "4": 100.0,
+          "5": 0.0,
           "6": 0.0,
           "7": 0.0,
           "8": 0.0,
@@ -24280,10 +24868,10 @@
             "week": 15,
             "opponent": "Army",
             "location": "neutral",
-            "status": "scheduled",
-            "win_probability": 66.9,
-            "team_line": -7.0,
-            "probability_source": "fbs_model"
+            "status": "completed",
+            "win_probability": 0.0,
+            "team_line": null,
+            "probability_source": "completed_result"
           }
         ]
       },
@@ -24460,11 +25048,11 @@
           "opponent": "Army",
           "opponent_type": "FBS",
           "location": "neutral",
-          "status": "scheduled",
-          "win_probability": 66.9,
-          "team_line": -7.0,
-          "home_field_advantage_used": 0.0,
-          "probability_source": "fbs_model",
+          "status": "completed",
+          "win_probability": 0.0,
+          "team_line": null,
+          "home_field_advantage_used": null,
+          "probability_source": "completed_result",
           "network": "CBS",
           "venue": "MetLife Stadium"
         }
@@ -24474,19 +25062,19 @@
       "team": "Nebraska",
       "conference": "Big Ten",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.5,
+        "expected_remaining_wins": 0.5,
+        "most_likely_record": "7-6",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -24496,17 +25084,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 50.0,
+          "8": 50.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 50.0,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -24649,6 +25238,19 @@
           "probability_source": "completed_result",
           "network": "FS1",
           "venue": "Memorial Stadium (Lincoln, NE)"
+        },
+        {
+          "game_id": 401874429,
+          "week": 1,
+          "start_date": "2026-12-31T17:00:00.000Z",
+          "opponent": "Florida",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 50.0,
+          "team_line": 0.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858441,
@@ -25157,19 +25759,19 @@
       "team": "New Mexico",
       "conference": "Mountain West",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 11,
         "actual_losses": 2,
-        "expected_wins": 11.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "11-2",
+        "expected_wins": 11.34,
+        "expected_remaining_wins": 0.34,
+        "most_likely_record": "11-3",
         "range_50": [
           11,
-          11
+          12
         ],
         "range_80": [
           11,
-          11
+          12
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -25183,9 +25785,10 @@
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
-          "11": 100.0,
-          "12": 0.0,
-          "13": 0.0
+          "11": 65.8,
+          "12": 34.2,
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -25194,7 +25797,7 @@
           "9_wins": 100.0,
           "10_wins": 100.0,
           "11_wins": 100.0,
-          "12_wins": 0.0
+          "12_wins": 34.2
         }
       },
       "conference_outlook": {
@@ -25333,6 +25936,19 @@
           "probability_source": "completed_result",
           "network": "FS1",
           "venue": "University Stadium (NM)"
+        },
+        {
+          "game_id": 401874414,
+          "week": 1,
+          "start_date": "2026-12-24T02:00:00.000Z",
+          "opponent": "Liberty",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 34.2,
+          "team_line": 6.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401865252,
@@ -25856,19 +26472,19 @@
       "team": "North Carolina",
       "conference": "ACC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.7,
+        "expected_remaining_wins": 0.7,
+        "most_likely_record": "7-6",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -25877,13 +26493,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 29.8,
+          "7": 70.2,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -26020,6 +26637,19 @@
           "probability_source": "completed_result",
           "network": "Disney+ / ESPN",
           "venue": "Aviva Stadium"
+        },
+        {
+          "game_id": 401874419,
+          "week": 1,
+          "start_date": "2026-12-26T20:30:00.000Z",
+          "opponent": "Illinois",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 70.2,
+          "team_line": -8.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858218,
@@ -26192,19 +26822,19 @@
       "team": "North Dakota State",
       "conference": "Mountain West",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 10,
         "actual_losses": 3,
-        "expected_wins": 10.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "10-3",
+        "expected_wins": 10.71,
+        "expected_remaining_wins": 0.71,
+        "most_likely_record": "11-3",
         "range_50": [
           10,
-          10
+          11
         ],
         "range_80": [
           10,
-          10
+          11
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -26217,10 +26847,11 @@
           "7": 0.0,
           "8": 0.0,
           "9": 0.0,
-          "10": 100.0,
-          "11": 0.0,
+          "10": 28.7,
+          "11": 71.3,
           "12": 0.0,
-          "13": 0.0
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -26228,7 +26859,7 @@
           "8_wins": 100.0,
           "9_wins": 100.0,
           "10_wins": 100.0,
-          "11_wins": 0.0,
+          "11_wins": 71.3,
           "12_wins": 0.0
         }
       },
@@ -26394,6 +27025,19 @@
           "probability_source": "completed_result",
           "network": "MW+",
           "venue": "Fargodome"
+        },
+        {
+          "game_id": 401923399,
+          "week": 1,
+          "start_date": "2027-01-02T21:30:00.000Z",
+          "opponent": "Ohio",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 71.3,
+          "team_line": -9.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401864502,
@@ -26566,19 +27210,19 @@
       "team": "North Texas",
       "conference": "American Athletic",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 8,
         "actual_losses": 5,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-5",
+        "expected_wins": 8.65,
+        "expected_remaining_wins": 0.65,
+        "most_likely_record": "9-5",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -26589,18 +27233,19 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 35.4,
+          "9": 64.6,
           "10": 0.0,
           "11": 0.0,
           "12": 0.0,
-          "13": 0.0
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 64.6,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -26742,6 +27387,19 @@
           "probability_source": "completed_result",
           "network": "Fox",
           "venue": "Memorial Stadium (Bloomington, IN)"
+        },
+        {
+          "game_id": 401874404,
+          "week": 1,
+          "start_date": "2026-12-16T02:00:00.000Z",
+          "opponent": "Buffalo",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 64.6,
+          "team_line": -6.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401862705,
@@ -27265,19 +27923,19 @@
       "team": "Northwestern",
       "conference": "Big Ten",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.6,
+        "expected_remaining_wins": 0.6,
+        "most_likely_record": "8-5",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -27287,17 +27945,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 40.1,
+          "8": 59.9,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 59.9,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -27440,6 +28099,19 @@
           "probability_source": "completed_result",
           "network": "BTN",
           "venue": "Northwestern Medicine Field at Martin Stadium"
+        },
+        {
+          "game_id": 401874417,
+          "week": 1,
+          "start_date": "2026-12-26T17:00:00.000Z",
+          "opponent": "Virginia",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 59.9,
+          "team_line": -4.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856796,
@@ -27859,19 +28531,19 @@
       "team": "Ohio",
       "conference": "Mid-American",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.29,
+        "expected_remaining_wins": 0.29,
+        "most_likely_record": "8-5",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -27882,17 +28554,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 71.3,
+          "9": 28.7,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 28.7,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -28023,6 +28696,19 @@
           "probability_source": "completed_result",
           "network": "FS1",
           "venue": "Memorial Stadium (Lincoln, NE)"
+        },
+        {
+          "game_id": 401923399,
+          "week": 1,
+          "start_date": "2027-01-02T21:30:00.000Z",
+          "opponent": "North Dakota State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 28.7,
+          "team_line": 9.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401866418,
@@ -28542,19 +29228,19 @@
       "team": "Oklahoma",
       "conference": "SEC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.38,
+        "expected_remaining_wins": 0.38,
+        "most_likely_record": "8-5",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -28565,17 +29251,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 62.3,
+          "9": 37.7,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 37.7,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -28717,6 +29404,19 @@
           "probability_source": "completed_result",
           "network": "SECN+",
           "venue": "Memorial Stadium (Norman, OK)"
+        },
+        {
+          "game_id": 401874432,
+          "week": 1,
+          "start_date": "2027-01-02T17:00:00.000Z",
+          "opponent": "Wisconsin",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 37.7,
+          "team_line": 5.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856679,
@@ -28889,19 +29589,19 @@
       "team": "Oklahoma State",
       "conference": "Big 12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.56,
+        "expected_remaining_wins": 0.56,
+        "most_likely_record": "9-4",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -28912,17 +29612,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 43.8,
+          "9": 56.2,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 56.2,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -29064,6 +29765,19 @@
           "probability_source": "completed_result",
           "network": "ESPNU",
           "venue": "H. A. Chapman Stadium"
+        },
+        {
+          "game_id": 401874425,
+          "week": 1,
+          "start_date": "2026-12-29T22:30:00.000Z",
+          "opponent": "Clemson",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 56.2,
+          "team_line": -2.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856782,
@@ -29572,19 +30286,19 @@
       "team": "Ole Miss",
       "conference": "SEC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.5,
+        "expected_remaining_wins": 0.5,
+        "most_likely_record": "8-5",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -29595,17 +30309,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 50.0,
+          "9": 50.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 50.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -29747,6 +30462,19 @@
           "probability_source": "completed_result",
           "network": "ABC / ERADM",
           "venue": "Nissan Stadium"
+        },
+        {
+          "game_id": 401874430,
+          "week": 1,
+          "start_date": "2026-12-31T20:45:00.000Z",
+          "opponent": "USC",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 50.0,
+          "team_line": 0.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856676,
@@ -29919,19 +30647,19 @@
       "team": "Oregon",
       "conference": "Big Ten",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.5,
+        "expected_remaining_wins": 0.5,
+        "most_likely_record": "8-5",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -29942,17 +30670,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 50.0,
+          "9": 50.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 50.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -30094,6 +30823,19 @@
           "probability_source": "completed_result",
           "network": "CBS",
           "venue": "Autzen Stadium"
+        },
+        {
+          "game_id": 401874426,
+          "week": 1,
+          "start_date": "2026-12-30T02:00:00.000Z",
+          "opponent": "Houston",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 50.0,
+          "team_line": 0.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856782,
@@ -30266,19 +31008,19 @@
       "team": "Oregon State",
       "conference": "Pac-12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.87,
+        "expected_remaining_wins": 0.87,
+        "most_likely_record": "8-5",
         "range_50": [
-          7,
-          7
+          8,
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -30288,17 +31030,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 13.0,
+          "8": 87.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 87.0,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -30430,6 +31173,19 @@
           "probability_source": "completed_result",
           "network": "Disney+ / ESPNEWS",
           "venue": "TDECU Stadium"
+        },
+        {
+          "game_id": 401915245,
+          "week": 1,
+          "start_date": "2026-12-24T00:30:00.000Z",
+          "opponent": "Stanford",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 87.0,
+          "team_line": -18.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856783,
@@ -30602,19 +31358,19 @@
       "team": "Penn State",
       "conference": "Big Ten",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.59,
+        "expected_remaining_wins": 0.59,
+        "most_likely_record": "8-5",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -30624,17 +31380,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 41.3,
+          "8": 58.7,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 58.7,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -30777,6 +31534,19 @@
           "probability_source": "completed_result",
           "network": "FS1",
           "venue": "Beaver Stadium"
+        },
+        {
+          "game_id": 401874428,
+          "week": 1,
+          "start_date": "2026-12-30T20:00:00.000Z",
+          "opponent": "Kentucky",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 58.7,
+          "team_line": -3.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858442,
@@ -30949,19 +31719,19 @@
       "team": "Pittsburgh",
       "conference": "ACC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.24,
+        "expected_remaining_wins": 0.24,
+        "most_likely_record": "6-7",
         "range_50": [
           6,
           6
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -30970,13 +31740,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 76.4,
+          "7": 23.6,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -31124,6 +31895,19 @@
           "probability_source": "completed_result",
           "network": "CW",
           "venue": "Acrisure Stadium"
+        },
+        {
+          "game_id": 401874418,
+          "week": 1,
+          "start_date": "2026-12-26T19:00:00.000Z",
+          "opponent": "James Madison",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 23.6,
+          "team_line": 11.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856790,
@@ -32326,19 +33110,19 @@
       "team": "SMU",
       "conference": "ACC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.31,
+        "expected_remaining_wins": 0.31,
+        "most_likely_record": "7-6",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -32348,17 +33132,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 69.1,
+          "8": 30.9,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 30.9,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -32501,6 +33286,19 @@
           "probability_source": "completed_result",
           "network": "ESPN",
           "venue": "Doak Campbell Stadium"
+        },
+        {
+          "game_id": 401874396,
+          "week": 1,
+          "start_date": "2026-12-31T19:00:00.000Z",
+          "opponent": "UCLA",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 30.9,
+          "team_line": 8.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858223,
@@ -33345,19 +34143,19 @@
       "team": "San Diego State",
       "conference": "Pac-12",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 6,
         "actual_losses": 7,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-7",
+        "expected_wins": 6.35,
+        "expected_remaining_wins": 0.35,
+        "most_likely_record": "6-8",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -33366,14 +34164,15 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 64.6,
+          "7": 35.4,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
           "12": 0.0,
-          "13": 0.0
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -33521,6 +34320,19 @@
           "probability_source": "completed_result",
           "network": "USA Net",
           "venue": "Snapdragon Stadium"
+        },
+        {
+          "game_id": 401874416,
+          "week": 1,
+          "start_date": "2026-12-25T00:00:00.000Z",
+          "opponent": "UNLV",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 35.4,
+          "team_line": 6.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858443,
@@ -34071,19 +34883,19 @@
       "team": "South Alabama",
       "conference": "Sun Belt",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.46,
+        "expected_remaining_wins": 0.46,
+        "most_likely_record": "7-6",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -34093,17 +34905,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 53.7,
+          "8": 46.3,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 46.3,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -34235,6 +35048,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Hancock Whitney Stadium"
+        },
+        {
+          "game_id": 401932016,
+          "week": 1,
+          "start_date": "2026-12-17T00:30:00.000Z",
+          "opponent": "Fresno State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 46.3,
+          "team_line": 1.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401864575,
@@ -34407,19 +35233,19 @@
       "team": "South Carolina",
       "conference": "SEC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.55,
+        "expected_remaining_wins": 0.55,
+        "most_likely_record": "7-6",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -34428,13 +35254,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 45.0,
+          "7": 55.0,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -34582,6 +35409,19 @@
           "probability_source": "completed_result",
           "network": "SEC Network",
           "venue": "Williams-Brice Stadium"
+        },
+        {
+          "game_id": 401874424,
+          "week": 1,
+          "start_date": "2026-12-29T19:00:00.000Z",
+          "opponent": "East Carolina",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 55.0,
+          "team_line": -2.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856680,
@@ -35426,19 +36266,19 @@
       "team": "Stanford",
       "conference": "ACC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.13,
+        "expected_remaining_wins": 0.13,
+        "most_likely_record": "7-6",
         "range_50": [
           7,
           7
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -35448,17 +36288,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 87.0,
+          "8": 13.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 13.0,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -35616,6 +36457,19 @@
           "probability_source": "completed_result",
           "network": "ESPN",
           "venue": "Stanford Stadium"
+        },
+        {
+          "game_id": 401915245,
+          "week": 1,
+          "start_date": "2026-12-24T00:30:00.000Z",
+          "opponent": "Oregon State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 13.0,
+          "team_line": 18.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858231,
@@ -36803,19 +37657,19 @@
       "team": "Tennessee",
       "conference": "SEC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 10,
         "actual_losses": 2,
-        "expected_wins": 10.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "10-2",
+        "expected_wins": 10.63,
+        "expected_remaining_wins": 0.63,
+        "most_likely_record": "11-2",
         "range_50": [
           10,
-          10
+          11
         ],
         "range_80": [
           10,
-          10
+          11
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -36828,9 +37682,10 @@
           "7": 0.0,
           "8": 0.0,
           "9": 0.0,
-          "10": 100.0,
-          "11": 0.0,
-          "12": 0.0
+          "10": 36.6,
+          "11": 63.4,
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -36838,7 +37693,7 @@
           "8_wins": 100.0,
           "9_wins": 100.0,
           "10_wins": 100.0,
-          "11_wins": 0.0,
+          "11_wins": 63.4,
           "12_wins": 0.0
         }
       },
@@ -36978,6 +37833,19 @@
           "probability_source": "completed_result",
           "network": "SECN+",
           "venue": "Neyland Stadium"
+        },
+        {
+          "game_id": 401874296,
+          "week": 1,
+          "start_date": "2026-12-19T17:00:00.000Z",
+          "opponent": "Iowa",
+          "opponent_type": "FBS",
+          "location": "home",
+          "status": "scheduled",
+          "win_probability": 63.4,
+          "team_line": -5.5,
+          "home_field_advantage_used": 3.2,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856681,
@@ -37150,19 +38018,19 @@
       "team": "Texas",
       "conference": "SEC",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 10,
         "actual_losses": 3,
-        "expected_wins": 10.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "10-3",
+        "expected_wins": 10.38,
+        "expected_remaining_wins": 0.38,
+        "most_likely_record": "10-4",
         "range_50": [
           10,
-          10
+          11
         ],
         "range_80": [
           10,
-          10
+          11
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -37175,10 +38043,11 @@
           "7": 0.0,
           "8": 0.0,
           "9": 0.0,
-          "10": 100.0,
-          "11": 0.0,
+          "10": 62.3,
+          "11": 37.7,
           "12": 0.0,
-          "13": 0.0
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -37186,7 +38055,7 @@
           "8_wins": 100.0,
           "9_wins": 100.0,
           "10_wins": 100.0,
-          "11_wins": 0.0,
+          "11_wins": 37.7,
           "12_wins": 0.0
         }
       },
@@ -37337,6 +38206,19 @@
           "probability_source": "completed_result",
           "network": "ESPN",
           "venue": "DKR-Texas Memorial Stadium"
+        },
+        {
+          "game_id": 401874297,
+          "week": 1,
+          "start_date": "2026-12-19T20:30:00.000Z",
+          "opponent": "Boise State",
+          "opponent_type": "FBS",
+          "location": "home",
+          "status": "scheduled",
+          "win_probability": 37.7,
+          "team_line": 5.0,
+          "home_field_advantage_used": 3.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856682,
@@ -37871,19 +38753,19 @@
       "team": "Texas State",
       "conference": "Pac-12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.61,
+        "expected_remaining_wins": 0.61,
+        "most_likely_record": "8-5",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -37893,17 +38775,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 38.9,
+          "8": 61.1,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 61.1,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -38035,6 +38918,19 @@
           "probability_source": "completed_result",
           "network": "ESPN",
           "venue": "DKR-Texas Memorial Stadium"
+        },
+        {
+          "game_id": 401874408,
+          "week": 1,
+          "start_date": "2026-12-21T19:30:00.000Z",
+          "opponent": "Western Michigan",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 61.1,
+          "team_line": -4.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401860884,
@@ -38207,19 +39103,19 @@
       "team": "Texas Tech",
       "conference": "Big 12",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 11,
         "actual_losses": 2,
-        "expected_wins": 11.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "11-2",
+        "expected_wins": 11.41,
+        "expected_remaining_wins": 0.41,
+        "most_likely_record": "11-3",
         "range_50": [
           11,
-          11
+          12
         ],
         "range_80": [
           11,
-          11
+          12
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -38233,9 +39129,10 @@
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
-          "11": 100.0,
-          "12": 0.0,
-          "13": 0.0
+          "11": 58.7,
+          "12": 41.3,
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -38244,7 +39141,7 @@
           "9_wins": 100.0,
           "10_wins": 100.0,
           "11_wins": 100.0,
-          "12_wins": 0.0
+          "12_wins": 41.3
         }
       },
       "conference_outlook": {
@@ -38394,6 +39291,19 @@
           "probability_source": "completed_result",
           "network": "FS1",
           "venue": "Galaxy Stadium"
+        },
+        {
+          "game_id": 401874298,
+          "week": 1,
+          "start_date": "2026-12-20T00:30:00.000Z",
+          "opponent": "Miami",
+          "opponent_type": "FBS",
+          "location": "away",
+          "status": "scheduled",
+          "win_probability": 41.3,
+          "team_line": 3.5,
+          "home_field_advantage_used": 2.4,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856783,
@@ -38581,19 +39491,19 @@
       "team": "Toledo",
       "conference": "Mid-American",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 11,
         "actual_losses": 2,
-        "expected_wins": 11.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "11-2",
+        "expected_wins": 11.47,
+        "expected_remaining_wins": 0.47,
+        "most_likely_record": "11-3",
         "range_50": [
           11,
-          11
+          12
         ],
         "range_80": [
           11,
-          11
+          12
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -38607,9 +39517,10 @@
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
-          "11": 100.0,
-          "12": 0.0,
-          "13": 0.0
+          "11": 52.5,
+          "12": 47.5,
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -38618,7 +39529,7 @@
           "9_wins": 100.0,
           "10_wins": 100.0,
           "11_wins": 100.0,
-          "12_wins": 0.0
+          "12_wins": 47.5
         }
       },
       "conference_outlook": {
@@ -38757,6 +39668,19 @@
           "probability_source": "completed_result",
           "network": "FS1",
           "venue": "Spartan Stadium"
+        },
+        {
+          "game_id": 401874410,
+          "week": 1,
+          "start_date": "2026-12-22T22:00:00.000Z",
+          "opponent": "Georgia Southern",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 47.5,
+          "team_line": 1.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401866419,
@@ -39278,19 +40202,19 @@
       "team": "Tulane",
       "conference": "American Athletic",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.4,
+        "expected_remaining_wins": 0.4,
+        "most_likely_record": "6-7",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -39299,13 +40223,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 59.9,
+          "7": 40.1,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -39442,6 +40367,19 @@
           "probability_source": "completed_result",
           "network": "ACC Network / ACCNX",
           "venue": "Wallace Wade Stadium"
+        },
+        {
+          "game_id": 401874415,
+          "week": 1,
+          "start_date": "2026-12-24T19:30:00.000Z",
+          "opponent": "Wyoming",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 40.1,
+          "team_line": 4.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401864575,
@@ -39614,19 +40552,19 @@
       "team": "Tulsa",
       "conference": "American Athletic",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.6,
+        "expected_remaining_wins": 0.6,
+        "most_likely_record": "8-5",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -39636,17 +40574,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 40.1,
+          "8": 59.9,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 59.9,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -39778,6 +40717,19 @@
           "probability_source": "completed_result",
           "network": "ESPNU",
           "venue": "H. A. Chapman Stadium"
+        },
+        {
+          "game_id": 401874403,
+          "week": 1,
+          "start_date": "2026-12-15T22:30:00.000Z",
+          "opponent": "Kennesaw State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 59.9,
+          "team_line": -4.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401862707,
@@ -40286,19 +41238,19 @@
       "team": "UCF",
       "conference": "Big 12",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.65,
+        "expected_remaining_wins": 0.65,
+        "most_likely_record": "7-6",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -40307,13 +41259,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 35.4,
+          "7": 64.6,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -40461,6 +41414,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Acrisure Bounce House"
+        },
+        {
+          "game_id": 401874422,
+          "week": 1,
+          "start_date": "2026-12-27T00:30:00.000Z",
+          "opponent": "Minnesota",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 64.6,
+          "team_line": -6.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856790,
@@ -40633,19 +41599,19 @@
       "team": "UCLA",
       "conference": "Big Ten",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 10,
         "actual_losses": 3,
-        "expected_wins": 10.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "10-3",
+        "expected_wins": 10.69,
+        "expected_remaining_wins": 0.69,
+        "most_likely_record": "11-3",
         "range_50": [
           10,
-          10
+          11
         ],
         "range_80": [
           10,
-          10
+          11
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -40658,10 +41624,11 @@
           "7": 0.0,
           "8": 0.0,
           "9": 0.0,
-          "10": 100.0,
-          "11": 0.0,
+          "10": 30.9,
+          "11": 69.1,
           "12": 0.0,
-          "13": 0.0
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -40669,7 +41636,7 @@
           "8_wins": 100.0,
           "9_wins": 100.0,
           "10_wins": 100.0,
-          "11_wins": 0.0,
+          "11_wins": 69.1,
           "12_wins": 0.0
         }
       },
@@ -40820,6 +41787,19 @@
           "probability_source": "completed_result",
           "network": "ESPN",
           "venue": "California Memorial Stadium"
+        },
+        {
+          "game_id": 401874396,
+          "week": 1,
+          "start_date": "2026-12-31T19:00:00.000Z",
+          "opponent": "SMU",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 69.1,
+          "team_line": -8.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858443,
@@ -41007,19 +41987,19 @@
       "team": "UConn",
       "conference": "FBS Independents",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.51,
+        "expected_remaining_wins": 0.51,
+        "most_likely_record": "8-5",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -41029,17 +42009,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 48.8,
+          "8": 51.2,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 51.2,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -41082,6 +42063,19 @@
           "probability_source": "completed_result",
           "network": "UConn+",
           "venue": "Pratt & Whitney Stadium"
+        },
+        {
+          "game_id": 401874405,
+          "week": 1,
+          "start_date": "2026-12-18T16:00:00.000Z",
+          "opponent": "Florida Atlantic",
+          "opponent_type": "FBS",
+          "location": "away",
+          "status": "scheduled",
+          "win_probability": 51.2,
+          "team_line": -0.5,
+          "home_field_advantage_used": 1.7,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858444,
@@ -41590,19 +42584,19 @@
       "team": "UNLV",
       "conference": "Mountain West",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.65,
+        "expected_remaining_wins": 0.65,
+        "most_likely_record": "9-4",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -41613,17 +42607,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 35.4,
+          "9": 64.6,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 64.6,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -41769,6 +42764,19 @@
           "probability_source": "completed_result",
           "network": "CW",
           "venue": "Clarence T.C. Ching Athletics Complex"
+        },
+        {
+          "game_id": 401874416,
+          "week": 1,
+          "start_date": "2026-12-25T00:00:00.000Z",
+          "opponent": "San Diego State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 64.6,
+          "team_line": -6.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401862705,
@@ -41926,19 +42934,19 @@
       "team": "USC",
       "conference": "Big Ten",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 9,
         "actual_losses": 3,
-        "expected_wins": 9.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "9-3",
+        "expected_wins": 9.5,
+        "expected_remaining_wins": 0.5,
+        "most_likely_record": "9-4",
         "range_50": [
           9,
-          9
+          10
         ],
         "range_80": [
           9,
-          9
+          10
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -41950,17 +42958,18 @@
           "6": 0.0,
           "7": 0.0,
           "8": 0.0,
-          "9": 100.0,
-          "10": 0.0,
+          "9": 50.0,
+          "10": 50.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
           "9_wins": 100.0,
-          "10_wins": 0.0,
+          "10_wins": 50.0,
           "11_wins": 0.0,
           "12_wins": 0.0
         }
@@ -42116,6 +43125,19 @@
           "probability_source": "completed_result",
           "network": "Fox",
           "venue": "Los Angeles Memorial Coliseum"
+        },
+        {
+          "game_id": 401874430,
+          "week": 1,
+          "start_date": "2026-12-31T20:45:00.000Z",
+          "opponent": "Ole Miss",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 50.0,
+          "team_line": 0.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858445,
@@ -42609,19 +43631,19 @@
       "team": "UTSA",
       "conference": "American Athletic",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 11,
         "actual_losses": 2,
-        "expected_wins": 11.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "11-2",
+        "expected_wins": 11.38,
+        "expected_remaining_wins": 0.38,
+        "most_likely_record": "11-3",
         "range_50": [
           11,
-          11
+          12
         ],
         "range_80": [
           11,
-          11
+          12
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -42635,9 +43657,10 @@
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
-          "11": 100.0,
-          "12": 0.0,
-          "13": 0.0
+          "11": 62.3,
+          "12": 37.7,
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -42646,7 +43669,7 @@
           "9_wins": 100.0,
           "10_wins": 100.0,
           "11_wins": 100.0,
-          "12_wins": 0.0
+          "12_wins": 37.7
         }
       },
       "conference_outlook": {
@@ -42785,6 +43808,19 @@
           "probability_source": "completed_result",
           "network": "ESPN+",
           "venue": "Alamodome"
+        },
+        {
+          "game_id": 401874413,
+          "week": 1,
+          "start_date": "2026-12-23T22:30:00.000Z",
+          "opponent": "Air Force",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 37.7,
+          "team_line": 5.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401860884,
@@ -44029,19 +45065,19 @@
       "team": "Virginia",
       "conference": "ACC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.4,
+        "expected_remaining_wins": 0.4,
+        "most_likely_record": "7-6",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -44051,17 +45087,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 59.9,
+          "8": 40.1,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 40.1,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -44204,6 +45241,19 @@
           "probability_source": "completed_result",
           "network": "ESPN",
           "venue": "Scott Stadium"
+        },
+        {
+          "game_id": 401874417,
+          "week": 1,
+          "start_date": "2026-12-26T17:00:00.000Z",
+          "opponent": "Northwestern",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 40.1,
+          "team_line": 4.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858220,
@@ -44376,19 +45426,19 @@
       "team": "Virginia Tech",
       "conference": "ACC",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 6,
         "actual_losses": 6,
-        "expected_wins": 6.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "6-6",
+        "expected_wins": 6.53,
+        "expected_remaining_wins": 0.53,
+        "most_likely_record": "7-6",
         "range_50": [
           6,
-          6
+          7
         ],
         "range_80": [
           6,
-          6
+          7
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -44397,13 +45447,14 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 100.0,
-          "7": 0.0,
+          "6": 47.5,
+          "7": 52.5,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -44551,6 +45602,19 @@
           "probability_source": "completed_result",
           "network": "ACC Network / ACCNX",
           "venue": "Lane Stadium"
+        },
+        {
+          "game_id": 401874423,
+          "week": 1,
+          "start_date": "2026-12-28T19:00:00.000Z",
+          "opponent": "Army",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 52.5,
+          "team_line": -1.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858221,
@@ -45097,19 +46161,19 @@
       "team": "Washington",
       "conference": "Big Ten",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.51,
+        "expected_remaining_wins": 0.51,
+        "most_likely_record": "9-4",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -45120,17 +46184,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 48.8,
+          "9": 51.2,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 51.2,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -45272,6 +46337,19 @@
           "probability_source": "completed_result",
           "network": "NBC",
           "venue": "Husky Stadium"
+        },
+        {
+          "game_id": 401874411,
+          "week": 1,
+          "start_date": "2026-12-23T01:30:00.000Z",
+          "opponent": "Arizona State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 51.2,
+          "team_line": -0.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858446,
@@ -46463,19 +47541,19 @@
       "team": "Western Michigan",
       "conference": "Mid-American",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.39,
+        "expected_remaining_wins": 0.39,
+        "most_likely_record": "8-5",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -46486,17 +47564,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 61.1,
+          "9": 38.9,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 38.9,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -46627,6 +47706,19 @@
           "probability_source": "completed_result",
           "network": "NBC",
           "venue": "Michigan Stadium"
+        },
+        {
+          "game_id": 401874408,
+          "week": 1,
+          "start_date": "2026-12-21T19:30:00.000Z",
+          "opponent": "Texas State",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 38.9,
+          "team_line": 4.5,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401866421,
@@ -46799,19 +47891,19 @@
       "team": "Wisconsin",
       "conference": "Big Ten",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 8,
         "actual_losses": 4,
-        "expected_wins": 8.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "8-4",
+        "expected_wins": 8.62,
+        "expected_remaining_wins": 0.62,
+        "most_likely_record": "9-4",
         "range_50": [
           8,
-          8
+          9
         ],
         "range_80": [
           8,
-          8
+          9
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -46822,17 +47914,18 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 100.0,
-          "9": 0.0,
+          "8": 37.7,
+          "9": 62.3,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 0.0,
+          "9_wins": 62.3,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -46974,6 +48067,19 @@
           "probability_source": "completed_result",
           "network": "NBC",
           "venue": "Lambeau Field"
+        },
+        {
+          "game_id": 401874432,
+          "week": 1,
+          "start_date": "2027-01-02T17:00:00.000Z",
+          "opponent": "Oklahoma",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 62.3,
+          "team_line": -5.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401858447,
@@ -47146,19 +48252,19 @@
       "team": "Wyoming",
       "conference": "Mountain West",
       "overall": {
-        "games": 12,
+        "games": 13,
         "actual_wins": 7,
         "actual_losses": 5,
-        "expected_wins": 7.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "7-5",
+        "expected_wins": 7.6,
+        "expected_remaining_wins": 0.6,
+        "most_likely_record": "8-5",
         "range_50": [
           7,
-          7
+          8
         ],
         "range_80": [
           7,
-          7
+          8
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -47168,17 +48274,18 @@
           "4": 0.0,
           "5": 0.0,
           "6": 0.0,
-          "7": 100.0,
-          "8": 0.0,
+          "7": 40.1,
+          "8": 59.9,
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 0.0
+          "12": 0.0,
+          "13": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
           "6_wins": 100.0,
-          "8_wins": 0.0,
+          "8_wins": 59.9,
           "9_wins": 0.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
@@ -47310,6 +48417,19 @@
           "probability_source": "completed_result",
           "network": "USA Net",
           "venue": "Canvas Stadium"
+        },
+        {
+          "game_id": 401874415,
+          "week": 1,
+          "start_date": "2026-12-24T19:30:00.000Z",
+          "opponent": "Tulane",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 59.9,
+          "team_line": -4.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401864506,
@@ -54172,6 +55292,564 @@
         },
         "Wyoming": {
           "overall_expected_wins": 7.0,
+          "conference_expected_wins": 6.0
+        }
+      }
+    },
+    {
+      "through_week": 15,
+      "generated_at": "2026-12-14T03:05:44.988009+00:00",
+      "teams": {
+        "Air Force": {
+          "overall_expected_wins": 9.62,
+          "conference_expected_wins": 5.0
+        },
+        "Akron": {
+          "overall_expected_wins": 2.0,
+          "conference_expected_wins": 1.0
+        },
+        "Alabama": {
+          "overall_expected_wins": 9.82,
+          "conference_expected_wins": 6.0
+        },
+        "App State": {
+          "overall_expected_wins": 7.5,
+          "conference_expected_wins": 4.0
+        },
+        "Arizona": {
+          "overall_expected_wins": 9.54,
+          "conference_expected_wins": 6.0
+        },
+        "Arizona State": {
+          "overall_expected_wins": 6.49,
+          "conference_expected_wins": 4.0
+        },
+        "Arkansas": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 2.0
+        },
+        "Arkansas State": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 3.0
+        },
+        "Army": {
+          "overall_expected_wins": 7.47,
+          "conference_expected_wins": 6.0
+        },
+        "Auburn": {
+          "overall_expected_wins": 8.21,
+          "conference_expected_wins": 5.0
+        },
+        "BYU": {
+          "overall_expected_wins": 10.49,
+          "conference_expected_wins": 7.0
+        },
+        "Ball State": {
+          "overall_expected_wins": 3.0,
+          "conference_expected_wins": 2.0
+        },
+        "Baylor": {
+          "overall_expected_wins": 6.49,
+          "conference_expected_wins": 4.0
+        },
+        "Boise State": {
+          "overall_expected_wins": 11.62,
+          "conference_expected_wins": 8.0
+        },
+        "Boston College": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 3.0
+        },
+        "Bowling Green": {
+          "overall_expected_wins": 3.0,
+          "conference_expected_wins": 3.0
+        },
+        "Buffalo": {
+          "overall_expected_wins": 9.35,
+          "conference_expected_wins": 7.0
+        },
+        "California": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 3.0
+        },
+        "Central Michigan": {
+          "overall_expected_wins": 6.65,
+          "conference_expected_wins": 4.0
+        },
+        "Charlotte": {
+          "overall_expected_wins": 1.0,
+          "conference_expected_wins": 1.0
+        },
+        "Cincinnati": {
+          "overall_expected_wins": 6.18,
+          "conference_expected_wins": 3.0
+        },
+        "Clemson": {
+          "overall_expected_wins": 8.44,
+          "conference_expected_wins": 5.0
+        },
+        "Coastal Carolina": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 3.0
+        },
+        "Colorado": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 3.0
+        },
+        "Colorado State": {
+          "overall_expected_wins": 3.0,
+          "conference_expected_wins": 1.0
+        },
+        "Delaware": {
+          "overall_expected_wins": 6.4,
+          "conference_expected_wins": 4.0
+        },
+        "Duke": {
+          "overall_expected_wins": 7.46,
+          "conference_expected_wins": 4.0
+        },
+        "East Carolina": {
+          "overall_expected_wins": 7.45,
+          "conference_expected_wins": 5.0
+        },
+        "Eastern Michigan": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 4.0
+        },
+        "Florida": {
+          "overall_expected_wins": 8.5,
+          "conference_expected_wins": 5.0
+        },
+        "Florida Atlantic": {
+          "overall_expected_wins": 8.49,
+          "conference_expected_wins": 5.0
+        },
+        "Florida International": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 3.0
+        },
+        "Florida State": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 3.0
+        },
+        "Fresno State": {
+          "overall_expected_wins": 6.54,
+          "conference_expected_wins": 3.0
+        },
+        "Georgia": {
+          "overall_expected_wins": 12.0,
+          "conference_expected_wins": 9.0
+        },
+        "Georgia Southern": {
+          "overall_expected_wins": 9.53,
+          "conference_expected_wins": 8.0
+        },
+        "Georgia State": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 2.0
+        },
+        "Georgia Tech": {
+          "overall_expected_wins": 3.0,
+          "conference_expected_wins": 2.0
+        },
+        "Hawai'i": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 2.0
+        },
+        "Houston": {
+          "overall_expected_wins": 9.5,
+          "conference_expected_wins": 6.0
+        },
+        "Illinois": {
+          "overall_expected_wins": 6.3,
+          "conference_expected_wins": 4.0
+        },
+        "Indiana": {
+          "overall_expected_wins": 11.51,
+          "conference_expected_wins": 8.0
+        },
+        "Iowa": {
+          "overall_expected_wins": 10.37,
+          "conference_expected_wins": 7.0
+        },
+        "Iowa State": {
+          "overall_expected_wins": 6.09,
+          "conference_expected_wins": 4.0
+        },
+        "Jacksonville State": {
+          "overall_expected_wins": 10.41,
+          "conference_expected_wins": 8.0
+        },
+        "James Madison": {
+          "overall_expected_wins": 9.76,
+          "conference_expected_wins": 6.0
+        },
+        "Kansas": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 2.0
+        },
+        "Kansas State": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 1.0
+        },
+        "Kennesaw State": {
+          "overall_expected_wins": 6.4,
+          "conference_expected_wins": 5.0
+        },
+        "Kent State": {
+          "overall_expected_wins": 3.0,
+          "conference_expected_wins": 2.0
+        },
+        "Kentucky": {
+          "overall_expected_wins": 8.41,
+          "conference_expected_wins": 5.0
+        },
+        "LSU": {
+          "overall_expected_wins": 7.91,
+          "conference_expected_wins": 4.0
+        },
+        "Liberty": {
+          "overall_expected_wins": 11.66,
+          "conference_expected_wins": 8.0
+        },
+        "Louisiana": {
+          "overall_expected_wins": 9.59,
+          "conference_expected_wins": 6.0
+        },
+        "Louisiana Tech": {
+          "overall_expected_wins": 9.45,
+          "conference_expected_wins": 7.0
+        },
+        "Louisville": {
+          "overall_expected_wins": 8.79,
+          "conference_expected_wins": 7.0
+        },
+        "Marshall": {
+          "overall_expected_wins": 7.35,
+          "conference_expected_wins": 4.0
+        },
+        "Maryland": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 2.0
+        },
+        "Massachusetts": {
+          "overall_expected_wins": 6.0,
+          "conference_expected_wins": 3.0
+        },
+        "Memphis": {
+          "overall_expected_wins": 8.55,
+          "conference_expected_wins": 5.0
+        },
+        "Miami": {
+          "overall_expected_wins": 11.59,
+          "conference_expected_wins": 9.0
+        },
+        "Miami (OH)": {
+          "overall_expected_wins": 8.6,
+          "conference_expected_wins": 6.0
+        },
+        "Michigan": {
+          "overall_expected_wins": 6.0,
+          "conference_expected_wins": 3.0
+        },
+        "Michigan State": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 2.0
+        },
+        "Middle Tennessee": {
+          "overall_expected_wins": 7.5,
+          "conference_expected_wins": 5.0
+        },
+        "Minnesota": {
+          "overall_expected_wins": 6.35,
+          "conference_expected_wins": 4.0
+        },
+        "Mississippi State": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 2.0
+        },
+        "Missouri": {
+          "overall_expected_wins": 7.51,
+          "conference_expected_wins": 4.0
+        },
+        "Missouri State": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 3.0
+        },
+        "NC State": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 3.0
+        },
+        "Navy": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 4.0
+        },
+        "Nebraska": {
+          "overall_expected_wins": 7.5,
+          "conference_expected_wins": 4.0
+        },
+        "Nevada": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 4.0
+        },
+        "New Mexico": {
+          "overall_expected_wins": 11.34,
+          "conference_expected_wins": 8.0
+        },
+        "New Mexico State": {
+          "overall_expected_wins": 3.0,
+          "conference_expected_wins": 2.0
+        },
+        "North Carolina": {
+          "overall_expected_wins": 6.7,
+          "conference_expected_wins": 3.0
+        },
+        "North Dakota State": {
+          "overall_expected_wins": 10.71,
+          "conference_expected_wins": 7.0
+        },
+        "North Texas": {
+          "overall_expected_wins": 8.65,
+          "conference_expected_wins": 6.0
+        },
+        "Northern Illinois": {
+          "overall_expected_wins": 1.0,
+          "conference_expected_wins": 1.0
+        },
+        "Northwestern": {
+          "overall_expected_wins": 7.6,
+          "conference_expected_wins": 4.0
+        },
+        "Notre Dame": {
+          "overall_expected_wins": 11.0,
+          "conference_expected_wins": 0
+        },
+        "Ohio": {
+          "overall_expected_wins": 8.29,
+          "conference_expected_wins": 6.0
+        },
+        "Ohio State": {
+          "overall_expected_wins": 8.0,
+          "conference_expected_wins": 6.0
+        },
+        "Oklahoma": {
+          "overall_expected_wins": 8.38,
+          "conference_expected_wins": 6.0
+        },
+        "Oklahoma State": {
+          "overall_expected_wins": 8.56,
+          "conference_expected_wins": 6.0
+        },
+        "Old Dominion": {
+          "overall_expected_wins": 3.0,
+          "conference_expected_wins": 2.0
+        },
+        "Ole Miss": {
+          "overall_expected_wins": 8.5,
+          "conference_expected_wins": 5.0
+        },
+        "Oregon": {
+          "overall_expected_wins": 8.5,
+          "conference_expected_wins": 6.0
+        },
+        "Oregon State": {
+          "overall_expected_wins": 7.87,
+          "conference_expected_wins": 5.0
+        },
+        "Penn State": {
+          "overall_expected_wins": 7.59,
+          "conference_expected_wins": 4.0
+        },
+        "Pittsburgh": {
+          "overall_expected_wins": 6.24,
+          "conference_expected_wins": 3.0
+        },
+        "Purdue": {
+          "overall_expected_wins": 3.0,
+          "conference_expected_wins": 2.0
+        },
+        "Rice": {
+          "overall_expected_wins": 2.0,
+          "conference_expected_wins": 1.0
+        },
+        "Rutgers": {
+          "overall_expected_wins": 3.0,
+          "conference_expected_wins": 2.0
+        },
+        "SMU": {
+          "overall_expected_wins": 7.31,
+          "conference_expected_wins": 5.0
+        },
+        "Sacramento State": {
+          "overall_expected_wins": 2.0,
+          "conference_expected_wins": 1.0
+        },
+        "Sam Houston": {
+          "overall_expected_wins": 1.0,
+          "conference_expected_wins": 0.0
+        },
+        "San Diego State": {
+          "overall_expected_wins": 6.35,
+          "conference_expected_wins": 5.0
+        },
+        "San Jose State": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 3.0
+        },
+        "South Alabama": {
+          "overall_expected_wins": 7.46,
+          "conference_expected_wins": 5.0
+        },
+        "South Carolina": {
+          "overall_expected_wins": 6.55,
+          "conference_expected_wins": 4.0
+        },
+        "South Florida": {
+          "overall_expected_wins": 7.0,
+          "conference_expected_wins": 3.0
+        },
+        "Southern Miss": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 3.0
+        },
+        "Stanford": {
+          "overall_expected_wins": 7.13,
+          "conference_expected_wins": 5.0
+        },
+        "Syracuse": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 3.0
+        },
+        "TCU": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 3.0
+        },
+        "Temple": {
+          "overall_expected_wins": 3.0,
+          "conference_expected_wins": 2.0
+        },
+        "Tennessee": {
+          "overall_expected_wins": 10.63,
+          "conference_expected_wins": 7.0
+        },
+        "Texas": {
+          "overall_expected_wins": 10.38,
+          "conference_expected_wins": 7.0
+        },
+        "Texas A&M": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 1.0
+        },
+        "Texas State": {
+          "overall_expected_wins": 7.61,
+          "conference_expected_wins": 5.0
+        },
+        "Texas Tech": {
+          "overall_expected_wins": 11.41,
+          "conference_expected_wins": 8.0
+        },
+        "Toledo": {
+          "overall_expected_wins": 11.47,
+          "conference_expected_wins": 8.0
+        },
+        "Troy": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 2.0
+        },
+        "Tulane": {
+          "overall_expected_wins": 6.4,
+          "conference_expected_wins": 4.0
+        },
+        "Tulsa": {
+          "overall_expected_wins": 7.6,
+          "conference_expected_wins": 4.0
+        },
+        "UAB": {
+          "overall_expected_wins": 6.0,
+          "conference_expected_wins": 4.0
+        },
+        "UCF": {
+          "overall_expected_wins": 6.65,
+          "conference_expected_wins": 4.0
+        },
+        "UCLA": {
+          "overall_expected_wins": 10.69,
+          "conference_expected_wins": 7.0
+        },
+        "UConn": {
+          "overall_expected_wins": 7.51,
+          "conference_expected_wins": 0
+        },
+        "UL Monroe": {
+          "overall_expected_wins": 2.0,
+          "conference_expected_wins": 2.0
+        },
+        "UNLV": {
+          "overall_expected_wins": 8.65,
+          "conference_expected_wins": 6.0
+        },
+        "USC": {
+          "overall_expected_wins": 9.5,
+          "conference_expected_wins": 6.0
+        },
+        "UTEP": {
+          "overall_expected_wins": 1.0,
+          "conference_expected_wins": 0.0
+        },
+        "UTSA": {
+          "overall_expected_wins": 11.38,
+          "conference_expected_wins": 8.0
+        },
+        "Utah": {
+          "overall_expected_wins": 13.0,
+          "conference_expected_wins": 10.0
+        },
+        "Utah State": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 4.0
+        },
+        "Vanderbilt": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 1.0
+        },
+        "Virginia": {
+          "overall_expected_wins": 7.4,
+          "conference_expected_wins": 5.0
+        },
+        "Virginia Tech": {
+          "overall_expected_wins": 6.53,
+          "conference_expected_wins": 3.0
+        },
+        "Wake Forest": {
+          "overall_expected_wins": 12.0,
+          "conference_expected_wins": 9.0
+        },
+        "Washington": {
+          "overall_expected_wins": 8.51,
+          "conference_expected_wins": 5.0
+        },
+        "Washington State": {
+          "overall_expected_wins": 3.0,
+          "conference_expected_wins": 2.0
+        },
+        "West Virginia": {
+          "overall_expected_wins": 5.0,
+          "conference_expected_wins": 2.0
+        },
+        "Western Kentucky": {
+          "overall_expected_wins": 4.0,
+          "conference_expected_wins": 3.0
+        },
+        "Western Michigan": {
+          "overall_expected_wins": 8.39,
+          "conference_expected_wins": 6.0
+        },
+        "Wisconsin": {
+          "overall_expected_wins": 8.62,
+          "conference_expected_wins": 6.0
+        },
+        "Wyoming": {
+          "overall_expected_wins": 7.6,
           "conference_expected_wins": 6.0
         }
       }
