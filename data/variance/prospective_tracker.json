@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "thi-variance-prospective-v1.2",
-    "generated_at_utc": "2026-12-18T01:28:15.831711Z",
+    "generated_at_utc": "2026-12-18T02:28:43.595583Z",
     "policy": "First eligible pregame capture is immutable. Every final is graded against its frozen line; later market moves cannot rewrite qualification or settlement."
   },
   "summary": {
@@ -102,22 +102,22 @@
       }
     },
     "cbb": {
-      "qualifiers": 3910,
-      "pending": 66,
+      "qualifiers": 3917,
+      "pending": 72,
       "systems": {
         "conference-unders": {
           "qualifiers": 118,
-          "pending": 4,
+          "pending": 3,
           "wins": 44,
-          "losses": 69,
+          "losses": 70,
           "pushes": 1,
-          "decisions": 113,
-          "hit_rate": 38.9,
-          "roi_pct_at_minus_110": -25.7
+          "decisions": 114,
+          "hit_rate": 38.6,
+          "roi_pct_at_minus_110": -26.3
         },
         "double-digit-road-underdogs": {
-          "qualifiers": 869,
-          "pending": 17,
+          "qualifiers": 871,
+          "pending": 19,
           "wins": 409,
           "losses": 439,
           "pushes": 4,
@@ -156,8 +156,8 @@
           "roi_pct_at_minus_110": -10.8
         },
         "primetime-home-dogs": {
-          "qualifiers": 227,
-          "pending": 6,
+          "qualifiers": 228,
+          "pending": 7,
           "wins": 109,
           "losses": 112,
           "pushes": 0,
@@ -166,8 +166,8 @@
           "roi_pct_at_minus_110": -5.8
         },
         "primetime-unders": {
-          "qualifiers": 1207,
-          "pending": 32,
+          "qualifiers": 1209,
+          "pending": 34,
           "wins": 605,
           "losses": 566,
           "pushes": 4,
@@ -176,8 +176,8 @@
           "roi_pct_at_minus_110": -1.4
         },
         "sub-130-totals": {
-          "qualifiers": 39,
-          "pending": 0,
+          "qualifiers": 41,
+          "pending": 2,
           "wins": 20,
           "losses": 19,
           "pushes": 0,
@@ -93802,7 +93802,13 @@
       "total_at_freeze": 149.5,
       "opening_spread_at_freeze": -9.5,
       "frozen_at_utc": "2026-12-16T20:59:44.391218Z",
-      "result": "pending"
+      "result": "L",
+      "settled_at_utc": "2026-12-18T02:28:43.595583Z",
+      "home_points": 95.0,
+      "away_points": 69.0,
+      "actual_home_margin": 26.0,
+      "actual_total": 164.0,
+      "settlement_source": "CBB projection board"
     },
     {
       "freeze_id": "cbb:375954:double-digit-road-underdogs",
@@ -94255,6 +94261,36 @@
       "result": "pending"
     },
     {
+      "freeze_id": "cbb:378259:double-digit-road-underdogs",
+      "sport": "cbb",
+      "game_id": "378259",
+      "system_id": "double-digit-road-underdogs",
+      "start_date": "2026-12-18T23:30:00.000Z",
+      "away_team": "New Haven",
+      "home_team": "Stony Brook",
+      "neutral_site": false,
+      "spread_at_freeze": -15.0,
+      "total_at_freeze": 126.0,
+      "opening_spread_at_freeze": -15.0,
+      "frozen_at_utc": "2026-12-18T02:28:43.595583Z",
+      "result": "pending"
+    },
+    {
+      "freeze_id": "cbb:378259:sub-130-totals",
+      "sport": "cbb",
+      "game_id": "378259",
+      "system_id": "sub-130-totals",
+      "start_date": "2026-12-18T23:30:00.000Z",
+      "away_team": "New Haven",
+      "home_team": "Stony Brook",
+      "neutral_site": false,
+      "spread_at_freeze": -15.0,
+      "total_at_freeze": 126.0,
+      "opening_spread_at_freeze": -15.0,
+      "frozen_at_utc": "2026-12-18T02:28:43.595583Z",
+      "result": "pending"
+    },
+    {
       "freeze_id": "cbb:373190:primetime-unders",
       "sport": "cbb",
       "game_id": "373190",
@@ -94345,6 +94381,21 @@
       "result": "pending"
     },
     {
+      "freeze_id": "cbb:375981:primetime-unders",
+      "sport": "cbb",
+      "game_id": "375981",
+      "system_id": "primetime-unders",
+      "start_date": "2026-12-19T00:00:00.000Z",
+      "away_team": "Le Moyne",
+      "home_team": "Saint Peter's",
+      "neutral_site": false,
+      "spread_at_freeze": -4.5,
+      "total_at_freeze": 130.0,
+      "opening_spread_at_freeze": -4.5,
+      "frozen_at_utc": "2026-12-18T02:28:43.595583Z",
+      "result": "pending"
+    },
+    {
       "freeze_id": "cbb:375986:double-digit-road-underdogs",
       "sport": "cbb",
       "game_id": "375986",
@@ -94387,6 +94438,21 @@
       "total_at_freeze": 148.5,
       "opening_spread_at_freeze": 0.0,
       "frozen_at_utc": "2026-12-17T23:08:59.081002Z",
+      "result": "pending"
+    },
+    {
+      "freeze_id": "cbb:375989:primetime-home-dogs",
+      "sport": "cbb",
+      "game_id": "375989",
+      "system_id": "primetime-home-dogs",
+      "start_date": "2026-12-19T00:00:00.000Z",
+      "away_team": "Campbell",
+      "home_team": "East Carolina",
+      "neutral_site": false,
+      "spread_at_freeze": 1.5,
+      "total_at_freeze": 148.5,
+      "opening_spread_at_freeze": 0.0,
+      "frozen_at_utc": "2026-12-18T02:28:43.595583Z",
       "result": "pending"
     },
     {
@@ -94567,6 +94633,21 @@
       "total_at_freeze": 131.0,
       "opening_spread_at_freeze": 4.5,
       "frozen_at_utc": "2026-12-17T19:42:19.683843Z",
+      "result": "pending"
+    },
+    {
+      "freeze_id": "cbb:375974:sub-130-totals",
+      "sport": "cbb",
+      "game_id": "375974",
+      "system_id": "sub-130-totals",
+      "start_date": "2026-12-19T01:00:00.000Z",
+      "away_team": "Belmont",
+      "home_team": "Bradley",
+      "neutral_site": false,
+      "spread_at_freeze": 2.5,
+      "total_at_freeze": 129.5,
+      "opening_spread_at_freeze": 4.5,
+      "frozen_at_utc": "2026-12-18T02:28:43.595583Z",
       "result": "pending"
     },
     {
@@ -94822,6 +94903,36 @@
       "total_at_freeze": 151.0,
       "opening_spread_at_freeze": 4.5,
       "frozen_at_utc": "2026-12-17T19:42:19.683843Z",
+      "result": "pending"
+    },
+    {
+      "freeze_id": "cbb:375984:double-digit-road-underdogs",
+      "sport": "cbb",
+      "game_id": "375984",
+      "system_id": "double-digit-road-underdogs",
+      "start_date": "2026-12-19T04:00:00.000Z",
+      "away_team": "Southern",
+      "home_team": "Pacific",
+      "neutral_site": false,
+      "spread_at_freeze": -15.0,
+      "total_at_freeze": 146.0,
+      "opening_spread_at_freeze": -15.0,
+      "frozen_at_utc": "2026-12-18T02:28:43.595583Z",
+      "result": "pending"
+    },
+    {
+      "freeze_id": "cbb:375984:primetime-unders",
+      "sport": "cbb",
+      "game_id": "375984",
+      "system_id": "primetime-unders",
+      "start_date": "2026-12-19T04:00:00.000Z",
+      "away_team": "Southern",
+      "home_team": "Pacific",
+      "neutral_site": false,
+      "spread_at_freeze": -15.0,
+      "total_at_freeze": 146.0,
+      "opening_spread_at_freeze": -15.0,
+      "frozen_at_utc": "2026-12-18T02:28:43.595583Z",
       "result": "pending"
     },
     {
