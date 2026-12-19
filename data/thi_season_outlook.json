@@ -4,7 +4,7 @@
     "status": "DISPLAY_ONLY",
     "season": 2026,
     "through_week": 15,
-    "generated_at": "2026-12-19T07:47:23.584074+00:00",
+    "generated_at": "2026-12-19T14:04:29.897847+00:00",
     "source": "existing THI production game probabilities",
     "model_a_touched": false,
     "method": "Exact Poisson-binomial distributions over fixed THI game win probabilities"
@@ -3538,19 +3538,19 @@
       "team": "BYU",
       "conference": "Big 12",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 11,
         "actual_losses": 2,
-        "expected_wins": 11.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "11-2",
+        "expected_wins": 11.27,
+        "expected_remaining_wins": 0.27,
+        "most_likely_record": "11-3",
         "range_50": [
           11,
-          11
+          12
         ],
         "range_80": [
           11,
-          11
+          12
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -3564,9 +3564,10 @@
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
-          "11": 100.0,
-          "12": 0.0,
-          "13": 0.0
+          "11": 73.4,
+          "12": 26.6,
+          "13": 0.0,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -3575,7 +3576,7 @@
           "9_wins": 100.0,
           "10_wins": 100.0,
           "11_wins": 100.0,
-          "12_wins": 0.0
+          "12_wins": 26.6
         }
       },
       "conference_outlook": {
@@ -3727,6 +3728,19 @@
           "team_line": null,
           "home_field_advantage_used": null,
           "probability_source": "completed_result"
+        },
+        {
+          "game_id": 401874342,
+          "week": 1,
+          "start_date": "2027-01-01T21:00:00.000Z",
+          "opponent": "Georgia",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 26.6,
+          "team_line": 10.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856810,
@@ -11913,19 +11927,19 @@
       "team": "Georgia",
       "conference": "SEC",
       "overall": {
-        "games": 13,
+        "games": 14,
         "actual_wins": 12,
         "actual_losses": 1,
-        "expected_wins": 12.0,
-        "expected_remaining_wins": 0.0,
-        "most_likely_record": "12-1",
+        "expected_wins": 12.73,
+        "expected_remaining_wins": 0.73,
+        "most_likely_record": "13-1",
         "range_50": [
           12,
-          12
+          13
         ],
         "range_80": [
           12,
-          12
+          13
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -11940,8 +11954,9 @@
           "9": 0.0,
           "10": 0.0,
           "11": 0.0,
-          "12": 100.0,
-          "13": 0.0
+          "12": 26.6,
+          "13": 73.4,
+          "14": 0.0
         },
         "bowl_eligible_probability": 100.0,
         "at_least": {
@@ -12100,6 +12115,19 @@
           "probability_source": "completed_result",
           "network": "SECN+",
           "venue": "Sanford Stadium"
+        },
+        {
+          "game_id": 401874342,
+          "week": 1,
+          "start_date": "2027-01-01T21:00:00.000Z",
+          "opponent": "BYU",
+          "opponent_type": "FBS",
+          "location": "neutral",
+          "status": "scheduled",
+          "win_probability": 73.4,
+          "team_line": -10.0,
+          "home_field_advantage_used": 0.0,
+          "probability_source": "fbs_model"
         },
         {
           "game_id": 401856673,
@@ -55298,7 +55326,7 @@
     },
     {
       "through_week": 15,
-      "generated_at": "2026-12-19T07:47:23.584074+00:00",
+      "generated_at": "2026-12-19T14:04:29.897847+00:00",
       "teams": {
         "Air Force": {
           "overall_expected_wins": 9.62,
@@ -55341,7 +55369,7 @@
           "conference_expected_wins": 5.0
         },
         "BYU": {
-          "overall_expected_wins": 11.0,
+          "overall_expected_wins": 11.27,
           "conference_expected_wins": 7.0
         },
         "Ball State": {
@@ -55437,7 +55465,7 @@
           "conference_expected_wins": 3.0
         },
         "Georgia": {
-          "overall_expected_wins": 12.0,
+          "overall_expected_wins": 12.73,
           "conference_expected_wins": 9.0
         },
         "Georgia Southern": {
