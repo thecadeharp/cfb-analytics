@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "weather-engine-v1",
-    "generated": "2026-12-21T15:11:28.830654+00:00",
+    "generated": "2026-12-21T22:40:59.610178+00:00",
     "forecast_source": "Open-Meteo",
     "venue_source": "ESPN event venue metadata",
     "broadcast_source": "ESPN event broadcast metadata",
@@ -38,79 +38,6 @@
     }
   },
   "games": {
-    "401874407": {
-      "game_id": "401874407",
-      "kickoff_utc": "2026-12-21T16:00:00+00:00",
-      "venue": "Brooks Stadium (SC)",
-      "network": null,
-      "indoor": false,
-      "indoor_source": null,
-      "forecast": {
-        "forecast_time_utc": "2026-12-21T16:00Z",
-        "temperature_f": 52.4,
-        "precip_probability_pct": 0.0,
-        "precipitation_in": 0.0,
-        "rain_in": 0.0,
-        "snowfall_in": 0.0,
-        "wind_mph": 5.7,
-        "wind_gust_mph": 14.1,
-        "weather_code": 0,
-        "summary": "Clear",
-        "precipitation_label": "Dry",
-        "location": {
-          "latitude": 33.836,
-          "longitude": -79.04781,
-          "resolved_name": "Conway",
-          "resolved_admin1": "South Carolina",
-          "resolved_country": "United States",
-          "query": "Conway, SC, USA"
-        }
-      },
-      "conditions_line": "52\u00b0F \u00b7 6 mph wind \u00b7 gusts 14 \u00b7 Dry",
-      "impact": "Minimal",
-      "note": "No material weather-driven scoring effect is projected.",
-      "baseline": {
-        "home_spread": 0.0,
-        "total": 52.0
-      },
-      "adjustments": {
-        "breakdown": {
-          "wind": 0.0,
-          "precipitation": 0.0,
-          "temperature": 0.0
-        },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
-        "home_spread_points": 0.0
-      },
-      "adjusted": {
-        "home_spread": 0.0,
-        "total": 52.0
-      },
-      "spread_logic": {
-        "status": "ACTIVE",
-        "home_spread_points": 0.0,
-        "favored_style_team": null,
-        "pass_lean_gap": -0.1,
-        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
-        "home_tendency": {
-          "team": "Middle Tennessee",
-          "plays": 649,
-          "epa_pass": 0.225,
-          "epa_rush": 0.142,
-          "pass_lean_score": 0.083,
-          "eligible": true
-        },
-        "away_tendency": {
-          "team": "App State",
-          "plays": 684,
-          "epa_pass": 0.164,
-          "epa_rush": 0.021,
-          "pass_lean_score": 0.143,
-          "eligible": true
-        }
-      }
-    },
     "401874408": {
       "game_id": "401874408",
       "kickoff_utc": "2026-12-21T19:30:00+00:00",
@@ -120,15 +47,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-21T19:00Z",
-        "temperature_f": 39.0,
-        "precip_probability_pct": 3.0,
+        "temperature_f": 39.8,
+        "precip_probability_pct": 1.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 9.9,
-        "wind_gust_mph": 16.1,
-        "weather_code": 3,
-        "summary": "Cloudy",
+        "wind_mph": 12.1,
+        "wind_gust_mph": 17.2,
+        "weather_code": 1,
+        "summary": "Partly cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 43.6135,
@@ -139,26 +66,26 @@
           "query": "Boise, ID, USA"
         }
       },
-      "conditions_line": "39\u00b0F \u00b7 10 mph wind \u00b7 gusts 16 \u00b7 Dry",
-      "impact": "Minimal",
-      "note": "No material weather-driven scoring effect is projected.",
+      "conditions_line": "40\u00b0F \u00b7 12 mph wind \u00b7 gusts 17 \u00b7 Dry",
+      "impact": "Moderate",
+      "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
         "home_spread": -4.5,
         "total": 54.5
       },
       "adjustments": {
         "breakdown": {
-          "wind": 0.0,
+          "wind": -0.5,
           "precipitation": 0.0,
           "temperature": -0.5
         },
-        "raw_total_points": -0.5,
-        "total_points": -0.5,
+        "raw_total_points": -1.0,
+        "total_points": -1.0,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -4.5,
-        "total": 54.0
+        "total": 53.5
       },
       "spread_logic": {
         "status": "ACTIVE",
@@ -193,15 +120,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-22T18:00Z",
-        "temperature_f": 88.4,
+        "temperature_f": 88.7,
         "precip_probability_pct": 6.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 8.2,
-        "wind_gust_mph": 21.0,
-        "weather_code": 1,
-        "summary": "Partly cloudy",
+        "wind_mph": 7.8,
+        "wind_gust_mph": 19.7,
+        "weather_code": 3,
+        "summary": "Cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 18.39856,
@@ -212,7 +139,7 @@
           "query": "Bayamon, Puerto Rico"
         }
       },
-      "conditions_line": "88\u00b0F \u00b7 8 mph wind \u00b7 gusts 21 \u00b7 Dry",
+      "conditions_line": "89\u00b0F \u00b7 8 mph wind \u00b7 gusts 20 \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
@@ -266,13 +193,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-22T22:00Z",
-        "temperature_f": 70.6,
-        "precip_probability_pct": 30.0,
+        "temperature_f": 70.4,
+        "precip_probability_pct": 15.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 7.4,
-        "wind_gust_mph": 18.1,
+        "wind_mph": 6.4,
+        "wind_gust_mph": 18.8,
         "weather_code": 3,
         "summary": "Cloudy",
         "precipitation_label": "Dry",
@@ -285,7 +212,7 @@
           "query": "Orlando, FL, USA"
         }
       },
-      "conditions_line": "71\u00b0F \u00b7 7 mph wind \u00b7 gusts 18 \u00b7 Dry",
+      "conditions_line": "70\u00b0F \u00b7 6 mph wind \u00b7 gusts 19 \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
@@ -339,16 +266,16 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-23T01:00Z",
-        "temperature_f": 62.6,
-        "precip_probability_pct": 30.0,
-        "precipitation_in": 0.126,
-        "rain_in": 0.126,
+        "temperature_f": 63.3,
+        "precip_probability_pct": 24.0,
+        "precipitation_in": 0.016,
+        "rain_in": 0.016,
         "snowfall_in": 0.0,
-        "wind_mph": 3.7,
-        "wind_gust_mph": 9.8,
-        "weather_code": 63,
-        "summary": "Rain",
-        "precipitation_label": "Heavy rain",
+        "wind_mph": 11.4,
+        "wind_gust_mph": 24.6,
+        "weather_code": 51,
+        "summary": "Drizzle",
+        "precipitation_label": "Light rain",
         "location": {
           "latitude": 32.52515,
           "longitude": -93.75018,
@@ -358,33 +285,33 @@
           "query": "Shreveport, LA, USA"
         }
       },
-      "conditions_line": "63\u00b0F \u00b7 4 mph wind \u00b7 gusts 10 \u00b7 Heavy rain",
+      "conditions_line": "63\u00b0F \u00b7 11 mph wind \u00b7 gusts 25 \u00b7 Light rain",
       "impact": "Moderate",
-      "note": "Heavy rain may reduce offensive efficiency and ball security.",
+      "note": "Wind may modestly suppress passing and kicking efficiency; rain may slightly suppress scoring efficiency.",
       "baseline": {
         "home_spread": -0.5,
         "total": 52.0
       },
       "adjustments": {
         "breakdown": {
-          "wind": 0.0,
-          "precipitation": -1.5,
+          "wind": -0.5,
+          "precipitation": -0.5,
           "temperature": 0.0
         },
-        "raw_total_points": -1.5,
-        "total_points": -1.5,
-        "home_spread_points": 0.3
+        "raw_total_points": -1.0,
+        "total_points": -1.0,
+        "home_spread_points": 0.0
       },
       "adjusted": {
-        "home_spread": -0.2,
-        "total": 50.5
+        "home_spread": -0.5,
+        "total": 51.0
       },
       "spread_logic": {
         "status": "ACTIVE",
-        "home_spread_points": 0.3,
-        "favored_style_team": "Arizona State",
-        "pass_lean_gap": 0.247,
-        "reason": "weather favors the less pass-reliant offense; directional magnitude is 0.3 before the +/-1.5 cap",
+        "home_spread_points": 0.0,
+        "favored_style_team": null,
+        "pass_lean_gap": 0.2,
+        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
         "home_tendency": {
           "team": "Washington",
           "plays": 663,
@@ -451,8 +378,8 @@
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 18.0,
-        "wind_gust_mph": 27.5,
+        "wind_mph": 17.7,
+        "wind_gust_mph": 26.2,
         "weather_code": 3,
         "summary": "Cloudy",
         "precipitation_label": "Dry",
@@ -465,7 +392,7 @@
           "query": "Fort Worth, TX, USA"
         }
       },
-      "conditions_line": "46\u00b0F \u00b7 18 mph wind \u00b7 gusts 28 \u00b7 Dry",
+      "conditions_line": "46\u00b0F \u00b7 18 mph wind \u00b7 gusts 26 \u00b7 Dry",
       "impact": "Moderate",
       "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
@@ -519,15 +446,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-24T00:00Z",
-        "temperature_f": 61.8,
+        "temperature_f": 61.9,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
         "wind_mph": 6.3,
-        "wind_gust_mph": 2.0,
-        "weather_code": 0,
-        "summary": "Clear",
+        "wind_gust_mph": 2.5,
+        "weather_code": 3,
+        "summary": "Cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 32.71571,
@@ -592,13 +519,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-24T02:00Z",
-        "temperature_f": 38.7,
+        "temperature_f": 38.9,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 15.6,
-        "wind_gust_mph": 26.4,
+        "wind_mph": 15.0,
+        "wind_gust_mph": 26.8,
         "weather_code": 0,
         "summary": "Clear",
         "precipitation_label": "Dry",
@@ -611,7 +538,7 @@
           "query": "Frisco, TX, USA"
         }
       },
-      "conditions_line": "39\u00b0F \u00b7 16 mph wind \u00b7 gusts 26 \u00b7 Dry",
+      "conditions_line": "39\u00b0F \u00b7 15 mph wind \u00b7 gusts 27 \u00b7 Dry",
       "impact": "Moderate",
       "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
@@ -665,13 +592,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-24T19:00Z",
-        "temperature_f": 34.2,
+        "temperature_f": 33.7,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 7.1,
-        "wind_gust_mph": 5.8,
+        "wind_mph": 5.7,
+        "wind_gust_mph": 2.7,
         "weather_code": 0,
         "summary": "Clear",
         "precipitation_label": "Dry",
@@ -684,7 +611,7 @@
           "query": "Albuquerque, NM, USA"
         }
       },
-      "conditions_line": "34\u00b0F \u00b7 7 mph wind \u00b7 Dry",
+      "conditions_line": "34\u00b0F \u00b7 6 mph wind \u00b7 Dry",
       "impact": "Moderate",
       "note": "Cold temperatures create an additional scoring drag.",
       "baseline": {
@@ -738,16 +665,16 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-25T00:00Z",
-        "temperature_f": 78.5,
+        "temperature_f": 77.6,
         "precip_probability_pct": 25.0,
-        "precipitation_in": 0.0,
-        "rain_in": 0.0,
+        "precipitation_in": 0.008,
+        "rain_in": 0.008,
         "snowfall_in": 0.0,
-        "wind_mph": 12.0,
-        "wind_gust_mph": 28.9,
-        "weather_code": 1,
-        "summary": "Partly cloudy",
-        "precipitation_label": "Dry",
+        "wind_mph": 12.7,
+        "wind_gust_mph": 30.0,
+        "weather_code": 51,
+        "summary": "Drizzle",
+        "precipitation_label": "Light rain",
         "location": {
           "latitude": 21.30694,
           "longitude": -157.85834,
@@ -757,9 +684,9 @@
           "query": "Honolulu, HI, USA"
         }
       },
-      "conditions_line": "78\u00b0F \u00b7 12 mph wind \u00b7 gusts 29 \u00b7 Dry",
+      "conditions_line": "78\u00b0F \u00b7 13 mph wind \u00b7 gusts 30 \u00b7 Light rain",
       "impact": "Moderate",
-      "note": "Wind may modestly suppress passing and kicking efficiency.",
+      "note": "Wind may modestly suppress passing and kicking efficiency; rain may slightly suppress scoring efficiency.",
       "baseline": {
         "home_spread": -6.0,
         "total": 51.0
@@ -767,16 +694,16 @@
       "adjustments": {
         "breakdown": {
           "wind": -0.5,
-          "precipitation": 0.0,
+          "precipitation": -0.5,
           "temperature": 0.0
         },
-        "raw_total_points": -0.5,
-        "total_points": -0.5,
+        "raw_total_points": -1.0,
+        "total_points": -1.0,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -6.0,
-        "total": 50.5
+        "total": 50.0
       },
       "spread_logic": {
         "status": "ACTIVE",
@@ -811,15 +738,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-26T17:00Z",
-        "temperature_f": 47.4,
+        "temperature_f": 47.8,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 12.1,
-        "wind_gust_mph": 26.8,
-        "weather_code": 1,
-        "summary": "Partly cloudy",
+        "wind_mph": 12.3,
+        "wind_gust_mph": 29.8,
+        "weather_code": 3,
+        "summary": "Cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 40.93815,
@@ -830,7 +757,7 @@
           "query": "Bronx, NY, USA"
         }
       },
-      "conditions_line": "47\u00b0F \u00b7 12 mph wind \u00b7 gusts 27 \u00b7 Dry",
+      "conditions_line": "48\u00b0F \u00b7 12 mph wind \u00b7 gusts 30 \u00b7 Dry",
       "impact": "Moderate",
       "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
@@ -884,13 +811,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-26T19:00Z",
-        "temperature_f": 47.9,
+        "temperature_f": 48.4,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 15.9,
-        "wind_gust_mph": 31.3,
+        "wind_mph": 16.1,
+        "wind_gust_mph": 33.6,
         "weather_code": 1,
         "summary": "Partly cloudy",
         "precipitation_label": "Dry",
@@ -903,7 +830,7 @@
           "query": "Boston, MA, USA"
         }
       },
-      "conditions_line": "48\u00b0F \u00b7 16 mph wind \u00b7 gusts 31 \u00b7 Dry",
+      "conditions_line": "48\u00b0F \u00b7 16 mph wind \u00b7 gusts 34 \u00b7 Dry",
       "impact": "Moderate",
       "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
@@ -957,15 +884,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-26T20:00Z",
-        "temperature_f": 51.5,
+        "temperature_f": 51.7,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 8.6,
-        "wind_gust_mph": 16.3,
-        "weather_code": 2,
-        "summary": "Partly cloudy",
+        "wind_mph": 9.1,
+        "wind_gust_mph": 18.1,
+        "weather_code": 3,
+        "summary": "Cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 35.22709,
@@ -976,7 +903,7 @@
           "query": "Charlotte, NC, USA"
         }
       },
-      "conditions_line": "52\u00b0F \u00b7 9 mph wind \u00b7 gusts 16 \u00b7 Dry",
+      "conditions_line": "52\u00b0F \u00b7 9 mph wind \u00b7 gusts 18 \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
@@ -1030,15 +957,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-26T22:00Z",
-        "temperature_f": 57.5,
+        "temperature_f": 60.8,
         "precip_probability_pct": 4.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 1.7,
-        "wind_gust_mph": 3.4,
-        "weather_code": 3,
-        "summary": "Cloudy",
+        "wind_mph": 3.2,
+        "wind_gust_mph": 4.3,
+        "weather_code": 1,
+        "summary": "Partly cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 30.69436,
@@ -1049,7 +976,7 @@
           "query": "Mobile, AL, USA"
         }
       },
-      "conditions_line": "58\u00b0F \u00b7 2 mph wind \u00b7 Dry",
+      "conditions_line": "61\u00b0F \u00b7 3 mph wind \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
@@ -1103,15 +1030,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-27T00:00Z",
-        "temperature_f": 64.1,
+        "temperature_f": 62.5,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 2.1,
-        "wind_gust_mph": 2.0,
-        "weather_code": 2,
-        "summary": "Partly cloudy",
+        "wind_mph": 1.8,
+        "wind_gust_mph": 2.5,
+        "weather_code": 3,
+        "summary": "Cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 33.41477,
@@ -1122,7 +1049,7 @@
           "query": "Tempe, AZ, USA"
         }
       },
-      "conditions_line": "64\u00b0F \u00b7 2 mph wind \u00b7 Dry",
+      "conditions_line": "62\u00b0F \u00b7 2 mph wind \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
@@ -1176,13 +1103,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-28T19:00Z",
-        "temperature_f": 47.9,
-        "precip_probability_pct": 14.0,
+        "temperature_f": 50.2,
+        "precip_probability_pct": 15.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 9.7,
-        "wind_gust_mph": 17.0,
+        "wind_mph": 2.9,
+        "wind_gust_mph": 4.7,
         "weather_code": 3,
         "summary": "Cloudy",
         "precipitation_label": "Dry",
@@ -1195,7 +1122,7 @@
           "query": "Annapolis"
         }
       },
-      "conditions_line": "48\u00b0F \u00b7 10 mph wind \u00b7 gusts 17 \u00b7 Dry",
+      "conditions_line": "50\u00b0F \u00b7 3 mph wind \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
@@ -1206,15 +1133,15 @@
         "breakdown": {
           "wind": 0.0,
           "precipitation": 0.0,
-          "temperature": -0.5
+          "temperature": 0.0
         },
-        "raw_total_points": -0.5,
-        "total_points": -0.5,
+        "raw_total_points": 0.0,
+        "total_points": 0.0,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -1.0,
-        "total": 52.0
+        "total": 52.5
       },
       "spread_logic": {
         "status": "ACTIVE",
@@ -1249,16 +1176,16 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-28T22:00Z",
-        "temperature_f": 64.3,
-        "precip_probability_pct": 3.0,
-        "precipitation_in": 0.004,
+        "temperature_f": 67.0,
+        "precip_probability_pct": 6.0,
+        "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 5.2,
-        "wind_gust_mph": 5.4,
-        "weather_code": 51,
-        "summary": "Drizzle",
-        "precipitation_label": "Light rain",
+        "wind_mph": 7.4,
+        "wind_gust_mph": 7.2,
+        "weather_code": 0,
+        "summary": "Clear",
+        "precipitation_label": "Dry",
         "location": {
           "latitude": 32.71571,
           "longitude": -117.16472,
@@ -1268,9 +1195,9 @@
           "query": "San Diego, CA, USA"
         }
       },
-      "conditions_line": "64\u00b0F \u00b7 5 mph wind \u00b7 Light rain",
-      "impact": "Moderate",
-      "note": "Rain may slightly suppress scoring efficiency.",
+      "conditions_line": "67\u00b0F \u00b7 7 mph wind \u00b7 Dry",
+      "impact": "Minimal",
+      "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
         "home_spread": -1.5,
         "total": 53.0
@@ -1278,16 +1205,16 @@
       "adjustments": {
         "breakdown": {
           "wind": 0.0,
-          "precipitation": -0.5,
+          "precipitation": 0.0,
           "temperature": 0.0
         },
-        "raw_total_points": -0.5,
-        "total_points": -0.5,
+        "raw_total_points": 0.0,
+        "total_points": 0.0,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -1.5,
-        "total": 52.5
+        "total": 53.0
       },
       "spread_logic": {
         "status": "ACTIVE",
