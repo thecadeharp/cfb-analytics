@@ -2872,7 +2872,8 @@ function includePostseasonScoreboardGames(games, registry, cfpOpening) {
     fixture_pending: true
   }));
   return [...tagged, ...missing, ...pending].map(game => {
-    const review = cfpOpening?.matchup_reviews?.[game.cfp_fixture_id];
+    const review = cfpOpening?.matchup_reviews?.[game.cfp_fixture_id] ??
+      registry?.games?.[String(game.game_id)]?.matchup_review;
     if (!review || !game.projection || String(game.status).toLowerCase() === "completed") return game;
     return { ...game, cfp_review: review };
   });

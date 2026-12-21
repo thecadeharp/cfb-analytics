@@ -209,8 +209,9 @@
   function officialGameCard(game, result) {
     const isFinal = result?.status === 'completed' &&
       Number.isFinite(result.home_points) && Number.isFinite(result.away_points);
-    const spread = game.projection?.home_spread;
-    const total = game.projection?.total;
+    const staffEstimate = !isFinal && game.cfp_review?.editorial && Number.isFinite(game.cfp_review.home_spread);
+    const spread = staffEstimate ? game.cfp_review.home_spread : game.projection?.home_spread;
+    const total = (!isFinal ? game.cfp_review?.total : null) ?? game.projection?.total;
     const projection = { homeSpread: spread, homeName: game.home.team, awayName: game.away.team };
     const projectedScore = Number.isFinite(spread) && Number.isFinite(total)
       ? `Projected ${Math.round((total + spread) / 2)}–${Math.round((total - spread) / 2)}`
@@ -226,7 +227,7 @@
       ${team(game.away, result?.away_points, result?.home_points)}
       ${team(game.home, result?.home_points, result?.away_points)}
       <div class="thi-cfp-game-meta">
-        <span>${html(lineText(Number.isFinite(spread) ? projection : null))}</span>
+        <span>${staffEstimate ? 'Staff estimate · ' : ''}${html(lineText(Number.isFinite(spread) ? projection : null))}</span>
         ${Number.isFinite(total) ? `<span>Total ${total.toFixed(1)}</span>` : ''}
         ${projectedScore ? `<span>${html(projectedScore)}</span>` : ''}
       </div>
