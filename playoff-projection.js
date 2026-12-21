@@ -206,9 +206,80 @@
     return `<section class="thi-cfp-round"><h3>${html(title)}</h3>${games.map(gameCard).join('')}</section>`;
   }
 
+  function officialGameCard(game, result) {
+    const isFinal = result?.status === 'completed' &&
+      Number.isFinite(result.home_points) && Number.isFinite(result.away_points);
+    const spread = game.projection?.home_spread;
+    const total = game.projection?.total;
+    const projection = { homeSpread: spread, homeName: game.home.team, awayName: game.away.team };
+    const projectedScore = Number.isFinite(spread) && Number.isFinite(total)
+      ? `Projected ${Math.round((total + spread) / 2)}–${Math.round((total - spread) / 2)}`
+      : '';
+    const matchupLink = `#matchup=${encodeURIComponent(game.game_id)}`;
+    const team = (entry, score, opponentScore) => `<div class="thi-cfp-team ${isFinal && score > opponentScore ? 'projected-winner' : ''}">
+      <div class="thi-cfp-seed">${html(entry.cfp_seed ?? '—')}</div>
+      <div class="thi-cfp-team-name">${typeof teamLogoMarkup === 'function' ? teamLogoMarkup(entry.team, 'projection') : ''}<strong>${html(entry.team)}</strong></div>
+      <div class="thi-cfp-probability">${isFinal ? html(score) : ''}</div>
+    </div>`;
+    return `<a class="thi-cfp-game thi-cfp-game-link" href="${matchupLink}" data-cfp-game-id="${html(game.game_id)}">
+      <div class="thi-cfp-game-meta"><strong>${html(game.bowl_name || (isFinal ? 'Final' : 'First Round'))}</strong><span>${html(gameKickoffText(game))}</span></div>
+      ${team(game.away, result?.away_points, result?.home_points)}
+      ${team(game.home, result?.home_points, result?.away_points)}
+      <div class="thi-cfp-game-meta">
+        <span>${html(lineText(Number.isFinite(spread) ? projection : null))}</span>
+        ${Number.isFinite(total) ? `<span>Total ${total.toFixed(1)}</span>` : ''}
+        ${projectedScore ? `<span>${html(projectedScore)}</span>` : ''}
+      </div>
+      ${game.bowl_name ? `<div class="thi-cfp-game-meta"><span>${html(gameVenueText(game))}</span><span>${html(gameBroadcastText(game))}</span></div>` : ''}
+    </a>`;
+  }
+
+  function renderOfficialBracket(container, firstRound, quarterfinals) {
+    const results = new Map((resultsData?.games ?? []).map(result => [String(result.game_id), result]));
+    const card = game => officialGameCard(game, results.get(String(game.game_id)));
+    const round = (title, content) => `<section class="thi-cfp-round"><h3>${html(title)}</h3>${content}</section>`;
+    const slot = (bowl, teamA, teamB) => `<article class="thi-cfp-game">
+      <div class="thi-cfp-game-meta"><strong>${html(bowl)}</strong></div>
+      <div class="thi-cfp-slot">${html(teamA)}</div><div class="thi-cfp-slot">${html(teamB)}</div>
+    </article>`;
+
+    document.querySelectorAll('.main-nav [data-view="playoff"], #view-playoff .page-title').forEach(el => {
+      el.textContent = 'CFP Bracket';
+    });
+    document.querySelector('#view-playoff .page-subtitle').textContent =
+      'First-round results, quarterfinal projections and the path to the national championship.';
+    const ratingsLink = document.querySelector('.thi-cfp-ratings-link');
+    if (ratingsLink) {
+      ratingsLink.querySelector('strong').textContent = 'CFP Bracket';
+      ratingsLink.querySelector('small').textContent = 'View first-round results and quarterfinal projections';
+    }
+    container.innerHTML = `<div class="thi-cfp-bracket" aria-label="College Football Playoff bracket">
+      ${round('First Round · Campus', firstRound.map(card).join(''))}
+      ${round('Quarterfinals', quarterfinals.map(card).join(''))}
+      ${round('Semifinals',
+        slot('Orange Bowl', 'Rose Bowl winner', 'Peach Bowl winner') +
+        slot('Sugar Bowl', 'Cotton Bowl winner', 'Fiesta Bowl winner'))}
+      ${round('Championship', slot('National Championship', 'Orange Bowl winner', 'Sugar Bowl winner'))}
+    </div>`;
+    container.querySelectorAll('[data-cfp-game-id]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openMatchup(link.dataset.cfpGameId);
+      });
+    });
+  }
+
   function renderProjection() {
     const container = document.getElementById('thi-playoff-container');
     if (!container) return;
+    const games = root.THIProjectionGames ?? [];
+    const quarterfinals = games.filter(game => game.postseason_round === 'quarterfinal')
+      .sort((a, b) => Date.parse(a.start_date) - Date.parse(b.start_date));
+    if (quarterfinals.length === 4) {
+      renderOfficialBracket(container, games.filter(game => game.postseason_round === 'first_round'), quarterfinals);
+      return;
+    }
     const data = projectionData();
     if (data.field.length < 12) {
       container.innerHTML = '<div class="empty-state">Playoff projection data is not available.</div>';
@@ -291,7 +362,7 @@
     const projected = projectedRecordFor(teamName);
     const rank = value => Number.isFinite(Number(value)) ? `#${Number(value).toFixed(0)}` : '—';
     target.classList.add('thi-resume-context');
-    target.innerHTML = `<div class="panel-header"><div><div class="panel-title">Schedule & Resume Context</div><div class="team-meta" style="margin-top:5px;">Schedule and résumé measures through ESPN Week ${html(externalRatingsData?.meta?.week ?? '—')} · THI projected record · display only</div></div><button type="button" class="thi-cfp-inline-link">View projected CFP bracket →</button></div>
+    target.innerHTML = `<div class="panel-header"><div><div class="panel-title">Schedule & Resume Context</div><div class="team-meta" style="margin-top:5px;">Schedule and résumé measures through ESPN Week ${html(externalRatingsData?.meta?.week ?? '—')} · THI projected record · display only</div></div><button type="button" class="thi-cfp-inline-link">View CFP bracket →</button></div>
       <div class="thi-resume-grid">
         <div class="thi-resume-item"><span>Strength of Record</span><strong>${rank(resume.sor_rank)}</strong></div>
         <div class="thi-resume-item"><span>Strength of Schedule</span><strong>${rank(resume.sos_rank)}</strong></div>

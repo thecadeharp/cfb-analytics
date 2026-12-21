@@ -2815,6 +2815,19 @@ function includePostseasonScoreboardGames(games, registry, cfpOpening) {
         venue_location: game.venue_location || bowl.scoreboard_only.venue_location
       };
     }
+    if (bowl?.schedule_phase === "cfp" && bowl.postseason_round === "quarterfinal") {
+      return {
+        ...game,
+        schedule_phase: "cfp",
+        postseason_round: bowl.postseason_round,
+        bowl_name: bowl.bowl_name,
+        venue: bowl.venue || game.venue,
+        venue_location: bowl.venue_location || game.venue_location,
+        network: bowl.network || game.network,
+        home: { ...game.home, cfp_seed: bowl.home_seed },
+        away: { ...game.away, cfp_seed: bowl.away_seed },
+      };
+    }
     const kickoff = Date.parse(game.start_date);
     const match = firstRound.find(([, fixture]) =>
       String(fixture.game_id) === String(game.game_id) ||
@@ -2929,7 +2942,7 @@ function projectionPeriodLabel(value) {
 function gameStageLabel(game) {
   const period = gameProjectionPeriod(game);
   if (typeof period === "string") {
-    if (period === "bowl_games" && game?.bowl_name) return String(game.bowl_name);
+    if ((period === "bowl_games" || period === "cfp_quarterfinal") && game?.bowl_name) return String(game.bowl_name);
     if (period === "conference_championship" && game?.display_label) {
       return String(game.display_label);
     }
