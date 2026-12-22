@@ -308,7 +308,7 @@ jobs:
           assert geocodes["meta"]["verified_venues"] > 0
           assert health["meta"]["version"] == "thi-cbb-platform-health-v1.0"
           if roster_audit["meta"]["status"] == "passed":
-              assert health["meta"]["status"] == "healthy"
+              assert health["meta"]["status"] == "healthy", f"CBB platform health alerts: {health.get('alerts', [])}"
           else:
               assert health["meta"]["status"] in {"healthy", "attention_required"}
               assert health["checks"]["roster_layer_safe"] is True
