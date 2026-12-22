@@ -41,7 +41,9 @@ jobs:
             --recent-final-flag /tmp/thi-cbb-recent-final \
             --newly-final-flag /tmp/thi-cbb-newly-final
           if [[ -s /tmp/thi-cbb-recent-final ]]; then
-            python scripts/build_cbb_postgame.py
+            if ! python scripts/build_cbb_postgame.py; then
+              echo "::warning::CBB box-score refresh failed. Keeping the verified box scores and publishing the updated game results."
+            fi
           fi
           python scripts/build_cbb_live_center.py
           if [[ -s /tmp/thi-cbb-newly-final ]]; then

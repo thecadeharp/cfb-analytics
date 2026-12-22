@@ -32,7 +32,9 @@ for attempt in 1 2 3 4 5; do
       --recent-final-flag /tmp/thi-cbb-recent-final \
       --newly-final-flag /tmp/thi-cbb-newly-final
     if [[ -s /tmp/thi-cbb-recent-final ]]; then
-      python scripts/build_cbb_postgame.py
+      if ! python scripts/build_cbb_postgame.py; then
+        echo "::warning::CBB box-score refresh failed during retry. Keeping the verified box scores."
+      fi
     fi
     python scripts/build_cbb_live_center.py
     if [[ -s /tmp/thi-cbb-newly-final ]]; then

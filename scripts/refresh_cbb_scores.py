@@ -298,11 +298,22 @@ def refresh(
         "startDateRange": start.isoformat().replace("+00:00", "Z"),
         "endDateRange": end.isoformat().replace("+00:00", "Z"),
     }
-    games = fetcher("/games", params)
-    scoreboard = fetcher("/scoreboard", {})
-    if not isinstance(games, list) or not isinstance(scoreboard, (list, dict)):
-        raise RuntimeError("CBBD score pulse returned an invalid response")
-    provider_rows = provider_rows_by_id(games, scoreboard)
+    sources = []
+    provider_errors = []
+    for path, query, response_types in (
+        ("/games", params, (list,)),
+        ("/scoreboard", {}, (list, dict)),
+    ):
+        try:
+            response = fetcher(path, query)
+            if not isinstance(response, response_types):
+                raise RuntimeError("invalid response")
+        except RuntimeError as error:
+            print(f"::warning::CBBD score source {path} unavailable: {error}")
+            provider_errors.append(path)
+        else:
+            sources.append(response)
+    provider_rows = provider_rows_by_id(*sources)
     espn_fetcher = espn_fetcher or fetch_espn_summary
     for game in projection_board.get("games") or []:
         game_id = str(game.get("game_id") or "")
@@ -311,14 +322,23 @@ def refresh(
         start_time = parse_time(game.get("start_date"))
         if (
             not espn_id
-            or game_id in provider_rows
+            or canonical_status(game.get("status")) == "final"
             or start_time is None
-            or not (now - ACTIVE_LOOKBACK <= start_time <= now + ACTIVE_LOOKAHEAD)
         ):
+            continue
+        is_live = canonical_status(game.get("status")) == "live"
+        if not is_live and not (now - ACTIVE_LOOKBACK <= start_time <= now + ACTIVE_LOOKAHEAD):
+            continue
+        current = provider_rows.get(game_id)
+        if current is not None and (not provider_errors or canonical_status(current.get("status")) == "final"):
             continue
         payload = espn_fetcher(espn_id)
         if payload and (row := espn_provider_row(payload, espn_id)):
-            provider_rows[game_id] = row
+            if current is None or status_rank(row.get("status")) >= status_rank(current.get("status")):
+                provider_rows[game_id] = row
+
+    if provider_errors and not sources and not provider_rows:
+        raise RuntimeError("CBBD and verified ESPN score sources were unavailable")
 
     snapshot_projection(projection_board)
     result = apply_scores(

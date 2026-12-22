@@ -110,6 +110,31 @@ class CbbScorePulseTests(unittest.TestCase):
         self.assertEqual(game["projection"]["home_margin"], 0.7)
         self.assertEqual(result["updated_ids"], ["401911454"])
 
+    def test_provider_outage_settles_stale_live_game_from_verified_espn_id(self):
+        game = {
+            "game_id": 12,
+            "start_date": "2026-11-12T02:00:00Z",
+            "status": "live",
+            "external_ids": {"espn": "123456"},
+        }
+        games = {"games": [dict(game)]}
+        frozen = {"home_margin": 2}
+        board = {"games": [{**game, "projection": frozen}]}
+        summary = {"header": {"competitions": [{
+            "status": {"type": {"state": "post", "completed": True}},
+            "competitors": [{"homeAway": "home", "score": "74"}, {"homeAway": "away", "score": "67"}],
+        }]}}
+
+        def unavailable(path, params):
+            raise RuntimeError(f"CBBD rejected {path}")
+
+        result = refresh(games, board, unavailable, datetime(2026, 11, 12, 13, tzinfo=timezone.utc),
+                         espn_fetcher=lambda event_id: summary if event_id == "123456" else None)
+        self.assertEqual(result["newly_final_ids"], ["12"])
+        self.assertEqual(board["games"][0]["home"]["score"], 74)
+        self.assertEqual(board["games"][0]["away"]["score"], 67)
+        self.assertEqual(board["games"][0]["projection"], frozen)
+
 
 if __name__ == "__main__":
     unittest.main()
