@@ -4,7 +4,7 @@
     "status": "DISPLAY_ONLY",
     "season": 2026,
     "through_week": 15,
-    "generated_at": "2026-12-22T20:48:45.244560+00:00",
+    "generated_at": "2026-12-23T01:16:30.230626+00:00",
     "source": "existing THI production game probabilities",
     "model_a_touched": false,
     "method": "Exact Poisson-binomial distributions over fixed THI game win probabilities"
@@ -8799,17 +8799,17 @@
       "overall": {
         "games": 13,
         "actual_wins": 6,
-        "actual_losses": 6,
-        "expected_wins": 6.4,
-        "expected_remaining_wins": 0.4,
+        "actual_losses": 7,
+        "expected_wins": 6.0,
+        "expected_remaining_wins": 0.0,
         "most_likely_record": "6-7",
         "range_50": [
           6,
-          7
+          6
         ],
         "range_80": [
           6,
-          7
+          6
         ],
         "exact_win_distribution": {
           "0": 0.0,
@@ -8818,8 +8818,8 @@
           "3": 0.0,
           "4": 0.0,
           "5": 0.0,
-          "6": 59.9,
-          "7": 40.1,
+          "6": 100.0,
+          "7": 0.0,
           "8": 0.0,
           "9": 0.0,
           "10": 0.0,
@@ -8970,11 +8970,11 @@
           "opponent": "Miami (OH)",
           "opponent_type": "FBS",
           "location": "neutral",
-          "status": "scheduled",
-          "win_probability": 40.1,
-          "team_line": 4.0,
-          "home_field_advantage_used": 0.0,
-          "probability_source": "fbs_model"
+          "status": "completed",
+          "win_probability": 0.0,
+          "team_line": null,
+          "home_field_advantage_used": null,
+          "probability_source": "completed_result"
         },
         {
           "game_id": 401856684,
@@ -21626,17 +21626,17 @@
       "conference": "Mid-American",
       "overall": {
         "games": 13,
-        "actual_wins": 8,
+        "actual_wins": 9,
         "actual_losses": 4,
-        "expected_wins": 8.6,
-        "expected_remaining_wins": 0.6,
+        "expected_wins": 9.0,
+        "expected_remaining_wins": 0.0,
         "most_likely_record": "9-4",
         "range_50": [
-          8,
+          9,
           9
         ],
         "range_80": [
-          8,
+          9,
           9
         ],
         "exact_win_distribution": {
@@ -21648,8 +21648,8 @@
           "5": 0.0,
           "6": 0.0,
           "7": 0.0,
-          "8": 40.1,
-          "9": 59.9,
+          "8": 0.0,
+          "9": 100.0,
           "10": 0.0,
           "11": 0.0,
           "12": 0.0,
@@ -21659,7 +21659,7 @@
         "at_least": {
           "6_wins": 100.0,
           "8_wins": 100.0,
-          "9_wins": 59.9,
+          "9_wins": 100.0,
           "10_wins": 0.0,
           "11_wins": 0.0,
           "12_wins": 0.0
@@ -21798,11 +21798,11 @@
           "opponent": "Delaware",
           "opponent_type": "FBS",
           "location": "neutral",
-          "status": "scheduled",
-          "win_probability": 59.9,
-          "team_line": -4.0,
-          "home_field_advantage_used": 0.0,
-          "probability_source": "fbs_model"
+          "status": "completed",
+          "win_probability": 100.0,
+          "team_line": null,
+          "home_field_advantage_used": null,
+          "probability_source": "completed_result"
         },
         {
           "game_id": 401866417,
@@ -55410,7 +55410,7 @@
     },
     {
       "through_week": 15,
-      "generated_at": "2026-12-22T20:48:45.244560+00:00",
+      "generated_at": "2026-12-23T01:16:30.230626+00:00",
       "teams": {
         "Air Force": {
           "overall_expected_wins": 9.62,
@@ -55513,7 +55513,7 @@
           "conference_expected_wins": 1.0
         },
         "Delaware": {
-          "overall_expected_wins": 6.4,
+          "overall_expected_wins": 6.0,
           "conference_expected_wins": 4.0
         },
         "Duke": {
@@ -55657,7 +55657,7 @@
           "conference_expected_wins": 9.0
         },
         "Miami (OH)": {
-          "overall_expected_wins": 8.6,
+          "overall_expected_wins": 9.0,
           "conference_expected_wins": 6.0
         },
         "Michigan": {
