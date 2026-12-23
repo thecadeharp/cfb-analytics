@@ -345,7 +345,7 @@ def audit(root: Path, now: datetime) -> dict:
     cbb_live = live_status_freshness(
         cbb_board,
         now,
-        timestamp_paths=["meta.generated_at_utc"],
+        timestamp_paths=["meta.score_pulse_generated_at_utc", "meta.generated_at_utc"],
     )
     assets["cbb_projection_board"]["live_status"] = cbb_live
     assets["cbb_projection_board"]["checks"]["live_status_fresh"] = bool(

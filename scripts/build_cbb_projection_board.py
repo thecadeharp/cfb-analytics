@@ -412,11 +412,15 @@ def build_board(
         "final": sum(str(row.get("status") or "").lower().replace("_", "") in {"final", "completed", "complete"} for row in output),
     }
 
+    game_board_meta = games_payload.get("meta") or {}
     return {
         "meta": {
             "version": VERSION,
             "model_version": model_version,
-            "season": games_payload.get("meta", {}).get("season"),
+            "season": game_board_meta.get("season"),
+            "score_pulse_generated_at_utc": (
+                game_board_meta.get("score_pulse_generated_at_utc") or game_board_meta.get("generated_at_utc")
+            ),
             "generated_at_utc": built_at,
             "game_count": len(output),
             "status_counts": status_counts,

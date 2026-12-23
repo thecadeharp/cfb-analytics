@@ -21,11 +21,14 @@ class DataFreshnessAuditTests(unittest.TestCase):
         now = datetime(2026, 11, 24, 13, tzinfo=timezone.utc)
         stale = live_status_freshness(
             {
-                "meta": {"generated_at_utc": "2026-11-24T12:00:00Z"},
+                "meta": {
+                    "generated_at_utc": "2026-11-24T12:59:00Z",
+                    "score_pulse_generated_at_utc": "2026-11-24T12:00:00Z",
+                },
                 "games": [{"status": "live"}],
             },
             now,
-            timestamp_paths=["meta.generated_at_utc"],
+            timestamp_paths=["meta.score_pulse_generated_at_utc", "meta.generated_at_utc"],
         )
         self.assertFalse(stale["live_status_fresh"])
 

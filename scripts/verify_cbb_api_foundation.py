@@ -46,8 +46,10 @@ def fetch_json(path: str, params: dict[str, Any], api_key: str) -> Any:
                 time.sleep(min(delay, 30))
                 continue
             if error.code in {401, 403}:
+                required_tier = {"/scoreboard": 1, "/stats/team/leaderboard": 2}.get(path)
+                access = f" Verify that this key has active CBBD Tier {required_tier}+ access." if required_tier else ""
                 raise RuntimeError(
-                    f"CBBD rejected {path}. Verify CBBD_API_KEY and subscription access."
+                    f"CBBD rejected {path} (HTTP {error.code}). Verify CBBD_API_KEY and subscription access.{access}"
                 ) from error
             raise RuntimeError(f"CBBD {path} returned HTTP {error.code}") from error
         except (URLError, IncompleteRead, RemoteDisconnected, TimeoutError, ConnectionResetError, json.JSONDecodeError) as error:
