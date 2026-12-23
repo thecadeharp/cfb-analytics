@@ -50,7 +50,7 @@ jobs:
           PY
 
           : > /tmp/thi-recovery-workflows.txt
-          dispatch_recovery() {
+          run_recovery() {
             local workflow="$1"
             shift
             local previous_run
@@ -59,8 +59,8 @@ jobs:
               --event workflow_dispatch \
               --limit 1 \
               --json databaseId \
-              --jq '.[0].databaseId // empty')
-            local attempt
+              --jq '.[0].databaseId // empty') || return 1
+            local attempt run_id
             for attempt in 1 2 3 4; do
               if gh workflow run "$workflow" --ref main "$@"; then
                 break
@@ -72,41 +72,100 @@ jobs:
               echo "GitHub did not accept the $workflow dispatch; retrying in $((attempt * 10)) seconds."
               sleep $((attempt * 10))
             done
-            printf '%s|%s\n' "$workflow" "$previous_run" >> /tmp/thi-recovery-workflows.txt
+
+            run_id=""
+            for attempt in {1..12}; do
+              run_id=$(gh run list \
+                --workflow "$workflow" \
+                --event workflow_dispatch \
+                --limit 1 \
+                --json databaseId \
+                --jq '.[0].databaseId // empty')
+              [[ -n "$run_id" && "$run_id" != "$previous_run" ]] && break
+              run_id=""
+              sleep 5
+            done
+            if [[ -z "$run_id" ]]; then
+              echo "Could not locate the recovery run for $workflow."
+              return 1
+            fi
+            echo "Waiting for $workflow recovery run $run_id."
+            gh run watch "$run_id" --exit-status
+          }
+          dispatch_recovery() {
+            printf '%s\n' "$*" >> /tmp/thi-recovery-workflows.txt
           }
 
           if grep -Eq '^(cfb_postgame|cfb_signal_records)$' /tmp/thi-critical-datasets.txt; then
             dispatch_recovery settle-results-no-cfbd.yml
-            echo "Dispatched settlement and downstream analytics recovery."
+            echo "Queued settlement and downstream analytics recovery."
           elif grep -Eq '^(cfb_scores|cfb_live_scores)$' /tmp/thi-critical-datasets.txt; then
             dispatch_recovery live-score-pulse.yml -f one_shot=true
-            echo "Dispatched live-score recovery."
+            echo "Queued live-score recovery."
           fi
 
           if grep -Eq '^(cfb_team_metrics|cfb_season_outlook|metrics_through_week)$' /tmp/thi-critical-datasets.txt; then
             dispatch_recovery weekly.yml
-            echo "Dispatched core CFB analytics recovery."
+            echo "Queued core CFB analytics recovery."
           elif grep -Eq '^cfb_projections$' /tmp/thi-critical-datasets.txt; then
             dispatch_recovery refresh-projections-no-cfbd.yml
-            echo "Dispatched projection-board recovery."
+            echo "Queued projection-board recovery."
           fi
 
           if grep -Eq '^cfb_availability$' /tmp/thi-critical-datasets.txt; then
             dispatch_recovery refresh-availability-reports.yml
-            echo "Dispatched availability recovery."
+            echo "Queued availability recovery."
+          fi
+
+          if grep -Eq '^(advanced_through_week|cfb_advanced_metrics)$' /tmp/thi-critical-datasets.txt; then
+            dispatch_recovery advanced-metrics-v1.yml
+          fi
+          if grep -Eq '^cfb_external_ratings$' /tmp/thi-critical-datasets.txt; then
+            dispatch_recovery external-ratings-v1.yml
           fi
 
           if grep -Eq '^players_through_week$' /tmp/thi-critical-datasets.txt; then
             dispatch_recovery player-intelligence-v1.yml
-            echo "Dispatched player-intelligence recovery."
+            echo "Queued player-intelligence recovery."
           fi
 
-          if grep -Eq '^cbb_(projection_board|team_profiles|platform_health|market_contract)$' /tmp/thi-critical-datasets.txt; then
-            dispatch_recovery refresh-cbb-platform.yml
-            echo "Dispatched coordinated CBB platform recovery."
+          python - <<'PY' > /tmp/thi-cbb-recovery-targets.txt
+          import json
+          from pathlib import Path
+
+          audit = json.loads(Path("/tmp/thi-data-freshness.json").read_text())
+          for finding in audit.get("findings", []):
+              if finding["severity"] != "critical" or not finding["dataset"].startswith("cbb_"):
+                  continue
+              checks = set(finding["failed_checks"])
+              if finding["dataset"] == "cbb_projection_board" and "live_status_fresh" in checks:
+                  print("score")
+                  checks.remove("live_status_fresh")
+              if finding["dataset"] in {"cbb_projection_board", "cbb_platform_health", "cbb_market_contract"}:
+                  if checks:
+                      print("markets")
+              elif finding["dataset"] == "cbb_team_profiles":
+                  print("platform")
+          PY
+          if grep -qx score /tmp/thi-cbb-recovery-targets.txt; then
+            dispatch_recovery cbb-live-score-pulse.yml
+          fi
+          if grep -qx markets /tmp/thi-cbb-recovery-targets.txt; then
+            dispatch_recovery capture-cbb-markets.yml
+          fi
+          if grep -qx platform /tmp/thi-cbb-recovery-targets.txt; then
+            # Scheduled provider refreshes run twice a day. Do not create another
+            # failing attempt on every audit when access is still blocked.
+            latest=$(gh run list --workflow refresh-cbb-platform.yml --limit 1 --json createdAt,status --jq '.[0].createdAt // empty')
+            if [[ -z "$latest" ]] || [[ "$(date -u -d "$latest" +%s)" -lt "$(date -u -d '12 hours ago' +%s)" ]]; then
+              dispatch_recovery refresh-cbb-platform.yml
+            else
+              echo "::warning::CBB profiles remain stale. The full refresh has already been attempted in the past 12 hours."
+            fi
           fi
 
-          python - <<'PY'
+          unsupported_status=0
+          python - <<'PY' || unsupported_status=$?
           from pathlib import Path
 
           supported = {
@@ -118,6 +177,9 @@ jobs:
               "cfb_team_metrics",
               "cfb_season_outlook",
               "metrics_through_week",
+              "advanced_through_week",
+              "cfb_advanced_metrics",
+              "cfb_external_ratings",
               "cfb_availability",
               "players_through_week",
               "cbb_projection_board",
@@ -144,29 +206,14 @@ jobs:
             exit 1
           fi
 
-          while IFS='|' read -r workflow previous_run; do
-            run_id=""
-            for attempt in {1..12}; do
-              run_id=$(gh run list \
-                --workflow "$workflow" \
-                --event workflow_dispatch \
-                --limit 1 \
-                --json databaseId \
-                --jq '.[0].databaseId // empty')
-              [[ -n "$run_id" && "$run_id" != "$previous_run" ]] && break
-              run_id=""
-              sleep 5
-            done
-            if [[ -z "$run_id" ]]; then
-              echo "Could not locate the recovery run for $workflow."
-              exit 1
-            fi
-            echo "Waiting for $workflow recovery run $run_id."
-            gh run watch "$run_id" --exit-status
+          recovery_failed="$unsupported_status"
+          while read -r -a recovery_args; do
+            run_recovery "${recovery_args[@]}" || recovery_failed=1
           done < /tmp/thi-recovery-workflows.txt
+          exit "$recovery_failed"
 
       - name: Verify recovered production datasets
-        if: steps.freshness.outcome == 'failure'
+        if: ${{ !cancelled() && steps.freshness.outcome == 'failure' }}
         run: |
           git fetch origin main
           git checkout --force origin/main

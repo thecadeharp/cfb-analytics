@@ -146,6 +146,14 @@ class DataFreshnessAuditTests(unittest.TestCase):
         ]}
         self.assertEqual(current_cfb_week(projections, now), 7)
 
+    def test_postseason_provider_week_one_does_not_reset_regular_season_alignment(self):
+        now = datetime(2026, 12, 23, tzinfo=timezone.utc)
+        projections = {"games": [
+            {"week": 1, "start_date": "2026-12-23T18:00:00Z", "schedule_phase": "bowl"},
+            {"week": 2, "start_date": "2027-01-01T18:00:00Z", "postseason_round": "quarterfinal"},
+        ]}
+        self.assertIsNone(current_cfb_week(projections, now))
+
     def test_live_score_slo_starts_at_kickoff_not_before(self):
         projections = {"games": [{
             "start_date": "2026-10-30T23:30:00Z",

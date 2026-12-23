@@ -104,6 +104,9 @@ def load(root: Path, relative: str) -> dict:
 def current_cfb_week(projections: dict, now: datetime) -> int | None:
     upcoming = []
     for game in projections.get("games") or []:
+        if (game.get("season_type") == "postseason" or game.get("postseason_round")
+                or game.get("schedule_phase") in {"bowl", "cfp"}):
+            continue
         kickoff = parse_time(game.get("start_date"))
         if kickoff and kickoff >= now and str(game.get("status") or "").lower() != "final":
             try:
@@ -265,7 +268,16 @@ def audit(root: Path, now: datetime) -> dict:
     live_window = in_scoreboard_live_window(projections, now)
     metrics = check("cfb_team_metrics", "data/cfb_metrics.json", ["meta.generated"], 192, {"teams": ("teams", 130)})
     advanced = check("cfb_advanced_metrics", "data/advanced_metrics.json", ["meta.generated"], 192, {"teams": ("teams", 130)})
+    active_week = current_cfb_week(projections, now)
     check("cfb_external_ratings", "data/external_ratings.json", ["meta.last_updated", "meta.generated_at_utc"], 192, {"teams": ("teams", 130)})
+    external = assets["cfb_external_ratings"]
+    if active_week is None and not external["checks"]["fresh"] and all(
+        passed for name, passed in external["checks"].items() if name != "fresh"
+    ):
+        # ESPN's regular-season snapshot can stop updating during bowl season.
+        # Keep its original source timestamp and report the stale snapshot.
+        external["severity"] = "warning"
+        findings[-1]["severity"] = "warning"
     check("cfb_open_weekly_ratings", "data/open_weekly_ratings.json", ["meta.generated_at", "meta.generated"], 192, {"teams": ("teams", 130)})
     check("cfb_thi_power", "data/thi_power_ratings.json", ["meta.generated_at"], 192, {"teams": ("teams", 130)})
     check("cfb_index", "data/cfb_thi_index.json", ["meta.generated_at"], 192, {"teams": ("teams", 130)})
@@ -352,7 +364,6 @@ def audit(root: Path, now: datetime) -> dict:
     cbb_players = check("cbb_player_research", "data/cbb/player_ratings.json", ["meta.generated_at_utc"], 15, {}, severity="warning")
     cbb_roster = check("cbb_roster_audit", "data/cbb/roster_audit.json", ["meta.generated_at_utc"], 15, {}, severity="warning")
 
-    active_week = current_cfb_week(projections, now)
     acceptable_metric_weeks = sorted(acceptable_completed_weeks(active_week, now)) if active_week is not None else []
     week_checks = {
         "active_week": active_week,
