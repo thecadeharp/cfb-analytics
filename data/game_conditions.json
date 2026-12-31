@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "weather-engine-v1",
-    "generated": "2026-12-31T06:16:57.980104+00:00",
+    "generated": "2026-12-31T14:33:56.718499+00:00",
     "forecast_source": "Open-Meteo",
     "venue_source": "ESPN event venue metadata",
     "broadcast_source": "ESPN event broadcast metadata",
@@ -38,40 +38,6 @@
     }
   },
   "games": {
-    "401874299": {
-      "game_id": "401874299",
-      "kickoff_utc": "2026-12-31T00:30:00+00:00",
-      "venue": "State Farm Stadium",
-      "network": null,
-      "indoor": true,
-      "indoor_source": "venue_registry",
-      "forecast": null,
-      "conditions_line": "Indoor \u00b7 Climate controlled \u00b7 Weather Neutral",
-      "impact": "Minimal",
-      "note": "Indoor venue; weather adjustment is automatically zero.",
-      "baseline": {
-        "home_spread": -5.5,
-        "total": 57.0
-      },
-      "adjustments": {
-        "breakdown": {
-          "wind": 0.0,
-          "precipitation": 0.0,
-          "temperature": 0.0
-        },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
-        "home_spread_points": 0.0
-      },
-      "adjusted": {
-        "home_spread": -5.5,
-        "total": 57.0
-      },
-      "spread_logic": {
-        "status": "LOCKED",
-        "reason": "forecast or tendency inputs unavailable"
-      }
-    },
     "401874429": {
       "game_id": "401874429",
       "kickoff_utc": "2026-12-31T17:00:00+00:00",
@@ -81,13 +47,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-31T17:00Z",
-        "temperature_f": 59.8,
+        "temperature_f": 59.3,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 10.1,
-        "wind_gust_mph": 15.4,
+        "wind_mph": 9.8,
+        "wind_gust_mph": 15.0,
         "weather_code": 0,
         "summary": "Clear",
         "precipitation_label": "Dry",
@@ -100,26 +66,26 @@
           "query": "Tampa, FL, USA"
         }
       },
-      "conditions_line": "60\u00b0F \u00b7 10 mph wind \u00b7 gusts 15 \u00b7 Dry",
-      "impact": "Moderate",
-      "note": "Wind may modestly suppress passing and kicking efficiency.",
+      "conditions_line": "59\u00b0F \u00b7 10 mph wind \u00b7 gusts 15 \u00b7 Dry",
+      "impact": "Minimal",
+      "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
         "home_spread": 0.0,
         "total": 53.5
       },
       "adjustments": {
         "breakdown": {
-          "wind": -0.5,
+          "wind": 0.0,
           "precipitation": 0.0,
           "temperature": 0.0
         },
-        "raw_total_points": -0.5,
-        "total_points": -0.5,
+        "raw_total_points": 0.0,
+        "total_points": 0.0,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": 0.0,
-        "total": 53.0
+        "total": 53.5
       },
       "spread_logic": {
         "status": "ACTIVE",
@@ -154,15 +120,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2026-12-31T19:00Z",
-        "temperature_f": 61.5,
+        "temperature_f": 62.0,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 1.1,
-        "wind_gust_mph": 7.6,
-        "weather_code": 3,
-        "summary": "Cloudy",
+        "wind_mph": 6.2,
+        "wind_gust_mph": 9.8,
+        "weather_code": 2,
+        "summary": "Partly cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 31.75872,
@@ -173,7 +139,7 @@
           "query": "El Paso, TX, USA"
         }
       },
-      "conditions_line": "62\u00b0F \u00b7 1 mph wind \u00b7 gusts 8 \u00b7 Dry",
+      "conditions_line": "62\u00b0F \u00b7 6 mph wind \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
@@ -261,15 +227,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2027-01-01T00:00Z",
-        "temperature_f": 62.0,
-        "precip_probability_pct": 0.0,
+        "temperature_f": 64.0,
+        "precip_probability_pct": 1.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 8.3,
-        "wind_gust_mph": 16.6,
-        "weather_code": 1,
-        "summary": "Partly cloudy",
+        "wind_mph": 7.1,
+        "wind_gust_mph": 17.2,
+        "weather_code": 3,
+        "summary": "Cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 29.76328,
@@ -280,7 +246,7 @@
           "query": "Houston, TX, USA"
         }
       },
-      "conditions_line": "62\u00b0F \u00b7 8 mph wind \u00b7 gusts 17 \u00b7 Dry",
+      "conditions_line": "64\u00b0F \u00b7 7 mph wind \u00b7 gusts 17 \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
@@ -402,16 +368,16 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2027-01-02T01:00Z",
-        "temperature_f": 52.6,
+        "temperature_f": 53.5,
         "precip_probability_pct": 100.0,
-        "precipitation_in": 0.154,
-        "rain_in": 0.142,
+        "precipitation_in": 0.028,
+        "rain_in": 0.028,
         "snowfall_in": 0.0,
-        "wind_mph": 3.9,
-        "wind_gust_mph": 10.5,
-        "weather_code": 81,
-        "summary": "Rain",
-        "precipitation_label": "Heavy rain",
+        "wind_mph": 6.5,
+        "wind_gust_mph": 6.9,
+        "weather_code": 53,
+        "summary": "Drizzle",
+        "precipitation_label": "Light rain",
         "location": {
           "latitude": 34.14778,
           "longitude": -118.14452,
@@ -421,9 +387,9 @@
           "query": "Pasadena, CA, USA"
         }
       },
-      "conditions_line": "53\u00b0F \u00b7 4 mph wind \u00b7 gusts 10 \u00b7 Heavy rain",
+      "conditions_line": "54\u00b0F \u00b7 6 mph wind \u00b7 Light rain",
       "impact": "Moderate",
-      "note": "Heavy rain may reduce offensive efficiency and ball security.",
+      "note": "Rain may slightly suppress scoring efficiency.",
       "baseline": {
         "home_spread": -11.5,
         "total": 55.5
@@ -431,23 +397,23 @@
       "adjustments": {
         "breakdown": {
           "wind": 0.0,
-          "precipitation": -1.5,
+          "precipitation": -0.5,
           "temperature": 0.0
         },
-        "raw_total_points": -1.5,
-        "total_points": -1.5,
+        "raw_total_points": -0.5,
+        "total_points": -0.5,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -11.5,
-        "total": 54.0
+        "total": 55.0
       },
       "spread_logic": {
         "status": "ACTIVE",
         "home_spread_points": 0.0,
         "favored_style_team": null,
-        "pass_lean_gap": 0.138,
-        "reason": "pass-lean gap +0.138 is below the 0.15 EPA threshold",
+        "pass_lean_gap": 0.1,
+        "reason": "tendency data is mature, but conditions do not justify a directional spread adjustment",
         "home_tendency": {
           "team": "Wake Forest",
           "plays": 667,
@@ -475,13 +441,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2027-01-02T17:00Z",
-        "temperature_f": 64.9,
+        "temperature_f": 64.6,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 3.9,
-        "wind_gust_mph": 3.4,
+        "wind_mph": 3.7,
+        "wind_gust_mph": 4.0,
         "weather_code": 0,
         "summary": "Clear",
         "precipitation_label": "Dry",
@@ -553,8 +519,8 @@
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 14.2,
-        "wind_gust_mph": 27.1,
+        "wind_mph": 13.7,
+        "wind_gust_mph": 23.0,
         "weather_code": 3,
         "summary": "Cloudy",
         "precipitation_label": "Dry",
@@ -567,7 +533,7 @@
           "query": "Dallas, TX, USA"
         }
       },
-      "conditions_line": "71\u00b0F \u00b7 14 mph wind \u00b7 gusts 27 \u00b7 Dry",
+      "conditions_line": "71\u00b0F \u00b7 14 mph wind \u00b7 gusts 23 \u00b7 Dry",
       "impact": "Moderate",
       "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
@@ -621,14 +587,14 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2027-01-02T21:00Z",
-        "temperature_f": 55.0,
-        "precip_probability_pct": 74.0,
-        "precipitation_in": 0.031,
+        "temperature_f": 55.9,
+        "precip_probability_pct": 71.0,
+        "precipitation_in": 0.012,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 17.7,
-        "wind_gust_mph": 26.6,
-        "weather_code": 53,
+        "wind_mph": 17.6,
+        "wind_gust_mph": 24.8,
+        "weather_code": 51,
         "summary": "Drizzle",
         "precipitation_label": "Light rain",
         "location": {
@@ -640,7 +606,7 @@
           "query": "Tucson, AZ, USA"
         }
       },
-      "conditions_line": "55\u00b0F \u00b7 18 mph wind \u00b7 gusts 27 \u00b7 Light rain",
+      "conditions_line": "56\u00b0F \u00b7 18 mph wind \u00b7 gusts 25 \u00b7 Light rain",
       "impact": "Moderate",
       "note": "Wind may modestly suppress passing and kicking efficiency; rain may slightly suppress scoring efficiency.",
       "baseline": {
@@ -694,13 +660,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2027-01-03T00:00Z",
-        "temperature_f": 57.1,
-        "precip_probability_pct": 15.0,
+        "temperature_f": 57.9,
+        "precip_probability_pct": 39.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 4.2,
-        "wind_gust_mph": 12.3,
+        "wind_mph": 4.6,
+        "wind_gust_mph": 11.6,
         "weather_code": 3,
         "summary": "Cloudy",
         "precipitation_label": "Dry",
@@ -713,7 +679,7 @@
           "query": "Memphis, TN, USA"
         }
       },
-      "conditions_line": "57\u00b0F \u00b7 4 mph wind \u00b7 gusts 12 \u00b7 Dry",
+      "conditions_line": "58\u00b0F \u00b7 5 mph wind \u00b7 gusts 12 \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
