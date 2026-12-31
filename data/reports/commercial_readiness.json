@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "thi-commercial-readiness-v1.0",
-    "generated_at_utc": "2026-12-31T20:13:51.735533Z",
+    "generated_at_utc": "2026-12-31T21:21:10.652223Z",
     "scope": "Operational and evidence readiness for a paid THI research product; this is not a claim that a betting edge has validated."
   },
   "verdict": {
@@ -15,14 +15,14 @@
       "id": "prospective_validation",
       "label": "Prospective validation",
       "status": "in_progress",
-      "summary": "CFB has 12,869 immutable observations across 772 frozen games and 757 settled games. CBB automation is ready but has 2,334 settled 2027 spread decisions.",
+      "summary": "CFB has 12,872 immutable observations across 772 frozen games and 757 settled games. CBB automation is ready but has 2,337 settled 2027 spread decisions.",
       "pass_condition": "A full predeclared sample settles with complete price records, stability checks and corrected significance tests."
     },
     {
       "id": "real_prices",
       "label": "Exact market prices",
       "status": "collector_upgraded_history_incomplete",
-      "summary": "Existing CFB history has 6,743/12,869 opening snapshots and 146/319 near-kickoff captures with paired single-book prices. New CFB captures preserve them. CBBD exposes paired moneyline prices but not spread juice, so CBB ATS price validation still needs a two-sided sportsbook feed.",
+      "summary": "Existing CFB history has 6,746/12,872 opening snapshots and 146/319 near-kickoff captures with paired single-book prices. New CFB captures preserve them. CBBD exposes paired moneyline prices but not spread juice, so CBB ATS price validation still needs a two-sided sportsbook feed.",
       "pass_condition": "Every evaluated play stores one named book, exact line, both prices and timestamp at selection and close."
     },
     {
@@ -36,7 +36,7 @@
       "id": "operational_proof",
       "label": "Operational proof",
       "status": "in_progress",
-      "summary": "CFB collection, closing capture and settlement are active. CBB platform health is healthy with 4,584 scheduled games and 7,096 market observations; live CBB proof begins when books post lines.",
+      "summary": "CFB collection, closing capture and settlement are active. CBB platform health is healthy with 4,584 scheduled games and 7,121 market observations; live CBB proof begins when books post lines.",
       "pass_condition": "Complete a season with scheduled jobs healthy, no silent gaps, reconciled finals and published incident notes for material failures."
     },
     {
