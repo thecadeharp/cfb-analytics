@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "weather-engine-v1",
-    "generated": "2027-01-02T10:26:38.231113+00:00",
+    "generated": "2027-01-02T17:27:17.059228+00:00",
     "forecast_source": "Open-Meteo",
     "venue_source": "ESPN event venue metadata",
     "broadcast_source": "ESPN event broadcast metadata",
@@ -47,13 +47,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2027-01-02T17:00Z",
-        "temperature_f": 63.7,
+        "temperature_f": 64.7,
         "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 5.1,
-        "wind_gust_mph": 6.7,
+        "wind_mph": 5.5,
+        "wind_gust_mph": 7.6,
         "weather_code": 0,
         "summary": "Clear",
         "precipitation_label": "Dry",
@@ -66,7 +66,7 @@
           "query": "Orlando, FL, USA"
         }
       },
-      "conditions_line": "64\u00b0F \u00b7 5 mph wind \u00b7 Dry",
+      "conditions_line": "65\u00b0F \u00b7 6 mph wind \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
@@ -120,14 +120,14 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2027-01-02T20:00Z",
-        "temperature_f": 73.0,
-        "precip_probability_pct": 3.0,
+        "temperature_f": 75.3,
+        "precip_probability_pct": 0.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 14.4,
-        "wind_gust_mph": 25.1,
-        "weather_code": 1,
+        "wind_mph": 15.7,
+        "wind_gust_mph": 28.0,
+        "weather_code": 2,
         "summary": "Partly cloudy",
         "precipitation_label": "Dry",
         "location": {
@@ -139,7 +139,7 @@
           "query": "Dallas, TX, USA"
         }
       },
-      "conditions_line": "73\u00b0F \u00b7 14 mph wind \u00b7 gusts 25 \u00b7 Dry",
+      "conditions_line": "75\u00b0F \u00b7 16 mph wind \u00b7 gusts 28 \u00b7 Dry",
       "impact": "Moderate",
       "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
@@ -148,17 +148,17 @@
       },
       "adjustments": {
         "breakdown": {
-          "wind": -0.5,
+          "wind": -1.5,
           "precipitation": 0.0,
           "temperature": 0.0
         },
-        "raw_total_points": -0.5,
-        "total_points": -0.5,
+        "raw_total_points": -1.5,
+        "total_points": -1.5,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": 2.0,
-        "total": 54.0
+        "total": 53.0
       },
       "spread_logic": {
         "status": "ACTIVE",
@@ -193,15 +193,15 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2027-01-02T21:00Z",
-        "temperature_f": 52.9,
-        "precip_probability_pct": 30.0,
+        "temperature_f": 55.5,
+        "precip_probability_pct": 35.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
-        "wind_mph": 9.4,
-        "wind_gust_mph": 20.4,
-        "weather_code": 3,
-        "summary": "Cloudy",
+        "wind_mph": 14.7,
+        "wind_gust_mph": 26.2,
+        "weather_code": 1,
+        "summary": "Partly cloudy",
         "precipitation_label": "Dry",
         "location": {
           "latitude": 32.22174,
@@ -212,26 +212,26 @@
           "query": "Tucson, AZ, USA"
         }
       },
-      "conditions_line": "53\u00b0F \u00b7 9 mph wind \u00b7 gusts 20 \u00b7 Dry",
-      "impact": "Minimal",
-      "note": "No material weather-driven scoring effect is projected.",
+      "conditions_line": "56\u00b0F \u00b7 15 mph wind \u00b7 gusts 26 \u00b7 Dry",
+      "impact": "Moderate",
+      "note": "Wind may modestly suppress passing and kicking efficiency.",
       "baseline": {
         "home_spread": -9.0,
         "total": 53.0
       },
       "adjustments": {
         "breakdown": {
-          "wind": 0.0,
+          "wind": -0.5,
           "precipitation": 0.0,
           "temperature": 0.0
         },
-        "raw_total_points": 0.0,
-        "total_points": 0.0,
+        "raw_total_points": -0.5,
+        "total_points": -0.5,
         "home_spread_points": 0.0
       },
       "adjusted": {
         "home_spread": -9.0,
-        "total": 53.0
+        "total": 52.5
       },
       "spread_logic": {
         "status": "ACTIVE",
@@ -266,13 +266,13 @@
       "indoor_source": null,
       "forecast": {
         "forecast_time_utc": "2027-01-03T00:00Z",
-        "temperature_f": 56.2,
-        "precip_probability_pct": 1.0,
+        "temperature_f": 58.1,
+        "precip_probability_pct": 2.0,
         "precipitation_in": 0.0,
         "rain_in": 0.0,
         "snowfall_in": 0.0,
         "wind_mph": 6.7,
-        "wind_gust_mph": 19.0,
+        "wind_gust_mph": 15.9,
         "weather_code": 3,
         "summary": "Cloudy",
         "precipitation_label": "Dry",
@@ -285,7 +285,7 @@
           "query": "Memphis, TN, USA"
         }
       },
-      "conditions_line": "56\u00b0F \u00b7 7 mph wind \u00b7 gusts 19 \u00b7 Dry",
+      "conditions_line": "58\u00b0F \u00b7 7 mph wind \u00b7 gusts 16 \u00b7 Dry",
       "impact": "Minimal",
       "note": "No material weather-driven scoring effect is projected.",
       "baseline": {
