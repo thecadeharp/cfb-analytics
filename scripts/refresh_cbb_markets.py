@@ -113,7 +113,7 @@ def fetch_odds_api(api_key: str) -> list[dict[str, Any]]:
     query = urlencode({
         "apiKey": api_key,
         "bookmakers": ODDS_API_BOOKS,
-        "markets": "h2h,spreads,totals",
+        "markets": "spreads,totals",
         "oddsFormat": "american",
         "dateFormat": "iso",
     })

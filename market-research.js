@@ -76,7 +76,8 @@
     search.value = `${game.away?.team || ''} ${game.home?.team || ''}`.trim();
     search.dispatchEvent(new Event('input', {bubbles:true}));
     entry.elements.game_id.value = String(game.game_id);
-    entry.elements.market.value = ['spread','moneyline','total'].includes(draft.market) ? draft.market : 'spread';
+    const markets = game.sport === 'cbb' ? ['spread', 'total'] : ['spread', 'moneyline', 'total'];
+    entry.elements.market.value = markets.includes(draft.market) ? draft.market : 'spread';
     entry.dispatchEvent(new Event('change', {bubbles:true}));
     if (draft.selection) entry.elements.selection.value = draft.selection;
     if (draft.line !== null && draft.line !== undefined && draft.line !== '') entry.elements.line.value = draft.line;
@@ -245,8 +246,12 @@
     };
     gameSearch.addEventListener('input', () => { updateGameOptions(); updateEntry(); });
     const updateEntry = () => {
-      const market = marketInput.value;
       const selectedGame = future.find(g => String(g.game_id) === entry.elements.game_id.value);
+      const moneylineOption = marketInput.querySelector('option[value="moneyline"]');
+      moneylineOption.disabled = selectedGame?.sport === 'cbb';
+      moneylineOption.hidden = moneylineOption.disabled;
+      if (moneylineOption.disabled && marketInput.value === 'moneyline') marketInput.value = 'spread';
+      const market = marketInput.value;
       const options = market === 'total' ? [['', 'Choose a selection'], ['over', 'Over'], ['under', 'Under']] :
         [['', 'Choose a selection'], ['away', selectedGame?.away?.team || 'Away'], ['home', selectedGame?.home?.team || 'Home']];
       const previous = sideInput.value;
@@ -276,6 +281,10 @@
       const game = future.find(g => String(g.game_id) === form.get('game_id'));
       if (!game || new Date(game.start_date).getTime() <= Date.now()) { $('#research-message').textContent = 'Game is no longer upcoming.'; return; }
       const market = form.get('market'), selection = form.get('selection');
+      if (game.sport === 'cbb' && !['spread', 'total'].includes(market)) {
+        $('#research-message').textContent = 'CBB tracking supports spreads and totals.';
+        return;
+      }
       const price = Number(form.get('american_odds'));
       const units = Number(form.get('units_risked'));
       const spread = form.get('line') === '' ? null : Number(form.get('line'));

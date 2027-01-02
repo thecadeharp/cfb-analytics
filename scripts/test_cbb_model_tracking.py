@@ -2,7 +2,7 @@
 
 import unittest
 
-from scripts.build_cbb_model_tracking import build_tracking
+from scripts.build_cbb_model_tracking import build_tracking, signal_tier
 
 
 def game(game_id, edge, eligible, home_score, away_score, pregame=-3, close=-5):
@@ -43,7 +43,8 @@ class CbbModelTrackingTests(unittest.TestCase):
         self.assertEqual(summary["hit_rate"], 66.67)
         self.assertEqual(summary["average_clv"], 0.667)
         self.assertEqual(summary["beat_close_pct"], 66.67)
-        self.assertEqual(payload["summary"]["straight_up"]["games"], 3)
+        self.assertNotIn("straight_up", payload["summary"])
+        self.assertNotIn("result", payload["game_results"][0])
         self.assertEqual(payload["summary"]["totals"]["games"], 3)
         self.assertEqual(payload["summary"]["totals"]["average_clv"], 1.0)
         self.assertEqual(payload["totals_by_signal"]["total_lean"]["wins"], 3)
@@ -70,7 +71,7 @@ class CbbModelTrackingTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "v0.5"):
             build_tracking({"meta": {"version": "old"}, "games": []})
 
-    def test_moneyline_tracking_is_prospective_and_separate(self):
+    def test_moneyline_prices_do_not_create_tracked_decisions(self):
         tracked = game(9, 3, True, 75, 70)
         tracked["projection"]["home_win_probability"] = 70
         board = {
@@ -92,12 +93,14 @@ class CbbModelTrackingTests(unittest.TestCase):
             },
         ]}}
         payload = build_tracking(board, history)
-        decision = payload["moneyline_decisions"][0]
-        self.assertEqual(decision["result"], "win")
-        self.assertEqual(decision["price"], -150)
-        self.assertEqual(decision["clv"], 3.0)
-        self.assertEqual(payload["summary"]["moneyline"]["wins"], 1)
-        self.assertEqual(payload["summary"]["moneyline"]["roi_units"], .667)
+        self.assertNotIn("moneyline_decisions", payload)
+        self.assertNotIn("moneyline", payload["summary"])
+
+    def test_disagreement_boundaries_match_the_projection_guide(self):
+        for edge, label in ((2.5, "aligned"), (3, "small"), (5, "small"), (5.5, "play"),
+                            (7, "play"), (7.5, "material"), (10, "material"), (10.5, "outlier")):
+            self.assertEqual(signal_tier(edge), label)
+            self.assertEqual(signal_tier(-edge), label)
 
 
 if __name__ == "__main__":
